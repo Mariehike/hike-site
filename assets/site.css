@@ -76,8 +76,9 @@ main h2 > a:hover { text-decoration: underline; }
 
 /* ===== Page /gr34/ (refonte du 08/11/2026, 23 h) =====
    Une seule image forte : le tracé rouge du sentier qui dessine la Bretagne. Le reste est calme. */
-.g34 { --mer: #E3ECEF; --mer-ink: #5D7B86; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .g34 { --mer: #1A2427; --mer-ink: #8FA9B2; } }
+.g34 { --mer: #E3ECEF; --mer-ink: #5D7B86; --terre: #F4EEE4; --terre-ligne: #D8CCBA; --terre-ink: #9A8B76; --voisin: #ECEAE6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .g34 { --mer: #1A2427; --mer-ink: #8FA9B2; --terre: #2C2A27; --terre-ligne: #423E39; --terre-ink: #8C8378; --voisin: #222322; } }
+:root[data-theme="dark"] .g34 { --mer: #1A2427; --mer-ink: #8FA9B2; --terre: #2C2A27; --terre-ligne: #423E39; --terre-ink: #8C8378; --voisin: #222322; }
 .g34-tete { display: grid; gap: 12px; }
 .g34-tete h1 { margin: 0; font: italic 900 clamp(72px, 13vw, 156px)/.85 var(--font); letter-spacing: -.05em; color: var(--red); padding-right: .06em; }
 .g34-intro { font-size: clamp(19px, 2vw, 22px); line-height: 1.45; color: var(--ink); max-width: 30em; margin: 6px 0 0; }
@@ -86,9 +87,13 @@ main h2 > a:hover { text-decoration: underline; }
 .g34-figure { margin: 36px calc(50% - min(560px, 50vw - 16px)) 0; }
 .g34-carte { display: block; width: 100%; height: auto; background: var(--mer); border-radius: 28px; }
 .g34-figure figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 46em; }
-.c-trace-fond { fill: none; stroke: var(--paper); stroke-width: 15; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.c-trace { fill: none; stroke: var(--red); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.c-ile { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+/* la terre (01/12/2026) : contours des départements sous le tracé, voisins plus pâles */
+.c-voisin { fill: var(--voisin); stroke: var(--terre-ligne); stroke-width: .75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.c-terre { fill: var(--terre); stroke: var(--terre-ligne); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.c-dep { font: 700 28px var(--font); fill: var(--terre-ink); letter-spacing: .14em; text-transform: uppercase; }
+.c-trace-fond { fill: none; stroke: var(--terre); stroke-width: 7; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.c-trace { fill: none; stroke: var(--red); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.c-ile { fill: var(--terre); stroke: var(--terre-ligne); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .c-nom-ile { font: italic 600 36px var(--font); fill: var(--mer-ink); }
 .c-mer { font: italic 600 52px var(--font); fill: var(--mer-ink); letter-spacing: .02em; opacity: .7; }
 .c-bout circle { fill: var(--ink); }
@@ -99,7 +104,7 @@ main h2 > a:hover { text-decoration: underline; }
 .g34-carte a:focus { outline: none; }
 @media (max-width: 599px) {
   .c-repere circle { r: 46px; } .c-repere text { font-size: 50px; transform: translateY(4px); }
-  .c-nom-ile { font-size: 52px; } .c-mer { font-size: 70px; } .c-bout text { font-size: 66px; }
+  .c-nom-ile { font-size: 52px; } .c-mer { font-size: 70px; } .c-bout text { font-size: 66px; } .c-dep { display: none; }
   .g34-carte { border-radius: 18px; }
 }
 /* le seul moment animé : le sentier se trace à l'ouverture, puis les numéros apparaissent */
