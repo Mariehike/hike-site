@@ -47,5 +47,7 @@ _flutter.loader.load({
   config: {
     canvasKitBaseUrl: 'canvaskit/',
     fontFallbackBaseUrl: 'polices/',
+    // L'outil s'affiche sous l'en-tête du site, dans <div id="outil"> (outils/mon_espace.py).
+    hostElement: document.getElementById('outil'),
   },
 });

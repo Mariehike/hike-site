@@ -29,6 +29,24 @@
 .haut-legende { position: absolute; right: 16px; bottom: 14px; margin: 0; font-size: 12px; font-weight: 600; color: var(--ink);
   background: color-mix(in srgb, var(--paper) 72%, transparent); padding: 3px 10px; border-radius: 999px; }
 @media (min-width: 760px) { .haut-legende { right: 32px; bottom: 20px; } }
+/* Mode sombre (01/12/2026) : --paper est presque noir, le voile clair noyait la photo ; on l'allège et on ombre le texte. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .haut::before { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, transparent 60%); }
+  :root:not([data-theme="light"]) .haut h1,
+  :root:not([data-theme="light"]) .haut-lead,
+  :root:not([data-theme="light"]) .haut .surtitre { text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+}
+@media (prefers-color-scheme: dark) and (min-width: 760px) {
+  :root:not([data-theme="light"]) .haut::before { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, color-mix(in srgb, var(--paper) 40%, transparent) 30%, transparent 50%); }
+}
+/* Thème sombre forcé (data-theme="dark"), quel que soit le réglage du système. */
+:root[data-theme="dark"] .haut::before { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, transparent 60%); }
+:root[data-theme="dark"] .haut h1,
+:root[data-theme="dark"] .haut-lead,
+:root[data-theme="dark"] .haut .surtitre { text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+@media (min-width: 760px) {
+  :root[data-theme="dark"] .haut::before { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, color-mix(in srgb, var(--paper) 40%, transparent) 30%, transparent 50%); }
+}
 /* /haut de page */
 /* L'en-tête posé sur la photo claire : texte foncé dès le haut de page. */
 .accueil .entete.sur-photo, .accueil .entete.sur-photo .tiroir-bouton { color: var(--ink); }
