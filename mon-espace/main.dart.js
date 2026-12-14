@@ -34499,7 +34499,7 @@ if(a<10){s=B.c.aq(a,1)
 s=A.cL(s,".",",")}else if(B.e.a9(B.c.ap(a*10),10)===0)s=B.e.k(B.c.ap(a))
 else{s=B.c.aq(a,1)
 s=A.cL(s,".",",")}return s},
-bhP(a){return A.d8(0,0,0,B.c.ap(a/3.8*60/5)*5,0)},
+bhP(a,b){return A.d8(0,0,0,B.c.ap((a+b/100)/3.8*60/5)*5,0)},
 Rz(a,b){return A.d8(0,0,0,b==null?B.c.ap(a/8*60/5)*5:B.c.ap(a*b/60/5)*5,0)},
 RH(a){var s=a.a,r=B.e.cZ(s,36e8),q=B.e.a9(B.e.cZ(s,6e7),60)
 if(r===0)return""+q+" min"
@@ -119582,9 +119582,12 @@ A.zq.prototype={
 J(a){var s,r,q,p,o,n,m,l=this,k=null,j=l.c,i=l.w,h=i==null?k:i.oi(j.d,j.e),g=A.bC6(j,i)
 i=Math.abs(j.e-j.d)
 s=A.b([A.Dv(i)+" km"],t.s)
-if(h!=null)s.push(""+B.c.ap(h)+" m D+")
-r=l.x
-s.push("\u2248 "+(r==null?A.RH(A.bhP(i)):r))
+r=h==null
+if(!r)s.push(""+B.c.ap(h)+" m D+")
+q=l.x
+if(q==null)i=A.RH(A.bhP(i,r?0:h))
+else i=q
+s.push("\u2248 "+i)
 i=l.d
 if(i&&l.r==null)s.push("arriv\xe9e")
 else{r=l.r
@@ -122000,7 +122003,7 @@ if(r&&s.f<=1)a.push(new A.rT(s.ax.gHP(),A.RH(A.Rz(b,s.ay)),a8))
 else{a0=s.f
 a1=a0>1?"jours":"jour"
 a.push(new A.rT(""+a0+" "+a1,A.Dv(b/a0)+" km / jour",a8))}if(m!=null)a.push(new A.rT(A.m(m)+" m","d\xe9nivel\xe9 +",a8))
-else{b=A.RH(r?A.Rz(b,s.ay):A.bhP(b))
+else{b=A.RH(r?A.Rz(b,s.ay):A.bhP(b,0))
 a.push(new A.rT(b,r?"de course":"de marche",a8))}o=A.b([new A.cU(B.d7,a8,a8,o,a8),B.b5,j,B.b5,i,B.al,d,B.al,A.dK(a8,A.hO(B.b2,a,B.bL,8,24),B.w,a8,a8,new A.ct(a8,a8,new A.dJ(c,B.t,c,B.t),a8,a8,a8,B.au),a8,a8,a8,a8,B.Uh,a8,a8,a8)],h)
 if(r&&s.ay!=null){j=s.ay
 j.toString
