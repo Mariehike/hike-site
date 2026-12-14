@@ -1,87 +1,168 @@
 /* =====================================================================
-   Page d'accueil (refonte « Grande photo » du 15/11/2026), sur le socle hike.css.
-   5 blocs : haut de page plein cadre · l'appli · nouveautés · offres · pied.
+   Page d'accueil, maquette D (14/12/2026), sur le socle hike.css.
+   Fabriquée par outils/accueil.py : ne pas modifier ici, la feuille est réécrite à chaque génération.
+   Haut de page photo seule · chiffres · Pourquoi HIKE · avant, pendant, après · Mon espace · offres · pied.
    ===================================================================== */
 
-/* haut de page */
-/* ---------- 1. haut de page (piste A du 24/11/2026) : la promesse à gauche, la photo nette à droite ---------- */
-.haut { position: sticky; top: 0; z-index: 0; isolation: isolate; color: var(--ink); background: var(--paper); overflow: hidden;
-  min-height: min(760px, 92svh); display: flex; align-items: center; }
+/* ---------- boutons : ils montent et grossissent un peu au survol ---------- */
+.cta, .bouton-secondaire, .bouton-verre, .btn-bulle { transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, background .25s; }
+.cta:hover, .bouton-secondaire:hover, .bouton-verre:hover, .btn-bulle:hover { transform: translateY(-4px) scale(1.03); }
+.cta:hover { box-shadow: 0 16px 34px rgba(227, 6, 19, .45); }
+.bouton-secondaire:hover, .bouton-verre:hover, .btn-bulle:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, .25); }
+.cta:active, .bouton-secondaire:active, .bouton-verre:active { transform: translateY(-1px) scale(.99); }
+.bouton-verre { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 999px;
+  font-weight: 700; text-decoration: none; color: #fff; border: 2px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.bouton-verre:hover { background: rgba(255, 255, 255, .24); }
+
+/* ---------- en-tête : « Mon espace » dans une bulle blanche ---------- */
+.menu a.btn-bulle { padding: 10px 20px; border-radius: 999px; background: #fff; color: #232327; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
+.menu a.btn-bulle::after { display: none; }
+body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rgba(0, 0, 0, .12); }
+
+/* ---------- 1. haut de page : la photo seule, le texte en blanc sur un voile sombre ---------- */
+.haut { position: sticky; top: 0; z-index: 0; isolation: isolate; color: #fff; background: #1d1a1a; overflow: hidden;
+  min-height: min(880px, 100svh); display: flex; align-items: center; }
 .haut picture { position: absolute; inset: 0; z-index: -2; }
-.haut-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; filter: saturate(1.18) contrast(1.06); }
-/* Voile clair : en haut sur téléphone (le texte), à gauche sur ordinateur ; le reste de la photo reste net.
-   Allégé le 14/12/2026 (« la photo est trop blanche ») : il ne couvre plus que la zone du texte. */
+.haut-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: saturate(1.15);
+  transform: scale(1.05); animation: haut-zoom 20s ease-out forwards; }
+@keyframes haut-zoom { to { transform: scale(1); } }
 .haut::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 94%, transparent) 0%, color-mix(in srgb, var(--paper) 78%, transparent) 30%, color-mix(in srgb, var(--paper) 35%, transparent) 50%, transparent 66%); }
-.haut-in { width: 100%; display: grid; justify-items: start; text-align: left; gap: 18px; padding-top: 104px; padding-bottom: 72px; }
-.haut .surtitre { color: var(--red-ink); margin: 0; }
-.haut h1 { margin: 0; max-width: 13em; font: 900 clamp(36px, 5.2vw, 68px)/1.04 var(--font); letter-spacing: -.02em; text-wrap: balance; }
-.haut-lead { margin: 0; max-width: 30em; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; text-wrap: pretty; }
-.haut-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.haut .bouton-secondaire { background: color-mix(in srgb, var(--paper) 70%, transparent); }
-.haut-mention { font-size: 14px; font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--paper) 72%, transparent); padding: 6px 14px; border-radius: 16px;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  background: linear-gradient(180deg, rgba(18, 14, 14, .62) 0%, rgba(18, 14, 14, .38) 45%, rgba(18, 14, 14, .55) 100%); }
+.haut-in { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; text-align: left; gap: 22px;
+  padding-top: 120px; padding-bottom: 150px; }
+.badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 7px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.badge b { background: var(--red); color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+.haut h1 { margin: 0; max-width: 12em; color: #fff; font: 900 clamp(42px, 6vw, 80px)/1.02 var(--font); letter-spacing: -.02em; text-wrap: balance;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, .3); }
+.haut-lead { margin: 0; max-width: 28em; color: #F3EEEC; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; text-wrap: pretty; }
+.haut-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.haut-legende { position: absolute; right: 16px; bottom: 100px; margin: 0; font-size: 12px; font-weight: 600; color: #fff; opacity: .85; }
 @media (min-width: 760px) {
   .haut-photo { object-position: 50% 60%; }
-  .haut::before { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 92%, transparent) 0%, color-mix(in srgb, var(--paper) 70%, transparent) 30%, color-mix(in srgb, var(--paper) 20%, transparent) 46%, transparent 58%); }
-  .haut-in { padding-top: 96px; padding-bottom: 56px; }
+  .haut::before { background: linear-gradient(90deg, rgba(18, 14, 14, .72) 0%, rgba(18, 14, 14, .42) 42%, rgba(18, 14, 14, .08) 70%),
+    linear-gradient(0deg, rgba(18, 14, 14, .5), transparent 30%); }
+  .haut-in { padding-top: 130px; padding-bottom: 170px; }
+  .haut-legende { right: 32px; bottom: 120px; }
 }
-/* Lieu de la photo, discret en bas à droite. */
-.haut-legende { position: absolute; right: 16px; bottom: 14px; margin: 0; font-size: 12px; font-weight: 600; color: var(--ink);
-  background: color-mix(in srgb, var(--paper) 72%, transparent); padding: 3px 10px; border-radius: 999px; }
-@media (min-width: 760px) { .haut-legende { right: 32px; bottom: 20px; } }
-/* Mode sombre (01/12/2026) : --paper est presque noir, le voile clair noyait la photo ; on l'allège et on ombre le texte. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .haut::before { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, transparent 60%); }
-  :root:not([data-theme="light"]) .haut h1,
-  :root:not([data-theme="light"]) .haut-lead,
-  :root:not([data-theme="light"]) .haut .surtitre { text-shadow: 0 2px 18px rgba(0,0,0,.55); }
-}
-@media (prefers-color-scheme: dark) and (min-width: 760px) {
-  :root:not([data-theme="light"]) .haut::before { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, color-mix(in srgb, var(--paper) 40%, transparent) 30%, transparent 50%); }
-}
-/* Thème sombre forcé (data-theme="dark"), quel que soit le réglage du système. */
-:root[data-theme="dark"] .haut::before { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, transparent 60%); }
-:root[data-theme="dark"] .haut h1,
-:root[data-theme="dark"] .haut-lead,
-:root[data-theme="dark"] .haut .surtitre { text-shadow: 0 2px 18px rgba(0,0,0,.55); }
-@media (min-width: 760px) {
-  :root[data-theme="dark"] .haut::before { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, color-mix(in srgb, var(--paper) 40%, transparent) 30%, transparent 50%); }
-}
-/* /haut de page */
-/* L'en-tête posé sur la photo claire : texte foncé dès le haut de page. */
-.accueil .entete.sur-photo, .accueil .entete.sur-photo .tiroir-bouton { color: var(--ink); }
-.accueil .entete.sur-photo .marque-mot { color: var(--red-ink); }
-.accueil .entete.sur-photo .tiroir-bouton:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
 
-/* Le contenu glisse par-dessus le haut de page (animation du 06/11/2026, remise le 15/11/2026). */
+/* ---------- le contenu glisse par-dessus le haut de page (06/11/2026, remis le 15/11/2026) ---------- */
 .haut-in { will-change: transform, opacity; transform-origin: 50% 30%; }
 .accueil main { position: relative; z-index: 1; background: var(--paper); border-radius: 28px 28px 0 0; box-shadow: 0 -24px 48px -30px rgba(10, 30, 60, .45); }
 .accueil .pied { position: relative; z-index: 1; }
 
-/* ---------- 2. l'appli en trois cartes ---------- */
-.appli { padding: 72px 0 80px; }
-.cartes-appli { display: grid; gap: 18px; margin-top: 36px; }
-@media (min-width: 760px) { .cartes-appli { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
-.carte-appli { display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
-.carte-appli:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -24px var(--shadow); }
-.carte-visuel { height: 250px; display: flex; justify-content: center; align-items: flex-start; padding-top: 30px; overflow: hidden; }
-.carte-visuel .tel { width: 58%; max-width: 190px; border-width: 6px; border-radius: 26px; box-shadow: 0 18px 36px -16px rgba(30, 20, 20, .45); }
-.fond-mer { background: var(--sea); }
-.fond-rose { background: var(--pale); }
-.fond-sable { background: var(--sand); }
-.carte-texte { padding: 24px 24px 26px; display: grid; gap: 8px; }
-.carte-texte h3 { font-size: 23px; }
-.carte-texte p { color: var(--muted); font-size: 16px; }
-.carte-texte .lien-fleche { margin-top: 6px; }
+/* ---------- 2. la carte des chiffres, à cheval sur la photo ---------- */
+.js .revele { transition-delay: var(--delai, 0ms); }
+.chiffres-carte { position: relative; z-index: 2; margin-top: -86px; }
+.chiffres-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--card); border-radius: 28px; box-shadow: 0 30px 60px -24px rgba(46, 46, 51, .35); }
+.chiffres-liste li { padding: 20px 18px; display: grid; gap: 6px; align-content: start; }
+.chiffres-liste li:nth-child(even) { border-left: 1px solid var(--line); }
+.chiffres-liste li:nth-child(n+3) { border-top: 1px solid var(--line); }
+.chiffres-liste b { font-size: clamp(24px, 3vw, 30px); font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--red); }
+.chiffres-liste span { font-size: 14px; color: var(--muted); }
+@media (min-width: 760px) {
+  .chiffres-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chiffres-liste li { padding: 24px 26px; }
+  .chiffres-liste li + li { border-left: 1px solid var(--line); }
+  .chiffres-liste li:nth-child(n+3) { border-top: 0; }
+}
 
-.chiffres { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.chiffres li { padding: 22px 16px 0 0; display: grid; gap: 2px; }
-.chiffres b { font-size: clamp(26px, 3.2vw, 36px); color: var(--ink); }
-.chiffres span { color: var(--muted); font-size: 15px; }
-@media (min-width: 760px) { .chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); } .chiffres li + li { padding-left: 22px; border-left: 1px solid var(--line); } }
+/* ---------- 3. Pourquoi HIKE : fond sable rosé, quatre cartes au tour rouge lumineux (version claire du 14/12/2026) ---------- */
+.raisons { position: relative; margin-top: 90px; padding: 100px 0; text-align: center;
+  background: radial-gradient(700px 320px at 50% 100%, rgba(227, 6, 19, .10), transparent 70%), linear-gradient(180deg, var(--pale), var(--sand)); }
+.raisons .titre-section { margin: 12px auto 48px; max-width: 16em; }
+.raisons-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; text-align: left; }
+@media (min-width: 620px) { .raisons-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .raisons-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.raison { position: relative; padding: 26px; border-radius: 24px; background: var(--card); border: 1px solid rgba(227, 6, 19, .6);
+  box-shadow: 0 0 0 1px rgba(227, 6, 19, .22), 0 22px 44px -22px rgba(227, 6, 19, .55); transition: transform .3s, box-shadow .3s; }
+.raison:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(227, 6, 19, .45), 0 30px 56px -20px rgba(227, 6, 19, .7); }
+/* Les cartes apparaissent au défilement (.revele, hike.css) : sans ces règles, .js .revele.vu { transform: none }
+   et sa transition l'emportaient, et les cartes ne se soulevaient plus au survol (relecture du 14/12/2026). */
+.js .raison.revele { transition: opacity .6s ease, transform .3s ease, box-shadow .3s ease; }
+.js .raison.revele.vu:hover { transform: translateY(-6px); transition-delay: 0ms; }
+.raison .num { position: absolute; top: 22px; right: 24px; font-weight: 800; font-size: 13px; color: var(--red-ink); opacity: .7; }
+.raison .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px; background: var(--pale); color: var(--red); }
+.raison .ic svg { width: 24px; height: 24px; }
+.raison h3 { font-size: 20px; margin-bottom: 10px; }
+.raison p { font-size: 15px; color: var(--muted); margin: 0; }
+.raisons-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 44px; }
 
-/* ---------- 4. offres ---------- */
+/* ---------- 4. avant, pendant, après : trois onglets (idée 2 du 14/12/2026) ---------- */
+.parcours { padding: 110px 0 40px; }
+.parcours-entree { text-align: center; margin-bottom: 40px; }
+.parcours-entree .titre-section { margin: 12px auto 0; max-width: 18em; }
+.parcours-boite { border-radius: 40px; padding: 16px; background: linear-gradient(160deg, var(--pale), var(--sand)); transition: background .6s; }
+.parcours-boite[data-t="1"] { background: linear-gradient(160deg, var(--sea), var(--sand)); }
+.parcours-boite[data-t="2"] { background: linear-gradient(160deg, color-mix(in srgb, #E9C46A 35%, var(--sand)), var(--sand)); }
+.parcours-onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; max-width: 620px; margin: 0 auto;
+  border-radius: 999px; background: color-mix(in srgb, var(--card) 70%, transparent); }
+.parcours-onglets button { position: relative; overflow: hidden; height: 50px; border: 0; border-radius: 999px; background: transparent;
+  font: 800 15px var(--font); color: var(--muted); cursor: pointer; transition: background .3s, color .3s; }
+.parcours-onglets button[aria-selected="true"] { background: var(--night); color: #fff; }
+.parcours-onglets button i { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--red); }
+.parcours-boite.auto .parcours-onglets button[aria-selected="true"] i { animation: parcours-remplir 7s linear forwards; }
+@keyframes parcours-remplir { to { width: 100%; } }
+.parcours-corps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: center; padding: 30px 8px 16px; }
+.parcours .tel { position: relative; width: min(220px, 62vw); aspect-ratio: 620 / 1342; justify-self: center; }
+.ecrans img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0;
+  transform: scale(1.04); transition: opacity .6s ease, transform .6s ease; }
+.ecrans img.actif { opacity: 1; transform: none; }
+.parcours-panneau { padding: 10px 0 24px; }
+.parcours-panneau:focus-visible { outline: 3px solid var(--red); outline-offset: 6px; border-radius: 12px; }
+/* Panneaux empilés dans la même case : la boîte garde la hauteur du plus grand, la page ne saute pas
+   quand les onglets défilent seuls (relecture du 14/12/2026). */
+.js .parcours-textes { display: grid; }
+.js .parcours-panneau { grid-area: 1 / 1; }
+.js .parcours-panneau:not(.actif) { visibility: hidden; }
+.js .parcours-panneau.actif { animation: parcours-entre .5s ease; }
+@keyframes parcours-entre { from { opacity: 0; transform: translateY(14px); } }
+.parcours-panneau h3 { font-size: clamp(26px, 3vw, 40px); font-weight: 900; margin: 14px 0; }
+.parcours-panneau > p { color: var(--muted); font-size: 18px; max-width: 30em; margin: 0; }
+.temps-tag { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-weight: 800; font-size: 13px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--red-ink); }
+.temps-tag i { width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center;
+  font-style: normal; font-weight: 900; letter-spacing: 0; }
+.puces { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+.puces li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+.puces li b { width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; flex: none; }
+.puces li b svg { width: 14px; height: 14px; }
+.puces a { color: inherit; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.chiffre-cle { display: inline-flex; flex-wrap: wrap; gap: 26px; margin-top: 24px; padding: 16px 22px; border-radius: 20px; background: var(--card);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .2); }
+.chiffre-cle strong { display: block; font-size: 24px; font-weight: 900; color: var(--red); line-height: 1; }
+.chiffre-cle span { font-size: 13px; color: var(--muted); }
+@media (min-width: 860px) {
+  .parcours-boite { padding: 20px; }
+  .parcours-corps { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 50px; padding: 50px 50px 30px; }
+  .parcours .tel { width: 280px; }
+}
+
+/* ---------- 5. Mon espace : le grand écran et le téléphone posé à côté ---------- */
+.planif { padding: 70px 0 110px; }
+.planif-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 70px; align-items: center; }
+.ecran-large { position: relative; margin-left: 24px; border-radius: 28px; padding: 12px; background: #111; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .45); }
+.ecran-large > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; object-position: top left; border-radius: 18px; }
+.ecran-large .tel { position: absolute; left: -24px; bottom: -44px; width: min(130px, 28%); aspect-ratio: 620 / 1342; }
+.ecran-large .tel img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.interactif { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; will-change: transform;
+  transform: perspective(900px) rotateY(var(--ry, 8deg)) rotateX(var(--rx, 4deg)) rotate(var(--rz, 3deg)) translateY(var(--ty, 0px)); }
+.interactif:hover { box-shadow: 0 0 70px rgba(227, 6, 19, .35), 0 50px 90px -24px rgba(0, 0, 0, .55); }
+.planif-texte .titre-section { margin: 12px 0 0; }
+.planif-texte .lead { margin: 16px 0 0; }
+.planif-texte .puces { margin: 24px 0 32px; }
+.bouton-sombre { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 800; text-decoration: none;
+  background: var(--night); color: #fff; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+.bouton-sombre:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 14px 30px rgba(0, 0, 0, .25); }
+@media (min-width: 900px) {
+  .planif-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; }
+  .ecran-large { margin-left: 0; }
+  .ecran-large .tel { left: -40px; bottom: -60px; width: 150px; }
+}
+
+/* ---------- offres ---------- */
 .offres { padding: 80px 0 88px; }
 .offres .wrap { display: grid; gap: 18px; justify-items: start; }
 .prix { display: grid; gap: 16px; width: 100%; margin: 12px 0 4px; }
@@ -90,9 +171,19 @@
 .prix b { font-size: 22px; font-weight: 800; }
 .prix span { color: var(--muted); }
 .prix .fig { color: var(--ink); font-size: 1.15em; }
-.prix-premium { background: var(--ink); border: 2px solid #C9A13B; color: var(--paper); box-shadow: 0 0 0 1px rgba(241, 210, 122, .35); }
+.prix-premium { background: #2E2E33; border: 2px solid #C9A13B; color: #FAF8F6; box-shadow: 0 0 0 1px rgba(241, 210, 122, .35); }
 .prix-premium b { color: #E9C46A; }
-.prix-premium span { color: color-mix(in srgb, var(--paper) 80%, transparent); }
-.prix-premium .fig { color: var(--paper); }
+.prix-premium span { color: rgba(250, 248, 246, .8); }
+.prix-premium .fig { color: #FAF8F6; }
 
-@media (prefers-reduced-motion: reduce) { .haut { position: relative; } .carte-appli { transition: none; } .carte-appli:hover { transform: none; } }
+/* ---------- moins d'animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .haut { position: relative; }
+  .haut-photo { animation: none; transform: none; }
+  .raison { transition: none; } .raison:hover { transform: none; }
+  .parcours-onglets button i, .js .parcours-panneau.actif { animation: none; }
+  .parcours-boite, .ecrans img { transition: none; }
+  .interactif, .bouton-sombre { transition: none; } .bouton-sombre:hover { transform: none; }
+  .cta, .bouton-secondaire, .bouton-verre, .btn-bulle { transition: none; }
+  .cta:hover, .bouton-secondaire:hover, .bouton-verre:hover, .btn-bulle:hover { transform: none; }
+}
