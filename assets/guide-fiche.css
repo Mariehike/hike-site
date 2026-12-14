@@ -1,0 +1,55 @@
+/* Guide matériel et Rando au féminin au style de l'accueil (14/12/2026), après pages.css et departement.css.
+   Conception : docs/superpowers/specs/2026-12-14-guide-nouveau-style-design.md */
+
+.page-guide main { padding-bottom: 90px; }
+
+/* Texte de l'appli dans les blocs blancs */
+.page-guide .fonction-texte > h2:first-child { margin-top: 0; }
+.page-guide .fonction-texte p { font-size: 17px; line-height: 1.65; margin: 16px 0 0; }
+.page-guide .fonction-texte strong { font-weight: 800; }
+.page-guide .fonction-texte .coches + p, .page-guide .fonction-texte .g-tableau + p { margin-top: 22px; }
+.page-guide .fonction-texte .coches li > div { font-size: 17px; line-height: 1.55; }
+
+/* Cartes : 2 ou 3 selon la fiche */
+.page-guide .raisons-grille { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.page-guide .raison p { font-size: 16px; line-height: 1.55; }
+
+/* La citation de Marie, centrée */
+.page-guide .conseil { margin-inline: auto; }
+
+/* Tableaux */
+.g-tableau { margin-top: 22px; overflow-x: auto; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.g-tableau table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.g-tableau th, .g-tableau td { padding: 12px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.g-tableau thead th { border-top: 0; background: var(--pale); font-weight: 800; }
+.g-tableau tbody th { font-weight: 700; }
+
+/* Sommaire : les 7 fiches */
+.g-cartes { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.g-carte { display: grid; gap: 8px; align-content: start; height: 100%; padding: 26px; border-radius: 24px; background: var(--card);
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s; }
+.g-carte:hover, .g-carte:focus-visible { border-color: var(--red); transform: translateY(-2px); }
+.g-picto { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 6px; border-radius: 14px; background: var(--pale); color: var(--red-ink); }
+.g-picto svg { width: 26px; height: 26px; }
+.g-carte small { font-size: 12px; font-weight: 800; color: var(--red-ink); letter-spacing: .12em; text-transform: uppercase; }
+.g-carte strong { font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.g-resume { color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+@media (max-width: 620px) {
+  .page-guide .fonction-texte p, .page-guide .fonction-texte .coches li > div { font-size: 16px; }
+  .g-tableau table { font-size: 14px; }
+  .g-tableau th, .g-tableau td { padding: 9px 8px; hyphens: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .g-carte { transition: none; } .g-carte:hover, .g-carte:focus-visible { transform: none; } }
+
+/* Le conseil de Marie au milieu d'une partie (Rando au féminin) : dans le bloc blanc */
+.page-guide .fonction-texte .conseil { margin: 30px 0 0; padding: 42px 30px 26px; max-width: none; }
+.page-guide .fonction-texte .conseil::before { font-size: 90px; top: -14px; left: 22px; }
+.page-guide .fonction-texte .conseil p.q { font-size: clamp(17px, 1.8vw, 20px); margin: 0; }
+.page-guide .fonction-texte .conseil p.qui { font-size: 14px; margin-top: 12px; }
+.page-guide .fonction-texte .conseil + p { margin-top: 22px; }
+
+/* Liste dont le rang compte (fiche poids) : le numéro dans le disque rouge, à la place de la coche */
+.coches.numerotee { counter-reset: rang; }
+.coches.numerotee li { counter-increment: rang; }
+.coches.numerotee li::before { content: counter(rang); background-image: none; display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; }
