@@ -1,6 +1,6 @@
 /* =====================================================================
    Page d'accueil, maquette D (14/12/2026), sur le socle hike.css.
-   Fabriquée par outils/accueil.py : ne pas modifier ici, la feuille est réécrite à chaque génération.
+   Fabriquée par outils/accueil.py (partie commune : outils/gabarit_photo.py) : ne pas modifier ici, la feuille est réécrite à chaque génération.
    Haut de page photo seule · chiffres · Pourquoi HIKE · avant, pendant, après · Mon espace · offres · pied.
    ===================================================================== */
 
@@ -49,15 +49,15 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 
 /* ---------- le contenu glisse par-dessus le haut de page (06/11/2026, remis le 15/11/2026) ---------- */
 .haut-in { will-change: transform, opacity; transform-origin: 50% 30%; }
-.accueil main { position: relative; z-index: 1; background: var(--paper); border-radius: 28px 28px 0 0; box-shadow: 0 -24px 48px -30px rgba(10, 30, 60, .45); }
-.accueil .pied { position: relative; z-index: 1; }
+.photo-pleine main { position: relative; z-index: 1; background: var(--paper); border-radius: 28px 28px 0 0; box-shadow: 0 -24px 48px -30px rgba(10, 30, 60, .45); }
+.photo-pleine .pied { position: relative; z-index: 1; }
 
 /* ---------- 2. la carte des chiffres, à cheval sur la photo ---------- */
 .js .revele { transition-delay: var(--delai, 0ms); }
 .chiffres-carte { position: relative; z-index: 2; margin-top: -86px; }
 .chiffres-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   background: var(--card); border-radius: 28px; box-shadow: 0 30px 60px -24px rgba(46, 46, 51, .35); }
-.chiffres-liste li { padding: 20px 18px; display: grid; gap: 6px; align-content: start; }
+.chiffres-liste li { margin: 0; padding: 20px 18px; display: grid; gap: 6px; align-content: start; }
 .chiffres-liste li:nth-child(even) { border-left: 1px solid var(--line); }
 .chiffres-liste li:nth-child(n+3) { border-top: 1px solid var(--line); }
 .chiffres-liste b { font-size: clamp(24px, 3vw, 30px); font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--red); }
@@ -89,6 +89,16 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .raison h3 { font-size: 20px; margin-bottom: 10px; }
 .raison p { font-size: 15px; color: var(--muted); margin: 0; }
 .raisons-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 44px; }
+
+/* ---------- moins d'animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .haut { position: relative; }
+  .haut-photo { animation: none; transform: none; }
+  .raison { transition: none; } .raison:hover { transform: none; }
+  .cta, .bouton-secondaire, .bouton-verre, .btn-bulle { transition: none; }
+  .cta:hover, .bouton-secondaire:hover, .bouton-verre:hover, .btn-bulle:hover { transform: none; }
+  .js .raison.revele.vu:hover { transform: none; }
+}
 
 /* ---------- 4. avant, pendant, après : trois onglets (idée 2 du 14/12/2026) ---------- */
 .parcours { padding: 110px 0 40px; }
@@ -176,14 +186,9 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .prix-premium span { color: rgba(250, 248, 246, .8); }
 .prix-premium .fig { color: #FAF8F6; }
 
-/* ---------- moins d'animations ---------- */
+/* ---------- moins d'animations (accueil) ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .haut { position: relative; }
-  .haut-photo { animation: none; transform: none; }
-  .raison { transition: none; } .raison:hover { transform: none; }
   .parcours-onglets button i, .js .parcours-panneau.actif { animation: none; }
   .parcours-boite, .ecrans img { transition: none; }
   .interactif, .bouton-sombre { transition: none; } .bouton-sombre:hover { transform: none; }
-  .cta, .bouton-secondaire, .bouton-verre, .btn-bulle { transition: none; }
-  .cta:hover, .bouton-secondaire:hover, .bouton-verre:hover, .btn-bulle:hover { transform: none; }
 }

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E30613">
+<script>document.documentElement.classList.add('js')</script>
 <title>Préparer sa randonnée itinérante, étape par étape · HIKE</title>
 <meta name="description" content="Prépare ta randonnée itinérante sur le GR34 ou les îles bretonnes : étapes qui finissent là où tu peux dormir, niveau de chaque jour, liste du sac.">
 <link rel="canonical" href="https://hikeapp.fr/preparer/">
@@ -26,14 +27,15 @@
 <link rel="stylesheet" href="/assets/hike.css">
 <link rel="stylesheet" href="/assets/menu.css">
 <link rel="stylesheet" href="/assets/rubriques.css">
+<link rel="stylesheet" href="/assets/pages.css?v=bdcf7d6631">
 </head>
-<body>
-<header class="entete">
+<body class="photo-pleine page-rubrique">
+<header class="entete sur-photo">
   <div class="wrap entete-in">
     <button class="tiroir-bouton" type="button" aria-controls="tiroir" aria-expanded="false" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     <a class="marque" href="/" aria-label="HIKE, accueil"><span class="logo"><svg class="logo-symbole" viewBox="0 -3 100 100" aria-hidden="true"><path d="M8 82 C10 62 22 48 38 48 C30 52 29 62 36 66 C42 69.43 48.8 64.4 52 57 L63.5 30.4 Q65.95 24.74 68.5 30.4 L92 82 Z"/><circle cx="84" cy="16" r="10.5"/></svg></span><span class="marque-mot" aria-hidden="true">HIKE</span></a>
-    <nav class="menu" aria-label="Menu principal"><a href="/preparer/" aria-current="page">L&#x27;appli</a><a href="/gr34/">Le GR34</a><a href="/tarifs/">Tarifs</a><a href="/aide/">Aide</a><a href="/pro/">Professionnels</a><a href="/mon-espace/">Mon espace</a></nav>
+    <nav class="menu" aria-label="Menu principal"><a href="/preparer/" aria-current="page">L&#x27;appli</a><a href="/gr34/">Le GR34</a><a href="/tarifs/">Tarifs</a><a href="/aide/">Aide</a><a href="/pro/">Professionnels</a><a class="btn-bulle" href="/mon-espace/">Mon espace</a></nav>
   </div>
 </header>
 <div class="tiroir-voile" hidden></div>
@@ -68,32 +70,42 @@
   </nav>
   <p class="tiroir-sortie">Sur iPhone et Android au printemps 2027.</p>
 </aside>
-<section class="tete-photo" style="--photo:url(/img/photos/sentier-caillebotis.jpg)">
-    <div class="wrap tete-photo-in">
-      <p class="fil"><a href="/">Accueil</a> › Préparer ta rando</p>
-      <p class="surtitre">1 · Avant de partir</p>
-      <h1>Prépare ta rando en quelques minutes.</h1>
-      <p class="lead">Tu choisis ton départ, ton nombre de jours et tes km par jour. HIKE découpe le sentier en étapes qui finissent là où tu peux dormir.</p>
-    </div>
-  </section>
-  <main class="rubrique wrap">
-    <section class="r-bloc">
-      <div class="feature">
-        <div class="feature-text">
-          <h2>Ton itinéraire, découpé pour toi</h2>
-          <p class="body">Tu indiques où tu pars et comment tu veux marcher. HIKE fait le reste.</p>
-          <ul class="points">
+<section class="haut" aria-labelledby="haut-titre">
+  <picture>
+    <img class="haut-photo" src="/img/photos/sentier-caillebotis.jpg" alt="Un sentier en caillebotis au milieu des fougères, sur la côte" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="wrap haut-in">
+    <p class="fil"><a href="/">Accueil</a> › Préparer ta rando</p>
+    <span class="badge"><b>1</b>Avant de partir</span>
+    <h1 id="haut-titre">Prépare ta rando en quelques minutes.</h1>
+    <p class="haut-lead">Tu choisis ton départ, ton nombre de jours et tes km par jour. HIKE découpe le sentier en étapes qui finissent là où tu peux dormir.</p>
+    <div class="haut-actions"><a class="cta" href="#essaie">Essaie ici, maintenant</a><a class="bouton-verre" href="/gr34/">Voir toutes les étapes</a></div>
+    <nav class="rubriques-pastilles" aria-label="Les trois temps de l'appli"><a href="/preparer/" aria-current="page">1 · Avant de partir</a><a href="/sur-le-sentier/">2 · Sur le sentier</a><a href="/partager/">3 · Pendant et après</a></nav>
+  </div>
+</section>
+  <main>
+  <div class="wrap chiffres-carte revele"><ul class="chiffres-liste" aria-label="Préparer ta rando en chiffres">
+    <li><b>1 à 120</b><span>jours de rando, ou de trail</span></li>
+    <li><b>60 km</b><span>par jour au maximum, à ton rythme</span></li>
+    <li><b>3 km</b><span>autour de l'arrivée pour trouver où dormir</span></li>
+    <li><b>30 ans</b><span>de normales Météo-France pour ton mois</span></li>
+  </ul></div>
+  <div class="wrap">
+    <section class="fonction revele">
+      <div class="fonction-texte">
+        <h2>Ton itinéraire, découpé pour toi</h2>
+        <p class="body">Tu indiques où tu pars et comment tu veux marcher. HIKE fait le reste.</p>
+          <ul class="coches">
             <li><div><strong>Le GR34 ou les îles bretonnes.</strong> <span>Du Mont-Saint-Michel à Saint-Nazaire, ou le tour de Belle-Île, Bréhat, Groix, Ouessant…</span></div></li>
             <li><div><strong>Par durée ou entre deux villages.</strong> <span>Tu choisis ton nombre de jours, ou ton départ et ton arrivée.</span></div></li>
             <li><div><strong>Dans le sens que tu veux.</strong> <span>Vers Saint-Nazaire ou vers le Mont-Saint-Michel.</span></div></li>
             <li><div><strong>Tes km par jour au maximum.</strong> <span>HIKE ne te fait jamais dépasser ton rythme.</span></div></li>
             <li><div><strong>Ta façon de dormir.</strong> <span>Camping, bivouac, gîte, hôtel ou chambre d'hôte.</span></div></li>
           </ul>
-        </div>
-        <div class="feature-visuel"><div class="tel"><img src="/img/itineraire-dinard.jpg" alt="Capture de l&#x27;appli HIKE : itinéraire Dinard → Saint-Cast-le-Guildo, 49 km en 3 jours, avec les points d&#x27;eau, toilettes, commerces, campings, gîtes et hôtels sur l&#x27;itinéraire." width="620" height="1342" loading="lazy" decoding="async"></div></div>
       </div>
+      <div class="tel incline"><img src="/img/itineraire-dinard.jpg" alt="Capture de l&#x27;appli HIKE : itinéraire Dinard → Saint-Cast-le-Guildo, 49 km en 3 jours, avec les points d&#x27;eau, toilettes, commerces, campings, gîtes et hôtels sur l&#x27;itinéraire." width="620" height="1342" loading="lazy" decoding="async"></div>
     </section>
-    <section class="r-bloc" id="essaie">
+    <section class="revele" id="essaie">
       <div class="simu">
         <div class="simu-tete">
           <p class="simu-label">Essaie, ici et maintenant</p>
@@ -115,12 +127,11 @@
         <p class="simu-note">Aperçu simplifié : dans l'appli, chaque étape finit dans un village où dormir.</p>
       </div>
     </section>
-    <section class="r-bloc">
-      <div class="feature inverse">
-        <div class="feature-text">
-          <h2>Chaque étape finit là où tu peux dormir</h2>
-          <p class="body">Pas d'arrivée au milieu de nulle part : HIKE fait finir chaque étape là où tu peux dormir, et te montre les hébergements à moins de 3 km de l'arrivée.</p>
-          <ul class="points">
+    <section class="fonction revele inverse">
+      <div class="fonction-texte">
+        <h2>Chaque étape finit là où tu peux dormir</h2>
+        <p class="body">Pas d'arrivée au milieu de nulle part : HIKE fait finir chaque étape là où tu peux dormir, et te montre les hébergements à moins de 3 km de l'arrivée.</p>
+          <ul class="coches">
             <li><div><strong>La distance, la durée et le dénivelé</strong> <span>de chaque jour, avant de partir.</span></div></li>
             <li><div><strong>Le niveau de chaque étape.</strong> <span>Facile, moyen ou difficile, calculé avec les km et le dénivelé.</span></div></li>
             <li><div><strong>Les hébergements à l'arrivée,</strong> <span>avec ce que les randonneurs en disent.</span></div></li>
@@ -129,75 +140,67 @@
             <p><strong>Comment on calcule le niveau</strong></p>
             <p>On additionne les km et le dénivelé positif divisé par 100 (les « km-effort ») : <b>facile</b> jusqu'à 20, <b>moyen</b> de 20 à 28, <b>difficile</b> au-delà.</p>
           </div>
-        </div>
-        <div class="feature-visuel"><div class="tel"><img src="/img/itineraire-etapes.jpg" alt="Capture de l&#x27;appli HIKE : Dinard → Saint-Cast-le-Guildo, 49,4 km, 3 jours, 424 m de dénivelé, avec les 3 étapes, leur distance, leur durée et l&#x27;hébergement de chaque soir." width="620" height="1342" loading="lazy" decoding="async"></div></div>
       </div>
+      <div class="tel incline"><img src="/img/itineraire-etapes.jpg" alt="Capture de l&#x27;appli HIKE : Dinard → Saint-Cast-le-Guildo, 49,4 km, 3 jours, 424 m de dénivelé, avec les 3 étapes, leur distance, leur durée et l&#x27;hébergement de chaque soir." width="620" height="1342" loading="lazy" decoding="async"></div>
     </section>
-    <section class="r-bloc" id="arrivee">
-      <div class="feature sans-visuel">
-        <div class="feature-text">
-          <span class="etiquette">À découvrir</span> <h2>Ton arrivée, là où tu veux t'arrêter</h2>
+    </div>
+<section class="raisons" aria-labelledby="decouvrir-titre">
+  <div class="wrap">
+    <p class="surtitre">À découvrir</p>
+    <h2 class="titre-section" id="decouvrir-titre">Deux nouveautés pour préparer mieux.</h2>
+    <div class="decouvrir">
+        <article class="raison revele" id="arrivee"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span><h3>Ton arrivée, là où tu veux t'arrêter</h3>
           <p class="body">Un village te plaît plus que celui prévu ? Ouvre l'étape sur la carte et fais glisser l'arrivée du soir le long du sentier.</p>
-          <ul class="points">
+          <ul class="coches">
             <li><div><strong>Plus tôt ou Plus loin :</strong> <span>un bouton déplace l'arrivée d'un hébergement à l'autre.</span></div></li>
             <li><div><strong>Ou n'importe où sur le sentier,</strong> <span>si tu as ton propre point de chute.</span></div></li>
             <li><div><strong>Le niveau se met à jour,</strong> <span>avec la distance et le dénivelé de la nouvelle journée.</span></div></li>
             <li><div><strong>Jamais moins de 3 km</strong> <span>dans une journée : HIKE garde des étapes qui ont du sens.</span></div></li>
-          </ul>
-        </div>
-        
-      </div>
-    </section>
-    <section class="r-bloc">
-      <div class="feature sans-visuel">
-        <div class="feature-text">
-          <span class="etiquette">À découvrir</span> <h2>Le temps qu'il fait d'habitude</h2>
-          <p class="body">Tu pars dans trois mois ? La météo du jour ne te dit rien. HIKE te montre les <strong>normales</strong> du secteur pour le mois de ta rando : températures, jours de pluie et vent, sur les trente dernières années (données Météo-France).</p>
-        </div>
-        
-      </div>
-    </section>
-    <section class="r-bloc">
-      <div class="feature">
-        <div class="feature-text">
-          <h2>Ton sac, sans rien oublier</h2>
-          <p class="body">Ta liste de matériel se construit pour cette rando-là, pas pour une rando type.</p>
-          <ul class="points">
+          </ul></article>
+        <article class="raison revele" style="--delai: 80ms"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 3v6"/></svg></span><h3>Le temps qu'il fait d'habitude</h3>
+          <p class="body">Tu pars dans trois mois ? La météo du jour ne te dit rien. HIKE te montre les <strong>normales</strong> du secteur pour le mois de ta rando : températures, jours de pluie et vent, sur les trente dernières années (données Météo-France).</p></article>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+    <section class="fonction revele">
+      <div class="fonction-texte">
+        <h2>Ton sac, sans rien oublier</h2>
+        <p class="body">Ta liste de matériel se construit pour cette rando-là, pas pour une rando type.</p>
+          <ul class="coches">
             <li><div><strong>Jours, nuits et météo prévue.</strong> <span>Ta liste s'adapte au froid, à la pluie ou au soleil.</span></div></li>
             <li><div><strong>Ton niveau et ton hébergement.</strong> <span>Bivouac ou gîte, débutant ou expérimenté.</span></div></li>
             <li><div><strong>Avec des enfants ou un chien.</strong> <span>Le matériel et les conseils qui vont avec.</span></div></li>
             <li><div><strong>Tes objets perso.</strong> <span>Ajoute ce qui ne quitte jamais ton sac, et coche au fur et à mesure.</span></div></li>
           </ul>
           <p class="body">Besoin d'aide pour choisir ? Un lien « Comment le choisir ? » mène de ta liste au <a href="/guide-materiel/">guide matériel</a> : sac, chaussures, duvet, tente, vêtements, eau et trousse de secours.</p>
-        </div>
-        <div class="feature-visuel"><div class="tel"><img src="/img/sac.jpg" alt="Capture de l&#x27;appli HIKE : Prépare ton sac, avec le nombre de jours et de nuits, la météo minimale et maximale, le niveau et l&#x27;hébergement." width="620" height="1342" loading="lazy" decoding="async"></div></div>
       </div>
+      <div class="tel incline"><img src="/img/sac.jpg" alt="Capture de l&#x27;appli HIKE : Prépare ton sac, avec le nombre de jours et de nuits, la météo minimale et maximale, le niveau et l&#x27;hébergement." width="620" height="1342" loading="lazy" decoding="async"></div>
     </section>
-    <section class="r-bloc">
-      <div class="feature inverse">
-        <div class="feature-text">
-          <span class="etiquette premium">Premium</span><h2>Ton carnet de route, jour par jour</h2>
-          <p class="body">Toute ta rando dans un carnet qui s'ouvre sans réseau.</p>
-          <ul class="points">
+    <section class="fonction revele inverse">
+      <div class="fonction-texte">
+        <span class="etiq premium">Premium</span><h2>Ton carnet de route, jour par jour</h2>
+        <p class="body">Toute ta rando dans un carnet qui s'ouvre sans réseau.</p>
+          <ul class="coches">
             <li><div><strong>Où trouver de l'eau,</strong> <span>au kilomètre près, et les longues portions sans eau connue.</span></div></li>
             <li><div><strong>Où manger et faire tes courses,</strong> <span>boulangeries, commerces, cafés et restaurants.</span></div></li>
             <li><div><strong>Les passages à marée</strong> <span>à vérifier avant de partir.</span></div></li>
             <li><div><strong>Ton hébergement de chaque soir</strong> <span>et ce qu'il reste à réserver.</span></div></li>
           </ul>
-        </div>
-        <div class="feature-visuel"><div class="tel"><img src="/img/carnet-route.jpg" alt="Capture de l&#x27;appli HIKE : carnet de route Dinard → Saint-Cast-le-Guildo, jour 1, avec les points d&#x27;eau au kilomètre près et les passages à marée." width="620" height="1342" loading="lazy" decoding="async"></div></div>
       </div>
+      <div class="tel incline"><img src="/img/carnet-route.jpg" alt="Capture de l&#x27;appli HIKE : carnet de route Dinard → Saint-Cast-le-Guildo, jour 1, avec les points d&#x27;eau au kilomètre près et les passages à marée." width="620" height="1342" loading="lazy" decoding="async"></div>
     </section>
-    <section class="r-bloc r-faq">
-      <h2>Questions fréquentes</h2>
-      <div class="faq">
+    <section class="bloc" aria-labelledby="questions-titre">
+    <div class="bloc-tete"><p class="surtitre">Questions fréquentes</p><h2 class="titre-section" id="questions-titre">Tu te demandes peut-être…</h2></div>
+    <div class="faq-d">
       <details><summary>Est-ce que je peux faire seulement un morceau du GR34 ?</summary><p>Oui. Choisis « Entre deux villages » : tu indiques ton départ et ton arrivée, et HIKE découpe seulement cette portion.</p></details>
       <details><summary>Combien de kilomètres prévoir par jour ?</summary><p>Ça dépend de toi. Règle tes km par jour au maximum : HIKE affiche ensuite le niveau de chaque étape, pour que tu ajustes avant de partir.</p></details>
       <details><summary>Le bivouac est-il autorisé sur le GR34 ?</summary><p>Seulement sur les aires de bivouac autorisées : le camping sauvage est interdit sur la plus grande partie du littoral (plages, sites protégés). HIKE te montre les aires autorisées quand tu choisis le bivouac.</p></details>
       <details><summary>Est-ce que HIKE réserve mes hébergements ?</summary><p>Non : tu réserves directement auprès de l'hébergement. HIKE te montre ceux de chaque arrivée, avec leurs coordonnées, et en Premium tu notes ton choix pour chaque soir.</p></details>
-      </div>
-    </section>
-    <nav class="r-suite" aria-label="Rubrique précédente et suivante"><a class="prec" href="/"><small>Retour</small>Accueil</a><a class="suiv" href="/sur-le-sentier/"><small>Suivant</small>Sur le sentier</a></nav>
+    </div>
+  </section>
+    <nav class="voisins" aria-label="Rubrique précédente et suivante"><a href="/"><small>← Retour</small>Accueil</a><a class="suiv" href="/sur-le-sentier/"><small>Suivant →</small>Sur le sentier</a></nav>
+  </div>
   </main>
 <footer class="pied">
   <div class="wrap">
@@ -227,6 +230,32 @@
   </div>
 </footer>
 <script src="/assets/menu.js"></script>
+<script>
+// Apparition douce au défilement (désactivée si l'on préfère moins d'animations, voir hike.css).
+(function () {
+  var vus = document.querySelectorAll('.revele');
+  if (!('IntersectionObserver' in window)) { vus.forEach(function (el) { el.classList.add('vu'); }); return; }
+  var obs = new IntersectionObserver(function (e) {
+    e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); obs.unobserve(x.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  vus.forEach(function (el) { obs.observe(el); });
+})();
+</script>
+<script>
+// Le haut de page reste en place et recule doucement pendant que le contenu monte par-dessus.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var scene = document.querySelector('.haut-in');
+  if (!scene) return;
+  function reculer() {
+    var p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+    scene.style.transform = 'scale(' + (1 - p * 0.08) + ')';
+    scene.style.opacity = String(1 - p * 0.7);
+  }
+  window.addEventListener('scroll', function () { requestAnimationFrame(reculer); }, { passive: true });
+})();
+</script>
+
 <script src="/assets/simulateur.js"></script>
 </body>
 </html>
