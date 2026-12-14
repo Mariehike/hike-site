@@ -89,7 +89,8 @@
 .prix b { font-size: 22px; font-weight: 800; }
 .prix span { color: var(--muted); }
 .prix .fig { color: var(--ink); font-size: 1.15em; }
-.prix-premium { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.prix-premium { background: var(--ink); border: 2px solid #C9A13B; color: var(--paper); box-shadow: 0 0 0 1px rgba(241, 210, 122, .35); }
+.prix-premium b { color: #E9C46A; }
 .prix-premium span { color: color-mix(in srgb, var(--paper) 80%, transparent); }
 .prix-premium .fig { color: var(--paper); }
 
