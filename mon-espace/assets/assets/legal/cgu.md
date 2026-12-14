@@ -87,7 +87,7 @@ L'Éditeur peut faire évoluer, ajouter ou retirer des fonctions à tout moment,
 
 *7.6 Secours.* L'Application n'est pas un service d'urgence. En cas d'accident, l'Utilisateur appelle le 112 (numéro d'urgence européen) ou, en mer et sur le littoral, le 196. Le bouton SOS ne prévient personne automatiquement, ni les secours ni un proche : il affiche les numéros d'urgence et la position à donner, ouvre l'appel vers le 112 quand l'Utilisateur le touche, et prépare un SMS que l'Utilisateur envoie lui-même. Le partage de position en direct n'envoie aucune alerte, même si l'Utilisateur s'arrête, se blesse ou ne donne plus de nouvelles : ses proches voient seulement sa dernière position s'ils ouvrent le lien de suivi ou l'Application.
 
-*7.7 Signalement.* L'Utilisateur peut signaler depuis l'Application un problème sur le sentier (obstacle, passage effondré, déviation, point d'eau à sec). Ces signalements sont publiés par les randonneurs et ne sont pas vérifiés par l'Éditeur. L'Éditeur les examine dans les meilleurs délais, sans pouvoir garantir une mise à jour immédiate.
+*7.7 Signalement.* L'Utilisateur peut signaler depuis l'Application un problème sur le sentier (obstacle, passage effondré, déviation, point d'eau à sec). Ces signalements sont publiés par les randonneurs sans vérification préalable de l'Éditeur. L'Éditeur les relit dans les meilleurs délais, sans pouvoir garantir une mise à jour immédiate.
 
 *7.8 Passages à marée.* Les passages soumis à la marée ont été repérés d'après OpenStreetMap, puis sont confirmés ou corrigés par les réponses des Utilisateurs qui y passent. Leur liste peut être incomplète et leurs règles inexactes : un passage non indiqué peut être submersible. L'Utilisateur vérifie l'heure de la marée avant de partir et suit les panneaux sur place.
 
@@ -226,7 +226,7 @@ L'Éditeur traite les données personnelles des Utilisateurs dans le respect du 
 - la position GPS sert au fonctionnement de la carte, du suivi et des outils de sécurité ; seul un résumé de chaque randonnée est conservé, pas la trace détaillée ;
 - l'Application n'affiche aucune publicité et n'utilise aucun traceur publicitaire ; les communications marketing ne s'activent qu'avec l'accord de l'Utilisateur ;
 - le paiement de Premium est géré par Apple ou Google ; l'Éditeur reçoit seulement le statut de l'abonnement ou du pass ;
-- l'Utilisateur peut accéder à ses données, les corriger, les exporter depuis l'onglet Profil et les supprimer, notamment en supprimant son Compte. Il peut aussi saisir la CNIL.
+- l'Utilisateur peut accéder à ses données, les corriger, les exporter depuis Profil › Mon compte › « Exporter mes données » et les supprimer, notamment en supprimant son Compte. Il peut aussi saisir la CNIL.
 
 **Article 16 — Suspension et résiliation**
 
