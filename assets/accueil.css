@@ -8,10 +8,11 @@
 .haut { position: sticky; top: 0; z-index: 0; isolation: isolate; color: var(--ink); background: var(--paper); overflow: hidden;
   min-height: min(760px, 92svh); display: flex; align-items: center; }
 .haut picture { position: absolute; inset: 0; z-index: -2; }
-.haut-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
-/* Voile clair : en haut sur téléphone (le texte), à gauche sur ordinateur ; le reste de la photo reste net. */
+.haut-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; filter: saturate(1.18) contrast(1.06); }
+/* Voile clair : en haut sur téléphone (le texte), à gauche sur ordinateur ; le reste de la photo reste net.
+   Allégé le 14/12/2026 (« la photo est trop blanche ») : il ne couvre plus que la zone du texte. */
 .haut::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 90%, transparent) 55%, color-mix(in srgb, var(--paper) 30%, transparent) 78%, transparent 100%); }
+  background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 94%, transparent) 0%, color-mix(in srgb, var(--paper) 78%, transparent) 30%, color-mix(in srgb, var(--paper) 35%, transparent) 50%, transparent 66%); }
 .haut-in { width: 100%; display: grid; justify-items: start; text-align: left; gap: 18px; padding-top: 104px; padding-bottom: 72px; }
 .haut .surtitre { color: var(--red-ink); margin: 0; }
 .haut h1 { margin: 0; max-width: 13em; font: 900 clamp(36px, 5.2vw, 68px)/1.04 var(--font); letter-spacing: -.02em; text-wrap: balance; }
@@ -22,7 +23,7 @@
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 @media (min-width: 760px) {
   .haut-photo { object-position: 50% 60%; }
-  .haut::before { background: linear-gradient(90deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 88%, transparent) 38%, transparent 66%); }
+  .haut::before { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 92%, transparent) 0%, color-mix(in srgb, var(--paper) 70%, transparent) 30%, color-mix(in srgb, var(--paper) 20%, transparent) 46%, transparent 58%); }
   .haut-in { padding-top: 96px; padding-bottom: 56px; }
 }
 /* Lieu de la photo, discret en bas à droite. */
