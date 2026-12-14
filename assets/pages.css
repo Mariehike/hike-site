@@ -164,8 +164,6 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 @media (min-width: 900px) { .appel-sombre { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); padding: 56px 64px; } }
 
 /* ---------- téléphone qui se redresse au survol (rubriques) ---------- */
-.incline { transition: transform .5s cubic-bezier(.2, .8, .2, 1); transform: perspective(1200px) rotateY(-8deg) rotate(-2deg); }
-.incline:hover { transform: perspective(1200px) rotateY(0) rotate(0) translateY(-6px); }
 
 /* =====================================================================
    PAGE D'ÉTAPE
@@ -183,7 +181,6 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .bandeau.etape-longue { max-width: 46rem; margin: 28px 0 0; padding: 18px 22px; border-radius: 20px; font-size: 16px; }
 
 .page-etape .raisons { margin-top: 90px; }
-.raisons .etape-lieux { margin: -28px auto 28px; max-width: 40em; font-size: clamp(17px, 1.8vw, 19px); color: var(--muted); }
 .lieux-puces { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 40px; padding: 0; list-style: none; max-width: 52rem; }
 .lieux-puces li { margin: 0; padding: 9px 16px; border-radius: 999px; background: var(--card); border: 1px solid rgba(227, 6, 19, .35); font-weight: 700; font-size: 15px; }
 .compte b { display: block; font-size: 40px; font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--red); margin-bottom: 8px; }
@@ -267,7 +264,6 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 
 /* ---------- moins d'animations ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .incline, .voisins a, .faq-d details, .faq-d summary::after, .rubriques-pastilles a { transition: none; }
-  .incline, .incline:hover { transform: none; }
+  .voisins a, .faq-d details, .faq-d summary::after, .rubriques-pastilles a { transition: none; }
   .voisins a:hover, .rubriques-pastilles a:hover { transform: none; }
 }
