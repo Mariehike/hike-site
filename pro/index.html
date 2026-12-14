@@ -64,7 +64,7 @@
     <a href="/guide-materiel/">Guide matériel</a>
     <a href="/randonner-au-feminin/">Randonner au féminin</a>
     <a href="/aide/">Aide</a>
-    <a href="mailto:contact@hikeapp.fr">Nous écrire</a>
+    <a href="/contact/">Contact</a>
   </nav>
   <p class="tiroir-sortie">Sur iPhone et Android au printemps 2027.</p>
 </aside>
@@ -72,7 +72,7 @@
 <main class="wrap">
 <h1>Tu accueilles des randonneurs ?</h1>
 <p class="lead">Gîte, camping, hôtel, chambre d'hôte, restaurant, café, commerce, office de tourisme ou lieu à visiter le long du GR34 et sur les îles bretonnes : ta fiche est peut-être déjà dans HIKE. Aide-nous à la garder juste, c'est gratuit.</p>
-<p><a class="bouton" href="mailto:contact@hikeapp.fr?subject=Ma%20fiche%20dans%20HIKE&amp;body=Nom%20de%20l%27%C3%A9tablissement%20%3A%0ACommune%20%3A%0AType%20(g%C3%AEte%2C%20camping%2C%20restaurant%2C%20commerce%2C%20office%20de%20tourisme%2C%20lieu%20%C3%A0%20visiter%E2%80%A6)%20%3A%0ACe%20qu%27il%20faut%20ajouter%20ou%20corriger%20(horaires%2C%20t%C3%A9l%C3%A9phone%2C%20site%2C%20p%C3%A9riode%20d%27ouverture%2C%20accueil%20des%20randonneurs%E2%80%A6)%20%3A%0A">Écrire pour ma fiche</a></p>
+<p><a class="bouton" href="#formulaire">Mettre ma fiche à jour</a></p>
 <h2>Pourquoi c'est utile</h2>
 <ul>
 <li><strong>Avec HIKE, les randonneurs préparent leurs étapes</strong> : où dormir le soir, où manger, où trouver de l'eau. Une fiche à jour, ce sont des randonneurs qui savent que tu es ouvert.</li>
@@ -86,8 +86,25 @@
 <li>Accueil des randonneurs : accueil pour une seule nuit, petit-déjeuner tôt, panier-repas, point d'eau, recharge de téléphone, chiens acceptés</li>
 <li>Un établissement qui manque, qui a fermé ou changé de nom</li>
 </ul>
-<h2>Comment faire</h2>
-<p>Pour l'instant, écris-nous avec le bouton en haut de la page, ou directement à <a href="mailto:contact@hikeapp.fr">contact@hikeapp.fr</a> : on met ta fiche à jour à la main, en général sous une semaine.</p>
+<h2>Ta fiche, en deux minutes</h2>
+<p>Remplis ce formulaire : on met ta fiche à jour à la main, en général sous une semaine, et on te répond par e-mail. Tu peux aussi écrire à <a href="mailto:contact@hikeapp.fr">contact@hikeapp.fr</a>.</p>
+<form class="formulaire" id="formulaire" data-contact="pro" data-merci="Merci, ta demande est bien partie. On met ta fiche à jour à la main, en général sous une semaine, et on te répond par e-mail." method="post" action="#" novalidate>
+      <div class="duo">
+        <label>Nom de l'établissement<input type="text" name="etablissement" autocomplete="organization" maxlength="120" required></label>
+        <label>Commune<input type="text" name="commune" autocomplete="address-level2" maxlength="80" required></label>
+      </div>
+      <label>Activité<select name="activite" required><option value="">Choisis…</option><option value="hebergement">Hébergement (gîte, camping, hôtel, chambre d&#x27;hôte)</option><option value="restauration">Restaurant, café, bar</option><option value="commerce">Commerce</option><option value="tourisme">Office de tourisme</option><option value="lieu">Lieu à visiter</option><option value="autre">Autre</option></select></label>
+      <div class="duo">
+        <label>Ton nom<input type="text" name="nom" autocomplete="name" maxlength="80" required></label>
+        <label>Ton e-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      </div>
+      <label>Téléphone <span class="facultatif">(facultatif)</span><input type="tel" name="telephone" autocomplete="tel" maxlength="20"></label>
+      <label>Ce qu'il faut ajouter ou corriger<textarea name="message" maxlength="3000" required placeholder="Horaires, période d'ouverture, téléphone, site, accueil des randonneurs (une seule nuit, petit-déjeuner tôt, panier-repas, recharge du téléphone, chiens)…"></textarea></label>
+      <div class="piege" aria-hidden="true"><label>Ne remplis pas ce champ<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+      <p class="mention">Ton message arrive par e-mail à Marie, qui te répond depuis contact@hikeapp.fr. Il n'est pas gardé sur le site. Plus de détails dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+      <button type="submit">Envoyer ma demande</button>
+      <p class="formulaire-message" role="status" aria-live="polite"></p>
+    </form>
 <h2>Bientôt</h2>
 <p>Un espace pro où tu pourras mettre ta fiche à jour toi-même, et des affichettes avec un QR code pour tes clients randonneurs. Tu travailles dans un office de tourisme ? On serait ravis d'en parler avec toi dès maintenant.</p>
 </main>
@@ -113,12 +130,85 @@
         <p>La rando qui s'adapte à toi · <a href="mailto:contact@hikeapp.fr">contact@hikeapp.fr</a></p>
       </div>
       <nav aria-label="Informations">
-        <a href="/gr34/">Le GR34</a><a href="/aide/">Aide</a><a href="/pro/">Pour les professionnels</a><a href="/cgu/">Conditions d'utilisation</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="/suppression-compte/">Supprimer mon compte</a>
+        <a href="/gr34/">Le GR34</a><a href="/aide/">Aide</a><a href="/pro/">Pour les professionnels</a><a href="/contact/">Contact</a><a href="/cgu/">Conditions d'utilisation</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="/suppression-compte/">Supprimer mon compte</a>
       </nav>
     </div>
   </div>
 </footer>
 <script src="/assets/menu.js"></script>
-
+<style>
+.formulaire { display: grid; gap: 16px; max-width: 38em; margin: 20px 0 0; padding: 24px; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); }
+.formulaire .duo { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); }
+.formulaire label { display: grid; gap: 6px; font-weight: 700; }
+.formulaire .facultatif { font-weight: 400; color: var(--muted); }
+.formulaire input, .formulaire select, .formulaire textarea { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit;
+  font-weight: 400; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; }
+.formulaire textarea { min-height: 9em; resize: vertical; }
+.formulaire input:focus-visible, .formulaire select:focus-visible, .formulaire textarea:focus-visible { outline: 3px solid var(--red); outline-offset: 1px; }
+.formulaire button { min-height: 48px; padding: 12px 28px; border: 0; border-radius: 999px; font: inherit; font-weight: 800;
+  background: var(--red); color: var(--on-red); cursor: pointer; justify-self: start; }
+.formulaire button[disabled] { opacity: .6; cursor: progress; }
+.formulaire .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.formulaire .mention { margin: 0; font-size: 14px; color: var(--muted); }
+.formulaire-message { margin: 0; font-weight: 700; }
+.formulaire-message.erreur { color: var(--red-ink); }
+.coordonnees { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); margin: 8px 0 32px; }
+.coordonnees .carte { padding: 20px 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.coordonnees .carte p { margin: 4px 0 0; }
+.coordonnees .carte a { font-weight: 800; }
+</style>
+<script>
+(function () {
+  var URL_CONTACT = "https://cnoywnzhuztapmzgzaep.supabase.co/functions/v1/contact";
+  var debut = Date.now();
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-contact]'), function (form) {
+    var message = form.querySelector('.formulaire-message');
+    var bouton = form.querySelector('button[type=submit]');
+    function dire(texte, erreur) {
+      message.textContent = texte;
+      message.className = 'formulaire-message' + (erreur ? ' erreur' : '');
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (bouton.disabled) return;
+      var manque = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (c) { return !c.value.trim(); });
+      if (manque.length) {
+        dire('Il manque une information : remplis les champs obligatoires.', true);
+        manque[0].focus();
+        return;
+      }
+      var donnees = { type: form.getAttribute('data-contact'), piege: form.elements.site_web.value, ms: Date.now() - debut };
+      Array.prototype.forEach.call(form.querySelectorAll('input[name], select[name], textarea[name]'), function (c) {
+        if (c.name !== 'site_web') donnees[c.name] = c.value.trim();
+      });
+      bouton.disabled = true;
+      dire('Envoi en cours…', false);
+      fetch(URL_CONTACT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; }); })
+        .then(function (r) {
+          if (r.status === 200 && r.json.ok) {
+            dire(form.getAttribute('data-merci'), false);
+            form.reset();
+            bouton.disabled = false;
+          } else if (r.status === 400 && r.json.erreur === 'email') {
+            dire('Cette adresse e-mail ne semble pas valide : vérifie-la et réessaie.', true);
+            bouton.disabled = false;
+          } else if (r.status === 400) {
+            dire('Il manque une information ou elle est mal écrite : vérifie le formulaire et réessaie.', true);
+            bouton.disabled = false;
+          } else {
+            dire('Le message n\u2019a pas pu partir. Réessaie dans un moment, ou écris à contact@hikeapp.fr.', true);
+            bouton.disabled = false;
+          }
+        })
+        .catch(function () {
+          dire('Le message n\u2019a pas pu partir. Réessaie dans un moment, ou écris à contact@hikeapp.fr.', true);
+          bouton.disabled = false;
+        });
+    });
+  });
+})();
+</script>
 </body>
 </html>
