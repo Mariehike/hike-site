@@ -61,6 +61,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
   .chiffres-liste li { padding: 24px 26px; }
   .chiffres-liste li + li { border-left: 1px solid var(--line); }
   .chiffres-liste li:nth-child(n+3) { border-top: 0; }
+  .chiffres-liste.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ---------- 3. Pourquoi HIKE : fond sable rosé, quatre cartes au tour rouge lumineux (version claire du 14/12/2026) ---------- */

@@ -53,3 +53,6 @@
 .coches.numerotee { counter-reset: rang; }
 .coches.numerotee li { counter-increment: rang; }
 .coches.numerotee li::before { content: counter(rang); background-image: none; display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; }
+
+/* Appel sans téléphone (Courir sur le sentier : pas encore de capture du mode trail) : toute la largeur */
+.appel-sombre.sans-tel { grid-template-columns: minmax(0, 1fr); }

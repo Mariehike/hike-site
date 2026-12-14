@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E30613">
+<script>document.documentElement.classList.add('js')</script>
 <title>Courir sur le sentier : les conseils HIKE pour le trail</title>
 <meta name="description" content="Préparation, eau, équipement, sécurité et partage du sentier : les conseils HIKE pour courir le GR34 et le tour des îles.">
 <link rel="canonical" href="https://hikeapp.fr/courir-sur-le-sentier/">
@@ -26,15 +27,17 @@
 <link rel="stylesheet" href="/assets/hike.css">
 <link rel="stylesheet" href="/assets/menu.css">
 <link rel="stylesheet" href="/assets/rubriques.css">
-<link rel="stylesheet" href="/assets/guide.css">
+<link rel="stylesheet" href="/assets/pages.css?v=f4f85ac933">
+<link rel="stylesheet" href="/assets/departement.css?v=81c2847b58">
+<link rel="stylesheet" href="/assets/guide-fiche.css?v=fd6fcaa099">
 </head>
-<body>
-<header class="entete">
+<body class="photo-pleine page-rubrique page-guide">
+<header class="entete sur-photo">
   <div class="wrap entete-in">
     <button class="tiroir-bouton" type="button" aria-controls="tiroir" aria-expanded="false" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     <a class="marque" href="/" aria-label="HIKE, accueil"><span class="logo"><svg class="logo-symbole" viewBox="0 -3 100 100" aria-hidden="true"><path d="M8 82 C10 62 22 48 38 48 C30 52 29 62 36 66 C42 69.43 48.8 64.4 52 57 L63.5 30.4 Q65.95 24.74 68.5 30.4 L92 82 Z"/><circle cx="84" cy="16" r="10.5"/></svg></span><span class="marque-mot" aria-hidden="true">HIKE</span></a>
-    <nav class="menu" aria-label="Menu principal"><a href="/preparer/" aria-current="page">L&#x27;appli</a><a href="/gr34/">Le GR34</a><a href="/tarifs/">Tarifs</a><a href="/aide/">Aide</a><a href="/pro/">Professionnels</a><a href="/mon-espace/">Mon espace</a></nav>
+    <nav class="menu" aria-label="Menu principal"><a href="/preparer/" aria-current="page">L&#x27;appli</a><a href="/gr34/">Le GR34</a><a href="/tarifs/">Tarifs</a><a href="/aide/">Aide</a><a href="/pro/">Professionnels</a><a class="btn-bulle" href="/mon-espace/">Mon espace</a></nav>
   </div>
 </header>
 <div class="tiroir-voile" hidden></div>
@@ -69,54 +72,45 @@
   </nav>
   <p class="tiroir-sortie">Sur iPhone et Android au printemps 2027.</p>
 </aside>
-<section class="tete-photo" style="--photo:url(/img/photos/sentier-plage-dos.jpg)">
-    <div class="wrap tete-photo-in">
-      <p class="fil"><a href="/">Accueil</a> › Courir sur le sentier</p>
-      <p class="surtitre">Conseils de trail</p>
-      <h1>Courir sur le sentier</h1>
-      <p class="lead">Les conseils HIKE pour courir le GR34 et le tour des îles : préparation, eau, équipement, sécurité et partage du sentier.</p>
-    </div>
-  </section>
+<section class="haut" aria-labelledby="haut-titre">
+  <picture>
+    <img class="haut-photo" src="/img/photos/sentier-caillebotis.jpg" alt="Un sentier en caillebotis qui monte entre les fougères" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="wrap haut-in">
+    <p class="fil"><a href="/">Accueil</a> › Courir sur le sentier</p>
+    <span class="badge">Conseils de trail</span>
+    <h1 id="haut-titre">Courir sur le sentier</h1>
+    <p class="haut-lead">Les conseils HIKE pour courir le GR34 et le tour des îles : préparation, eau, équipement, sécurité et partage du sentier.</p>
+    <div class="haut-actions"><a class="cta" href="#appli">Prépare ton trail</a><a class="bouton-verre" href="/guide-materiel/">Le guide matériel</a></div>
+  </div>
+</section>
   <main>
-  <div class="rubrique wrap">
-  </div>
-  <section class="bandeau-sombre" aria-labelledby="trail-hike">
-    <div class="wrap">
-      <p class="surtitre"><span class="etiquette">À découvrir</span>&nbsp; Le trail dans HIKE</p>
-      <h2 class="titre-section" id="trail-hike">Tes sentiers, aussi en courant.</h2>
-      <div class="tuiles">
-        <div class="tuile">
-          <h3>Trails recommandés</h3>
-          <p>Six tours d'île à courir en boucle et huit beaux tronçons du GR34, avec la distance, le dénivelé et une durée estimée à une allure de 7 min 30 par km.</p>
-        </div>
-        <div class="tuile">
-          <h3>Sur plusieurs jours</h3>
-          <p>Ton trail découpé en étapes, avec un hébergement chaque soir et la durée de chaque journée à ton allure cible.</p>
-        </div>
-        <div class="tuile">
-          <h3>Pendant la course</h3>
-          <p>Ton allure, le prochain ravito (eau, boulangerie, commerce) et le bouton SOS, toujours à l'écran.</p>
-        </div>
-      </div>
+<div class="wrap chiffres-carte revele"><ul class="chiffres-liste trois" aria-label="Le trail dans HIKE en chiffres">
+    <li><b>14</b><span>trails recommandés</span></li>
+    <li><b>6</b><span>tours d'île à courir en boucle</span></li>
+    <li><b>7 min 30</b><span>par km, l'allure de référence</span></li>
+  </ul></div>
+<section class="raisons" aria-labelledby="trail-hike"><div class="wrap"><p class="surtitre">Le trail dans HIKE</p><h2 class="titre-section" id="trail-hike">Tes sentiers, aussi en courant.</h2><div class="raisons-grille"><article class="raison revele" style="--delai: 0ms"><h3>Trails recommandés</h3><p>Six tours d&#x27;île à courir en boucle et huit beaux tronçons du GR34, avec la distance, le dénivelé et une durée estimée à une allure de 7 min 30 par km.</p></article><article class="raison revele" style="--delai: 80ms"><h3>Sur plusieurs jours</h3><p>Ton trail découpé en étapes, avec un hébergement chaque soir et la durée de chaque journée à ton allure cible.</p></article><article class="raison revele" style="--delai: 160ms"><h3>Pendant la course</h3><p>Ton allure, le prochain ravito (eau, boulangerie, commerce) et le bouton SOS, toujours à l&#x27;écran.</p></article></div></div></section>
+<div class="wrap section"><section class="fonction sans-visuel revele"><div class="fonction-texte"><h2>1. Préparer ta sortie</h2><ul class="coches"><li><div><strong>Choisis une distance que tu sais tenir sur un terrain qui monte et descend sans cesse :</strong> <span>sur le sentier côtier, les relances sont nombreuses et le dénivelé s'accumule vite.</span></div></li><li><div><strong>Renseigne ton allure cible dans « Créer mon trail » :</strong> <span>HIKE calcule ta durée et ton heure d'arrivée, et les envoie à ton proche si tu le préviens.</span></div></li><li><div><strong>Regarde les horaires de marée avant de partir :</strong> <span>certains passages et les îles accessibles à pied ne se franchissent qu'à marée basse.</span></div></li><li><div><strong>Télécharge la carte de ton parcours pour l'avoir hors-ligne :</strong> <span>le réseau est souvent faible sur la côte et sur les îles.</span></div></li><li><div><strong>Pour un tour d'île, regarde l'heure du dernier bateau du retour et garde de la marge :</strong> <span>un tour plus long que prévu peut te laisser sur l'île.</span></div></li></ul></div></section></div>
+<div class="wrap section"><section class="fonction sans-visuel revele"><div class="fonction-texte"><h2>2. Eau et ravitaillement</h2><ul class="coches"><li><div>Bois un peu et souvent, sans attendre d'avoir soif, surtout par temps chaud ou venteux.</div></li><li><div><strong>Pars avec plus d'eau qu'en rando :</strong> <span>sur le littoral, les points d'eau sont rares et parfois fermés hors saison.</span></div></li><li><div><strong>Choisis tes ravitos dans « Créer mon trail » :</strong> <span>pendant la course, HIKE t'indique le prochain et la distance qui t'en sépare.</span></div></li><li><div><strong>Emporte de quoi manger pour les sorties de plus d'une heure :</strong> <span>fruits secs, barres, compotes.</span></div></li></ul></div></section></div>
+<div class="wrap section"><section class="fonction sans-visuel revele"><div class="fonction-texte"><h2>3. Équipement</h2><ul class="coches"><li><div><strong>Des chaussures de trail avec une bonne accroche :</strong> <span>rochers, sable, herbe mouillée et racines se succèdent.</span></div></li><li><div>Un sac ou un gilet d'hydratation pour porter l'eau, le téléphone et un coupe-vent.</div></li><li><div><strong>Un coupe-vent léger :</strong> <span>sur la côte, le temps change vite.</span></div></li><li><div>Une couverture de survie et quelques pansements, qui ne prennent presque pas de place.</div></li><li><div>Un téléphone chargé, et une batterie si la sortie est longue.</div></li><li><div>Une frontale si tu risques de finir à la tombée de la nuit.</div></li></ul></div></section></div>
+<div class="wrap section"><section class="fonction sans-visuel revele"><div class="fonction-texte"><h2>4. Sécurité sur le sentier côtier</h2><ul class="coches"><li><div><strong>Reste sur le sentier balisé et ralentis près des bords de falaise :</strong> <span>le sol peut être instable.</span></div></li><li><div><strong>Les rochers mouillés et les algues glissent :</strong> <span>marche plutôt que de courir dans ces passages.</span></div></li><li><div>Ne t'engage jamais dans un passage que la marée montante peut couper.</div></li><li><div><strong>Préviens un proche de ton parcours et de ton heure d'arrivée :</strong> <span>HIKE le propose dans « Avant de partir ». Tu peux aussi partager ta position en direct.</span></div></li><li><div>En cas de problème, le bouton SOS de l'écran de course donne les numéros d'urgence et les secours les plus proches, même hors-ligne.</div></li></ul></div></section></div>
+<div class="wrap section"><section class="fonction sans-visuel revele"><div class="fonction-texte"><h2>5. Partager le sentier</h2><ul class="coches"><li><div><strong>Le sentier côtier est étroit :</strong> <span>ralentis en croisant ou en doublant des randonneurs, et préviens-les de loin avec un « bonjour » ou un « je passe à gauche ».</span></div></li><li><div><strong>Ne coupe pas les lacets :</strong> <span>cela abîme le sentier et les falaises.</span></div></li><li><div>Ne laisse rien derrière toi, pas même les emballages de barres ou de gels.</div></li><li><div>Respecte les zones protégées et les propriétés privées que traverse parfois le sentier.</div></li></ul></div></section></div>
+<div class="wrap section"><section class="fonction sans-visuel revele"><div class="fonction-texte"><h2>6. Après la course</h2><ul class="coches"><li><div>Hydrate-toi et mange dans l'heure qui suit.</div></li><li><div>Prends quelques minutes pour t'étirer doucement et marcher.</div></li><li><div><strong>Partage ta sortie dans le fil HIKE, avec une photo :</strong> <span>elle donnera des idées à d'autres traileurs.</span></div></li></ul></div></section></div>
+<div class="wrap section"><div class="appel-sombre sans-tel" id="appli">
+    <div>
+      <p class="surtitre">Dans l'appli</p>
+      <h2>Prépare ton trail avec HIKE.</h2>
+      <ul class="coches">
+            <li><div><strong>Ta distance et ton allure cible,</strong> <span>HIKE calcule ta durée et ton heure d'arrivée.</span></div></li>
+            <li><div><strong>Tes ravitos choisis à l'avance,</strong> <span>le prochain toujours à l'écran.</span></div></li>
+            <li><div><strong>Le bouton SOS</strong> <span>sur l'écran de course.</span></div></li>
+          </ul>
+      <div class="actions"><a class="cta" href="/preparer/">Découvrir l'appli</a><p class="note">Sur iPhone et Android au printemps 2027.</p></div>
     </div>
-  </section>
-  <div class="rubrique wrap">
-    <article class="r-bloc g-fiche">
-      <h2>1. Préparer ta sortie</h2>
-      <ul><li>Choisis une distance que tu sais tenir sur un terrain qui monte et descend sans cesse : sur le sentier côtier, les relances sont nombreuses et le dénivelé s&#x27;accumule vite.</li><li>Renseigne ton allure cible dans « Créer mon trail » : HIKE calcule ta durée et ton heure d&#x27;arrivée, et les envoie à ton proche si tu le préviens.</li><li>Regarde les horaires de marée avant de partir : certains passages et les îles accessibles à pied ne se franchissent qu&#x27;à marée basse.</li><li>Télécharge la carte de ton parcours pour l&#x27;avoir hors-ligne : le réseau est souvent faible sur la côte et sur les îles.</li><li>Pour un tour d&#x27;île, regarde l&#x27;heure du dernier bateau du retour et garde de la marge : un tour plus long que prévu peut te laisser sur l&#x27;île.</li></ul>
-      <h2>2. Eau et ravitaillement</h2>
-      <ul><li>Bois un peu et souvent, sans attendre d&#x27;avoir soif, surtout par temps chaud ou venteux.</li><li>Pars avec plus d&#x27;eau qu&#x27;en rando : sur le littoral, les points d&#x27;eau sont rares et parfois fermés hors saison.</li><li>Choisis tes ravitos dans « Créer mon trail » : pendant la course, HIKE t&#x27;indique le prochain et la distance qui t&#x27;en sépare.</li><li>Emporte de quoi manger pour les sorties de plus d&#x27;une heure : fruits secs, barres, compotes.</li></ul>
-      <h2>3. Équipement</h2>
-      <ul><li>Des chaussures de trail avec une bonne accroche : rochers, sable, herbe mouillée et racines se succèdent.</li><li>Un sac ou un gilet d&#x27;hydratation pour porter l&#x27;eau, le téléphone et un coupe-vent.</li><li>Un coupe-vent léger : sur la côte, le temps change vite.</li><li>Une couverture de survie et quelques pansements, qui ne prennent presque pas de place.</li><li>Un téléphone chargé, et une batterie si la sortie est longue.</li><li>Une frontale si tu risques de finir à la tombée de la nuit.</li></ul>
-      <h2>4. Sécurité sur le sentier côtier</h2>
-      <ul><li>Reste sur le sentier balisé et ralentis près des bords de falaise : le sol peut être instable.</li><li>Les rochers mouillés et les algues glissent : marche plutôt que de courir dans ces passages.</li><li>Ne t&#x27;engage jamais dans un passage que la marée montante peut couper.</li><li>Préviens un proche de ton parcours et de ton heure d&#x27;arrivée : HIKE le propose dans « Avant de partir ». Tu peux aussi partager ta position en direct.</li><li>En cas de problème, le bouton SOS de l&#x27;écran de course donne les numéros d&#x27;urgence et les secours les plus proches, même hors-ligne.</li></ul>
-      <h2>5. Partager le sentier</h2>
-      <ul><li>Le sentier côtier est étroit : ralentis en croisant ou en doublant des randonneurs, et préviens-les de loin avec un « bonjour » ou un « je passe à gauche ».</li><li>Ne coupe pas les lacets : cela abîme le sentier et les falaises.</li><li>Ne laisse rien derrière toi, pas même les emballages de barres ou de gels.</li><li>Respecte les zones protégées et les propriétés privées que traverse parfois le sentier.</li></ul>
-      <h2>6. Après la course</h2>
-      <ul><li>Hydrate-toi et mange dans l&#x27;heure qui suit.</li><li>Prends quelques minutes pour t&#x27;étirer doucement et marcher.</li><li>Partage ta sortie dans le fil HIKE, avec une photo : elle donnera des idées à d&#x27;autres traileurs.</li></ul>
-    </article>
-    <nav class="r-suite" aria-label="Pour aller plus loin"><a class="prec" href="/guide-materiel/"><small>À lire aussi</small>Le guide matériel</a><a class="suiv" href="/secours/"><small>À lire aussi</small>Les secours</a></nav>
-  </div>
+    
+  </div></div>
+<div class="wrap"><nav class="voisins" aria-label="Pour aller plus loin"><a href="/guide-materiel/"><small>À lire aussi</small>Le guide matériel</a><a class="suiv" href="/secours/"><small>À lire aussi</small>Les secours</a></nav></div>
   </main>
 <footer class="pied">
   <div class="wrap">
@@ -146,5 +140,31 @@
   </div>
 </footer>
 <script src="/assets/menu.js"></script>
+<script>
+// Apparition douce au défilement (désactivée si l'on préfère moins d'animations, voir hike.css).
+(function () {
+  var vus = document.querySelectorAll('.revele');
+  if (!('IntersectionObserver' in window)) { vus.forEach(function (el) { el.classList.add('vu'); }); return; }
+  var obs = new IntersectionObserver(function (e) {
+    e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); obs.unobserve(x.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  vus.forEach(function (el) { obs.observe(el); });
+})();
+</script>
+<script>
+// Le haut de page reste en place et recule doucement pendant que le contenu monte par-dessus.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var scene = document.querySelector('.haut-in');
+  if (!scene) return;
+  function reculer() {
+    var p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+    scene.style.transform = 'scale(' + (1 - p * 0.08) + ')';
+    scene.style.opacity = String(1 - p * 0.7);
+  }
+  window.addEventListener('scroll', function () { requestAnimationFrame(reculer); }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
