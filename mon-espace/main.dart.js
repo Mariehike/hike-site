@@ -122254,7 +122254,7 @@ $S:0}
 A.a2y.prototype={
 a2N(a){var s=a==null?"/":a
 return A.HP(new A.aEp(),new A.hI(s,null),t.H)},
-J(a){return new A.HF(null,new A.aEq(this),new A.aEr(this),"HIKE \u2014 Pr\xe9parer ma rando",A.bbr(B.aQ),A.bbr(B.av),B.B8,B.a1D,B.a0h,!1,null)}}
+J(a){return new A.HF(null,new A.aEq(this),new A.aEr(this),"HIKE \xb7 Pr\xe9parer ta sortie",A.bbr(B.aQ),A.bbr(B.av),B.B8,B.a1D,B.a0h,!1,null)}}
 A.aEn.prototype={
 $0(){var s=$.cN().geB().e.a
 s=s==null?null:s.r
@@ -122342,7 +122342,7 @@ q=o.e
 if(q!=null&&l)r.push(A.ad(q,n,n,n,n,A.od(n),n,n,n))
 else if(l)r.push(B.uA)
 else{l=J.aN(m)
-if(l.gaa(m))r.push(new A.Xe("Aucun itin\xe9raire enregistr\xe9 pour l'instant.","PR\xc9PARER UNE RANDO",o.a.w,n))
+if(l.gaa(m))r.push(new A.Xe("Aucun itin\xe9raire enregistr\xe9 pour l'instant.","PR\xc9PARER UNE SORTIE",o.a.w,n))
 else{q=A.b([],s)
 p=o.e
 if(p!=null)B.b.N(q,A.b([A.ad(p,n,n,n,n,A.e_($.a3.w),n,n,n),B.aM],s))

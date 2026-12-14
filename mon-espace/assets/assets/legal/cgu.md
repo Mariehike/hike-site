@@ -14,14 +14,14 @@ L'application HIKE est éditée par Marie ROLLAND, sous le nom HIKE, domiciliée
 
 Les présentes conditions générales d'utilisation (« CGU ») fixent les règles d'accès et d'utilisation de l'application mobile HIKE et de ses services.
 
-En créant un compte, l'utilisateur déclare avoir lu et accepté les CGU sans réserve. L'acceptation se fait par une case à cocher au moment de l'inscription. Les CGU restent consultables à tout moment depuis l'onglet Profil.
+En créant un compte, l'utilisateur déclare avoir lu et accepté les CGU sans réserve. L'acceptation se fait par une case à cocher au moment de l'inscription avec une adresse e-mail, ou, avec un compte Google ou Apple, en touchant « Continuer avec Google » ou « Continuer avec Apple », sous lesquels les CGU sont rappelées. Les CGU restent consultables à tout moment depuis l'onglet Profil.
 
 **Article 3 — Définitions**
 
 - **Application** : l'application mobile HIKE, disponible sur iOS et Android.
 - **Éditeur** : Marie ROLLAND, éditrice de l'Application sous le nom HIKE.
 - **Utilisateur** : toute personne qui télécharge l'Application et crée un Compte pour l'utiliser.
-- **Compte** : l'espace personnel créé par l'Utilisateur avec son adresse e-mail, un mot de passe et un pseudo.
+- **Compte** : l'espace personnel créé par l'Utilisateur avec son adresse e-mail et un mot de passe, ou avec son compte Google ou Apple, et un pseudo.
 - **Itinéraire** : le parcours découpé en étapes que l'Application propose à partir des choix de l'Utilisateur (durée, villages de départ et d'arrivée, distance par jour).
 - **POI** (points d'intérêt) : les lieux affichés le long des sentiers (points d'eau, hébergements, commerces, etc.), issus de bases de données publiques ou ajoutés par les Utilisateurs.
 - **Contenu Utilisateur** : tout ce que l'Utilisateur publie dans l'Application (POI, photos, commentaires, avis, signalements, messages).
@@ -38,13 +38,15 @@ L'Éditeur fait ses meilleurs efforts pour que l'Application soit accessible en 
 
 **Article 5 — Compte utilisateur**
 
-*5.1 Création.* L'utilisation de l'Application nécessite un Compte. L'Utilisateur fournit une adresse e-mail valide, un mot de passe et un pseudo. Le pseudo est visible des autres Utilisateurs ; il ne doit pas être injurieux, trompeur ni reprendre l'identité d'une autre personne ou d'une marque.
+*5.1 Création.* L'utilisation de l'Application nécessite un Compte. L'Utilisateur s'inscrit avec une adresse e-mail valide et un mot de passe, ou se connecte avec son compte Google ou Apple (Apple seulement sur iPhone) ; HIKE reçoit alors l'adresse e-mail de ce compte et un identifiant. Dans tous les cas, il choisit un pseudo. Le pseudo est visible des autres Utilisateurs ; il ne doit pas être injurieux, trompeur ni reprendre l'identité d'une autre personne ou d'une marque.
 
-*5.2 Âge minimum.* L'Application est ouverte aux personnes de 15 ans et plus. Les mineurs de 15 à 18 ans doivent avoir l'accord de leurs parents ou de leur représentant légal.
+*5.2 Âge minimum.* L'Application est ouverte aux personnes de 15 ans et plus. Les mineurs de 15 à 17 ans doivent avoir l'accord de leurs parents ou de leur représentant légal.
 
 *5.3 Sécurité.* L'Utilisateur garde son mot de passe confidentiel. Toute action réalisée depuis son Compte est réputée faite par lui. En cas d'usage frauduleux, il prévient l'Éditeur sans délai.
 
-*5.4 Suppression.* L'Utilisateur peut supprimer son Compte à tout moment depuis l'onglet Profil. La suppression efface définitivement son profil, ses itinéraires, ses sacs, ses randonnées enregistrées et partagées, ses objets personnels, son carnet de notes et toutes ses photos. Les POI et signalements qu'il a ajoutés restent visibles pour la communauté, sans photo et sans être rattachés à son pseudo.
+*5.4 Suppression.* L'Utilisateur peut supprimer son Compte à tout moment depuis l'onglet Profil, ou en écrivant à l'adresse de contact (marche à suivre sur hikeapp.fr/suppression-compte/). La suppression efface immédiatement et définitivement : le compte et le profil (pseudo, photo de profil et informations facultatives comprises) ; les itinéraires et les hébergements choisis ; les sacs et objets personnels ; le carnet de notes ; les randonnées enregistrées, avec leurs résumés de fréquence cardiaque ; les randos partagées dans le fil, avec leurs bravos et commentaires ; les bravos et commentaires laissés sur les randos des autres ; les amis, demandes d'ami et personnes bloquées ; le partage de position en direct ; les réponses sur les passages à marée ; les achats Premium enregistrés par HIKE ; toutes les photos (profil, lieux, signalements, randos partagées). L'adresse e-mail sort aussi de la liste de la newsletter. Restent visibles pour la communauté, sans pseudo et sans photo : les POI ajoutés, les mises à jour d'informations et actualités de lieux, et les signalements ; les réponses « Toujours là », « N'existe plus » ou « Plus là », avec leur éventuel commentaire, restent dans l'historique du lieu ou du signalement, anonymes comme avant. Les avis et messages au support sont gardés 3 ans au plus, sans lien avec le Compte.
+
+Supprimer son Compte ne résilie pas un abonnement Premium en cours : l'abonnement est géré par Apple ou Google, et l'Utilisateur le résilie depuis les réglages de son compte Apple ou Google (article 11.5), de préférence avant de supprimer son Compte.
 
 ## Description des services
 
@@ -62,6 +64,8 @@ L'Application aide l'Utilisateur à préparer et réaliser des randonnées et de
 - des points, des paliers (Bronze, Argent, Or, Platine), des badges et des statistiques ;
 - des outils de sécurité (SOS, numéros d'urgence, soins proches, signalements des randonneurs, plan B en cas de blessure ou pour trouver de l'eau et de quoi manger) ;
 - un espace communautaire (publications, photos, POI ajoutés, encouragements) et des avantages Partenaires.
+
+Le bouton SOS ne prévient personne automatiquement : il aide l'Utilisateur à appeler le 112 et à envoyer lui-même un SMS, avec sa position, à un proche. Le partage de position en direct n'alerte personne non plus : il permet seulement aux personnes choisies de voir la position quand elles ouvrent le lien ou l'Application (article 7.6).
 
 L'Application est gratuite et n'affiche aucune publicité. Premium ajoute des fonctions de préparation et d'organisation, dans les conditions de l'article 11. Les fonctions de sécurité restent gratuites, et ce qui est gratuit au lancement le reste.
 
@@ -81,7 +85,7 @@ L'Éditeur peut faire évoluer, ajouter ou retirer des fonctions à tout moment,
 
 *7.5 GPS et batterie.* La position GPS peut être imprécise ou indisponible (falaises, forêts, mauvais réseau satellite). Le suivi GPS consomme de la batterie. L'Utilisateur prévoit une batterie de secours et ne dépend pas uniquement de son téléphone pour s'orienter.
 
-*7.6 Secours.* L'Application n'est pas un service d'urgence. En cas d'accident, l'Utilisateur appelle le 112 (numéro d'urgence européen) ou, en mer et sur le littoral, le 196.
+*7.6 Secours.* L'Application n'est pas un service d'urgence. En cas d'accident, l'Utilisateur appelle le 112 (numéro d'urgence européen) ou, en mer et sur le littoral, le 196. Le bouton SOS ne prévient personne automatiquement, ni les secours ni un proche : il affiche les numéros d'urgence et la position à donner, ouvre l'appel vers le 112 quand l'Utilisateur le touche, et prépare un SMS que l'Utilisateur envoie lui-même. Le partage de position en direct n'envoie aucune alerte, même si l'Utilisateur s'arrête, se blesse ou ne donne plus de nouvelles : ses proches voient seulement sa dernière position s'ils ouvrent le lien de suivi ou l'Application.
 
 *7.7 Signalement.* L'Utilisateur peut signaler depuis l'Application un problème sur le sentier (obstacle, passage effondré, déviation, point d'eau à sec). Ces signalements sont publiés par les randonneurs et ne sont pas vérifiés par l'Éditeur. L'Éditeur les examine dans les meilleurs délais, sans pouvoir garantir une mise à jour immédiate.
 
@@ -168,7 +172,7 @@ Un pass acheté pendant qu'un autre pass est en cours commence à la fin du pré
 
 *11.4 Transparence.* Aucun abonnement ne démarre sans une confirmation explicite de l'Utilisateur, après affichage du prix, de la durée de la période offerte, de la date du premier prélèvement et de la marche à suivre pour résilier. À titre de commodité, sans garantie de réception, l'Application envoie des rappels par notification, si l'Utilisateur a autorisé les notifications : 2 jours avant la fin de la période offerte, 7 jours avant le renouvellement de l'abonnement annuel, et, pour un pass, la veille du dernier jour puis ce dernier jour. Aucun rappel n'est envoyé après une résiliation dont l'Application a eu connaissance, ni sans autorisation des notifications. Un bouton « Gérer mon abonnement », dans l'onglet Profil, mène directement à la page de résiliation d'Apple ou de Google.
 
-*11.5 Renouvellement et résiliation.* Seul l'abonnement annuel se renouvelle automatiquement, à la fin de chaque année. L'Utilisateur qui souscrit l'abonnement annuel pendant un pass en cours le commence tout de suite : les jours restants du pass ne sont pas remboursés. Le pass prend fin seul au bout de 7 ou 30 jours, sans démarche de l'Utilisateur. L'Utilisateur peut résilier l'abonnement annuel à tout moment dans les réglages de son compte Apple ou Google, au plus tard 24 heures avant la date de renouvellement. Une résiliation pendant la période offerte évite tout prélèvement. La période en cours reste due et accessible jusqu'à son terme.
+*11.5 Renouvellement et résiliation.* Seul l'abonnement annuel se renouvelle automatiquement, à la fin de chaque année. L'Utilisateur qui souscrit l'abonnement annuel pendant un pass en cours le commence tout de suite : les jours restants du pass ne sont pas remboursés. Le pass prend fin seul au bout de 7 ou 30 jours, sans démarche de l'Utilisateur. L'Utilisateur peut résilier l'abonnement annuel à tout moment, y compris pendant la période offerte, dans les réglages de son compte Apple ou Google. Pour éviter le premier prélèvement à la fin de la période offerte, ou le renouvellement, il résilie au plus tard 24 heures avant la date prévue. La période payée en cours reste due et accessible jusqu'à son terme.
 
 *11.6 Cartes hors connexion.* Les cartes déjà enregistrées sur le téléphone restent consultables après la fin de Premium. En version gratuite, une seule étape peut être enregistrée hors connexion à la fois.
 
@@ -218,7 +222,7 @@ Rien dans les CGU n'exclut la responsabilité de l'Éditeur en cas de faute lour
 
 L'Éditeur traite les données personnelles des Utilisateurs dans le respect du règlement général sur la protection des données (RGPD). Le détail figure dans la politique de confidentialité, accessible depuis l'onglet Profil. En résumé :
 
-- les données sont hébergées en France ;
+- la base de données est hébergée en France (Supabase, région de Paris) ; certains prestataires sont établis ailleurs, notamment Sentry en Allemagne, RevenueCat et GitHub aux États-Unis (liste complète des prestataires dans la politique de confidentialité, partie 5) ;
 - la position GPS sert au fonctionnement de la carte, du suivi et des outils de sécurité ; seul un résumé de chaque randonnée est conservé, pas la trace détaillée ;
 - l'Application n'affiche aucune publicité et n'utilise aucun traceur publicitaire ; les communications marketing ne s'activent qu'avec l'accord de l'Utilisateur ;
 - le paiement de Premium est géré par Apple ou Google ; l'Éditeur reçoit seulement le statut de l'abonnement ou du pass ;
@@ -242,4 +246,4 @@ L'Utilisateur consommateur peut aussi recourir gratuitement au médiateur de la 
 
 À défaut d'accord, le litige est porté devant les tribunaux compétents, dans les conditions prévues par la loi pour les consommateurs.
 
-*Version du 27 novembre 2026.*
+*Version du 14 décembre 2026.*

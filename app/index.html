@@ -16,7 +16,7 @@ var ua = navigator.userAgent || '';
 var cible = '/';
 if (/iPhone|iPad|iPod/i.test(ua) && APP_STORE) cible = APP_STORE;
 else if (/Android/i.test(ua) && GOOGLE_PLAY) cible = GOOGLE_PLAY;
-else if (APP_STORE || GOOGLE_PLAY) cible = '/#arrivee';
+else if (APP_STORE || GOOGLE_PLAY) cible = '/';
 location.replace(cible);
 </script>
 <meta http-equiv="refresh" content="1; url=/">
