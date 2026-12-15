@@ -136,3 +136,23 @@
    pour que les lecteurs d'écran annoncent le texte quand il arrive (display: none l'empêcherait) */
 .page-libre .fonction-texte .inscription-message { margin: 0; }
 .page-libre .fonction-texte .inscription-message:empty { position: absolute; }
+
+/* Diapos des carrousels dans les fiches (lot D, 15/12/2026) : toutes côte à côte (--n colonnes, 380 px au plus
+   chacune) ; au téléphone, une rangée qui défile de côté (comme sur Instagram) sans élargir la page. */
+.g-images { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 18px;
+  margin: 26px 0 0; max-width: calc(var(--n, 2) * 380px + (var(--n, 2) - 1) * 18px); }
+.wrap.section > .g-images { margin-top: 0; margin-bottom: 0; }
+.g-images li { margin: 0; }
+.g-images img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--line); }
+/* Au téléphone, la rangée prend toute la largeur de l'écran (sortie des marges du bloc) : à 285 px de large, le texte
+   des diapos devenait illisible. Un appui ouvre l'image en grand. Jusqu'à 900 px : à 768, trois colonnes donnaient des
+   diapos de 200 px. */
+@media (max-width: 900px) {
+  .g-images { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 20px 6px;
+    margin-inline: calc(50% - 50vw); scroll-padding-inline: 20px; overscroll-behavior-x: contain; }
+  .wrap.section > .g-images { margin-inline: calc(50% - 50vw); }
+  .g-images { max-width: none; }
+  .g-images li { flex: 0 0 min(84vw, 380px); scroll-snap-align: start; }
+}
+.g-images a { display: block; border-radius: 18px; }
+.g-images a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
