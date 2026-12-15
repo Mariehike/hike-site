@@ -25,15 +25,19 @@
 <link rel="stylesheet" href="/assets/polices.css">
 <link rel="stylesheet" href="/assets/hike.css">
 <link rel="stylesheet" href="/assets/menu.css">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/rubriques.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/pages.css?v=f4f85ac933">
+<link rel="stylesheet" href="/assets/departement.css?v=81c2847b58">
+<link rel="stylesheet" href="/assets/guide-fiche.css?v=11ac707cc3">
 </head>
-<body>
-<header class="entete">
+<body class="photo-pleine page-rubrique page-guide page-legale">
+<header class="entete sur-photo">
   <div class="wrap-large entete-in">
     <button class="tiroir-bouton" type="button" aria-controls="tiroir" aria-expanded="false" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     <a class="marque" href="/" aria-label="HIKE, accueil"><span class="logo"><svg class="logo-symbole" viewBox="0 -3 100 100" aria-hidden="true"><path d="M8 82 C10 62 22 48 38 48 C30 52 29 62 36 66 C42 69.43 48.8 64.4 52 57 L63.5 30.4 Q65.95 24.74 68.5 30.4 L92 82 Z"/><circle cx="84" cy="16" r="10.5"/></svg></span><span class="marque-mot" aria-hidden="true">HIKE</span></a>
-    <nav class="menu" aria-label="Menu principal"><a href="/preparer/">L&#x27;appli</a><a href="/gr34/">Le GR34</a><a href="/tarifs/">Tarifs</a><a href="/aide/">Aide</a><a href="/pro/">Professionnels</a><a href="/mon-espace/">Mon espace</a></nav>
+    <nav class="menu" aria-label="Menu principal"><a href="/preparer/">L&#x27;appli</a><a href="/gr34/">Le GR34</a><a href="/tarifs/">Tarifs</a><a href="/aide/">Aide</a><a href="/pro/">Professionnels</a><a class="btn-bulle" href="/mon-espace/">Mon espace</a></nav>
   </div>
 </header>
 <div class="tiroir-voile" hidden></div>
@@ -68,24 +72,31 @@
   </nav>
   <p class="tiroir-sortie">Sur iPhone et Android au printemps 2027.</p>
 </aside>
-
-<main class="wrap">
-<h1>Supprimer ton compte HIKE</h1>
-<p class="lead">Tu peux supprimer ton compte HIKE et tes données à tout moment, directement dans l'appli.</p>
-<h2>Dans l'appli</h2>
+<section class="haut sans-photo" aria-labelledby="haut-titre">
+  <div class="wrap haut-in">
+    <p class="fil"><a href="/">Accueil</a> › Supprimer mon compte</p>
+    <span class="badge">Document légal</span>
+    <h1 id="haut-titre">Supprimer ton compte HIKE</h1>
+    <p class="haut-lead">Tu peux supprimer ton compte HIKE et tes données à tout moment, directement dans l'appli.</p>
+    <div class="haut-actions"></div>
+  </div>
+</section>
+<main>
+<div class="wrap section"><article class="legal-texte">
+<h2 id="dans-l-appli">Dans l'appli</h2>
 <ol class="etapes">
 <li>Ouvre l'onglet <strong>Profil</strong>.</li>
 <li>Appuie sur ta photo pour ouvrir <strong>Mon compte</strong>.</li>
 <li>En bas de l'écran, appuie sur <strong>Supprimer mon compte</strong>, puis confirme.</li>
 </ol>
 <p>Avant, tu peux garder une copie de tes données avec <strong>Mon compte › Exporter mes données</strong>.</p>
-<h2>Sans accès à l'appli</h2>
+<h2 id="sans-acces-a-l-appli">Sans accès à l'appli</h2>
 <p>Écris à <a href="mailto:contact@hikeapp.fr?subject=Suppression%20de%20mon%20compte%20HIKE">contact@hikeapp.fr</a> depuis l'adresse e-mail de ton compte (ou, si tu t'es inscrit·e avec Apple et une adresse masquée, en indiquant ton pseudo), avec pour objet « Suppression de mon compte HIKE ». On vérifie avec toi que le compte est bien le tien. Ton compte est supprimé dans un délai d'un mois au plus, et on te le confirme par e-mail.</p>
-<h2>Ce qui est supprimé</h2>
+<h2 id="ce-qui-est-supprime">Ce qui est supprimé</h2>
 <div class="carte">
 <p><strong>Tout de suite et définitivement</strong> : ton compte et ton profil (e-mail, mot de passe, pseudo, photo de profil et infos facultatives), tes itinéraires et les hébergements choisis, tes sacs et objets personnels, ton carnet de notes, tes randonnées et tes trails avec leurs points, leurs temps au kilomètre et leurs résumés de fréquence cardiaque, tes randos partagées dans le fil avec leurs bravos et commentaires, les bravos et commentaires laissés sur les randos des autres, tes amis, demandes d'ami et personnes bloquées, ton partage de position en direct, tes réponses sur les passages à marée, les achats Premium enregistrés par HIKE et leur historique chez RevenueCat, ton Premium offert si tu as été bêta-testeur·euse (il ne pourra pas être rendu), et toutes tes photos (profil, lieux, signalements, randos partagées). Ton adresse sort aussi de la liste de la newsletter.</p>
 </div>
-<h2>Ce qui est gardé</h2>
+<h2 id="ce-qui-est-garde">Ce qui est gardé</h2>
 <div class="carte">
 <ul>
 <li><strong>Les lieux, mises à jour d'infos, actualités de lieux et signalements que tu as partagés</strong> restent visibles pour la communauté, sans ton pseudo ni ta photo : ils ne peuvent plus être reliés à toi. Tes réponses « Toujours là », « N'existe plus » ou « Plus là », avec leur éventuel commentaire, restent aussi dans l'historique du lieu ou du signalement, anonymes comme avant.</li>
@@ -94,9 +105,11 @@
 <li><strong>Si tu as eu un abonnement Premium</strong> : les relevés de ventes d'Apple et de Google, sans ton nom ni ton e-mail, sont gardés 10 ans, comme la loi l'exige.</li>
 </ul>
 </div>
-<h2>Abonnement ou pass Premium</h2>
+<h2 id="abonnement-ou-pass-premium">Abonnement ou pass Premium</h2>
 <p>Supprimer ton compte ne résilie pas ton abonnement annuel : il est géré par Apple ou Google. Résilie-le d'abord dans les réglages de ton compte Apple ou Google Play. Un pass n'a rien à résilier : il s'arrête seul à sa date de fin.</p>
 <p class="muted">Plus de détails dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+</article></div>
+<div class="wrap"><nav class="voisins" aria-label="Documents légaux"><a href="/mentions-legales/"><small>← Précédent</small>Mentions légales</a></nav></div>
 </main>
 <footer class="pied">
   <div class="wrap-large">
@@ -126,6 +139,31 @@
   </div>
 </footer>
 <script src="/assets/menu.js"></script>
+<script>
+// Apparition douce au défilement (désactivée si l'on préfère moins d'animations, voir hike.css).
+(function () {
+  var vus = document.querySelectorAll('.revele');
+  if (!('IntersectionObserver' in window)) { vus.forEach(function (el) { el.classList.add('vu'); }); return; }
+  var obs = new IntersectionObserver(function (e) {
+    e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); obs.unobserve(x.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  vus.forEach(function (el) { obs.observe(el); });
+})();
+</script>
+<script>
+// Le haut de page reste en place et recule doucement pendant que le contenu monte par-dessus.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var scene = document.querySelector('.haut-in');
+  if (!scene) return;
+  function reculer() {
+    var p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+    scene.style.transform = 'scale(' + (1 - p * 0.08) + ')';
+    scene.style.opacity = String(1 - p * 0.7);
+  }
+  window.addEventListener('scroll', function () { requestAnimationFrame(reculer); }, { passive: true });
+})();
+</script>
 
 </body>
 </html>

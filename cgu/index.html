@@ -25,15 +25,19 @@
 <link rel="stylesheet" href="/assets/polices.css">
 <link rel="stylesheet" href="/assets/hike.css">
 <link rel="stylesheet" href="/assets/menu.css">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/rubriques.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/pages.css?v=f4f85ac933">
+<link rel="stylesheet" href="/assets/departement.css?v=81c2847b58">
+<link rel="stylesheet" href="/assets/guide-fiche.css?v=11ac707cc3">
 </head>
-<body>
-<header class="entete">
+<body class="photo-pleine page-rubrique page-guide page-legale">
+<header class="entete sur-photo">
   <div class="wrap-large entete-in">
     <button class="tiroir-bouton" type="button" aria-controls="tiroir" aria-expanded="false" aria-label="Ouvrir le menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     <a class="marque" href="/" aria-label="HIKE, accueil"><span class="logo"><svg class="logo-symbole" viewBox="0 -3 100 100" aria-hidden="true"><path d="M8 82 C10 62 22 48 38 48 C30 52 29 62 36 66 C42 69.43 48.8 64.4 52 57 L63.5 30.4 Q65.95 24.74 68.5 30.4 L92 82 Z"/><circle cx="84" cy="16" r="10.5"/></svg></span><span class="marque-mot" aria-hidden="true">HIKE</span></a>
-    <nav class="menu" aria-label="Menu principal"><a href="/preparer/">L&#x27;appli</a><a href="/gr34/">Le GR34</a><a href="/tarifs/">Tarifs</a><a href="/aide/">Aide</a><a href="/pro/">Professionnels</a><a href="/mon-espace/">Mon espace</a></nav>
+    <nav class="menu" aria-label="Menu principal"><a href="/preparer/">L&#x27;appli</a><a href="/gr34/">Le GR34</a><a href="/tarifs/">Tarifs</a><a href="/aide/">Aide</a><a href="/pro/">Professionnels</a><a class="btn-bulle" href="/mon-espace/">Mon espace</a></nav>
   </div>
 </header>
 <div class="tiroir-voile" hidden></div>
@@ -68,11 +72,20 @@
   </nav>
   <p class="tiroir-sortie">Sur iPhone et Android au printemps 2027.</p>
 </aside>
-
-<main class="wrap">
-<h1>Conditions générales d'utilisation</h1>
+<section class="haut sans-photo" aria-labelledby="haut-titre">
+  <div class="wrap haut-in">
+    <p class="fil"><a href="/">Accueil</a> › Conditions générales d'utilisation</p>
+    <span class="badge">Document légal</span>
+    <h1 id="haut-titre">Conditions générales d'utilisation</h1>
+    <p class="haut-lead">Conditions générales d'utilisation de l'appli de randonnée HIKE : ton compte, la version gratuite, Premium, les lieux partagés et le SOS.</p>
+    <div class="haut-actions"></div>
+    <nav class="rubriques-pastilles legal-sommaire" aria-label="Parties du document"><a href="#mentions-legales-objet-et-definitions">Mentions légales, objet et définitions</a><a href="#acces-a-l-application-et-compte">Accès à l'application et compte</a><a href="#description-des-services">Description des services</a><a href="#securite-en-randonnee">Sécurité en randonnée</a><a href="#contenus-des-utilisateurs">Contenus des utilisateurs</a><a href="#partenaires-et-premium">Partenaires et Premium</a><a href="#propriete-intellectuelle-et-sources-des-donnees">Propriété intellectuelle et sources des données</a><a href="#responsabilite-donnees-fin-du-contrat">Responsabilité, données, fin du contrat</a></nav>
+  </div>
+</section>
+<main>
+<div class="wrap section"><article class="legal-texte">
 <p class="bandeau"><strong>Version provisoire.</strong> L'appli HIKE sortira au printemps 2027 : ce document peut encore évoluer d'ici là. Le numéro SIREN et le médiateur de la consommation seront ajoutés avant la sortie.</p>
-<h2>Mentions légales, objet et définitions</h2>
+<h2 id="mentions-legales-objet-et-definitions">Mentions légales, objet et définitions</h2>
 <p><strong>Article 1 — Mentions légales</strong></p>
 <p>L'application HIKE est éditée par Marie ROLLAND, sous le nom HIKE, domiciliée 5 allée Alfred Sisley, 35760 Saint-Grégoire.</p>
 <ul><li>
@@ -105,7 +118,7 @@ Hébergement des données : Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCB
 </li><li>
 <strong>Premium</strong> : l'offre payante décrite à l'article 11, sous forme d'abonnement annuel ou de pass de 7 ou 30 jours ; <strong>Abonné</strong> : l'Utilisateur qui a souscrit l'une de ces trois formules.
 </li></ul>
-<h2>Accès à l'application et compte</h2>
+<h2 id="acces-a-l-application-et-compte">Accès à l'application et compte</h2>
 <p><strong>Article 4 — Accès à l'Application</strong></p>
 <p>L'Application se télécharge gratuitement sur l'App Store et Google Play. Le matériel, la connexion internet et les frais de données mobiles restent à la charge de l'Utilisateur.</p>
 <p>L'Éditeur fait ses meilleurs efforts pour que l'Application soit accessible en permanence, sans pouvoir le garantir. L'accès peut être interrompu pour maintenance, mise à jour ou panne, sans indemnité. Certaines fonctions (carte téléchargée, suivi GPS, itinéraire enregistré) fonctionnent sans réseau, à condition d'avoir été préparées avant le départ.</p>
@@ -115,7 +128,7 @@ Hébergement des données : Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCB
 <p><em>5.3 Sécurité.</em> L'Utilisateur garde son mot de passe confidentiel. Toute action réalisée depuis son Compte est réputée faite par lui. En cas d'usage frauduleux, il prévient l'Éditeur sans délai.</p>
 <p><em>5.4 Suppression.</em> L'Utilisateur peut supprimer son Compte à tout moment depuis l'onglet Profil, ou en écrivant à l'adresse de contact (marche à suivre sur hikeapp.fr/suppression-compte/). La suppression efface immédiatement et définitivement : le compte et le profil (pseudo, photo de profil et informations facultatives comprises) ; les itinéraires et les hébergements choisis ; les sacs et objets personnels ; le carnet de notes ; les randonnées enregistrées, avec leurs résumés de fréquence cardiaque ; les randos partagées dans le fil, avec leurs bravos et commentaires ; les bravos et commentaires laissés sur les randos des autres ; les amis, demandes d'ami et personnes bloquées ; le partage de position en direct ; les réponses sur les passages à marée ; les achats Premium enregistrés par HIKE, avec l'historique des achats chez RevenueCat, et le Premium offert aux bêta-testeurs (article 11.9) ; toutes les photos (profil, lieux, signalements, randos partagées). L'adresse e-mail sort aussi de la liste de la newsletter. Restent visibles pour la communauté, sans pseudo et sans photo : les POI ajoutés, les mises à jour d'informations et actualités de lieux, et les signalements ; les réponses « Toujours là », « N'existe plus » ou « Plus là », avec leur éventuel commentaire, restent dans l'historique du lieu ou du signalement, anonymes comme avant. Les avis et messages au support sont gardés 3 ans au plus, sans lien avec le Compte.</p>
 <p>Supprimer son Compte ne résilie pas un abonnement Premium en cours : l'abonnement est géré par Apple ou Google, et l'Utilisateur le résilie depuis les réglages de son compte Apple ou Google (article 11.5), de préférence avant de supprimer son Compte.</p>
-<h2>Description des services</h2>
+<h2 id="description-des-services">Description des services</h2>
 <p><strong>Article 6 — Services proposés</strong></p>
 <p>L'Application aide l'Utilisateur à préparer et réaliser des randonnées et des sorties en trail sur les sentiers qu'elle couvre (au lancement : le GR®34 et les tours de plusieurs îles bretonnes, dont Bréhat, l'Île-aux-Moines et Belle-Île ; d'autres sentiers et d'autres îles ensuite). Elle propose notamment :</p>
 <ul><li>
@@ -142,7 +155,7 @@ un espace communautaire (publications, photos, POI ajoutés, encouragements) et 
 <p>Le bouton SOS ne prévient personne automatiquement : il aide l'Utilisateur à appeler le 112 et à envoyer lui-même un SMS, avec sa position, à un proche. Le partage de position en direct n'alerte personne non plus : il permet seulement aux personnes choisies de voir la position quand elles ouvrent le lien ou l'Application (article 7.6).</p>
 <p>L'Application est gratuite et n'affiche aucune publicité. Premium ajoute des fonctions de préparation et d'organisation, dans les conditions de l'article 11. Les fonctions de sécurité restent gratuites, et ce qui est gratuit au lancement le reste.</p>
 <p>L'Éditeur peut faire évoluer, ajouter ou retirer des fonctions à tout moment, notamment pour améliorer le service ou respecter la loi.</p>
-<h2>Sécurité en randonnée</h2>
+<h2 id="securite-en-randonnee">Sécurité en randonnée</h2>
 <p><strong>Article 7 — Randonnée et sécurité</strong></p>
 <p><em>7.1 Une aide, pas un guide.</em> L'Application est un outil d'aide à la préparation et à l'orientation. Elle ne remplace ni l'expérience, ni le jugement de l'Utilisateur, ni un guide professionnel, ni une carte papier et une boussole. Les tracés, distances, durées, dénivelés, POI et prévisions météo sont donnés à titre indicatif.</p>
 <p><em>7.2 Le terrain prime.</em> Sur place, l'Utilisateur suit le balisage officiel du sentier, les panneaux et les consignes locales (arrêtés municipaux ou préfectoraux, fermetures, déviations, horaires de marée, interdictions de bivouac ou de camping sauvage). L'Application rappelle certaines de ces règles quand elles lui sont connues (par exemple le bivouac interdit sur toute Belle-Île) ; leur absence ne signifie pas que le bivouac est autorisé. En cas de différence entre l'Application et le terrain, le terrain l'emporte.</p>
@@ -153,7 +166,7 @@ un espace communautaire (publications, photos, POI ajoutés, encouragements) et 
 <p><em>7.7 Signalement.</em> L'Utilisateur peut signaler depuis l'Application un problème sur le sentier (obstacle, passage effondré, déviation, point d'eau à sec). Ces signalements sont publiés par les randonneurs sans vérification préalable de l'Éditeur. L'Éditeur les relit dans les meilleurs délais, sans pouvoir garantir une mise à jour immédiate.</p>
 <p><em>7.8 Passages à marée.</em> Les passages soumis à la marée ont été repérés d'après OpenStreetMap, puis sont confirmés ou corrigés par les réponses des Utilisateurs qui y passent. Leur liste peut être incomplète et leurs règles inexactes : un passage non indiqué peut être submersible. L'Utilisateur vérifie l'heure de la marée avant de partir et suit les panneaux sur place.</p>
 <p><em>7.9 Plan B.</em> Les solutions du plan B (lieux proches, distances, heures d'arrivée, conseils) sont calculées à partir de la position de l'Utilisateur et des données disponibles. Les distances par l'intérieur des terres sont estimées à vol d'oiseau. Ce sont des pistes, pas des consignes : l'Utilisateur reste juge de la conduite à tenir.</p>
-<h2>Contenus des utilisateurs</h2>
+<h2 id="contenus-des-utilisateurs">Contenus des utilisateurs</h2>
 <p><strong>Article 8 — Contenus publiés par les Utilisateurs</strong></p>
 <p><em>8.1 Responsabilité.</em> L'Utilisateur est seul responsable des Contenus qu'il publie. Il garantit qu'il en a le droit (photos prises par lui, accord des personnes reconnaissables) et que ces Contenus sont exacts au moment de leur publication.</p>
 <p><em>8.2 Licence accordée à l'Éditeur.</em> En publiant un Contenu, l'Utilisateur autorise l'Éditeur, gratuitement et pour le monde entier, à l'héberger, l'afficher, le reproduire et l'adapter (format, taille) dans l'Application, pour la durée de protection des droits. Pour les POI et signalements, cette autorisation continue après la suppression du Compte, sans mention du pseudo. Toute utilisation d'une photo hors de l'Application (réseaux sociaux de HIKE, publicité) nécessite l'accord préalable de l'Utilisateur.</p>
@@ -173,7 +186,7 @@ qui violent les droits d'un tiers (droit d'auteur, marque).
 <p>Il est également interdit de perturber le fonctionnement de l'Application, d'en extraire les données de façon automatisée ou de créer plusieurs comptes pour fausser les paliers ou les avantages.</p>
 <p><em>9.2 Signalement.</em> Tout Utilisateur peut signaler un Contenu depuis l'Application. L'Éditeur examine les signalements dans les meilleurs délais.</p>
 <p><em>9.3 Modération.</em> L'Éditeur peut retirer un Contenu contraire aux CGU ou à la loi, sans préavis. L'auteur est informé du retrait et de son motif, et peut le contester en écrivant à l'adresse de contact. En cas de manquements graves ou répétés, l'article 16 s'applique.</p>
-<h2>Partenaires et Premium</h2>
+<h2 id="partenaires-et-premium">Partenaires et Premium</h2>
 <p><strong>Article 10 — Paliers, Partenaires et avantages</strong></p>
 <p><em>10.1 Points et paliers.</em> L'Utilisateur gagne des points :</p>
 <ul><li>
@@ -228,7 +241,7 @@ le pass de 30 jours, à 14,95 euros TTC, qui donne accès à Premium pendant 3
 <p><em>11.7 Droit de rétractation.</em> L'Utilisateur dispose en principe de 14 jours pour se rétracter. En demandant l'accès immédiat aux fonctions Premium, que ce soit par l'abonnement annuel à la fin de la période offerte ou par un pass dès son achat, il accepte expressément que le service commence avant la fin de ce délai et renonce à son droit de rétractation (article L. 221-28 du Code de la consommation). Pour un pass acheté pendant un autre pass, l'exécution commence à la date de début de ce pass : jusqu'à cette date, et dans la limite de 14 jours après l'achat, l'Utilisateur conserve son droit de rétractation. Les demandes de remboursement sont traitées par Apple ou Google.</p>
 <p><em>11.8 Évolution du prix.</em> L'Éditeur peut modifier le prix de l'abonnement annuel ou d'un pass. Le nouveau prix est annoncé au moins 30 jours avant de s'appliquer ; l'Abonné qui le refuse peut résilier avant.</p>
 <p><em>11.9 Bêta-testeurs.</em> Les personnes qui ont participé au programme de test de l'Application avant son lancement bénéficient de Premium gratuitement, à vie, tant que l'Application et l'offre Premium existent. Cet avantage est personnel et non cessible. Il est rattaché au Compte : il disparaît définitivement si le Compte est supprimé, par l'Utilisateur ou pour inactivité, et ne peut pas être reporté sur un nouveau Compte.</p>
-<h2>Propriété intellectuelle et sources des données</h2>
+<h2 id="propriete-intellectuelle-et-sources-des-donnees">Propriété intellectuelle et sources des données</h2>
 <p><strong>Article 12 — Propriété intellectuelle</strong></p>
 <p>L'Application, son code, son nom, son logo, sa charte graphique, ses textes et ses algorithmes (génération d'itinéraire, checklist) appartiennent à l'Éditeur ou sont utilisés avec l'accord de leurs titulaires. L'Utilisateur reçoit un droit d'utilisation personnel, non exclusif et non cessible, limité à un usage privé et non commercial de l'Application. Toute reproduction, extraction ou réutilisation sans autorisation écrite est interdite.</p>
 <p><strong>Article 13 — Sources des données</strong></p>
@@ -249,7 +262,7 @@ Normales climatiques : Météo-France, Licence Ouverte Etalab 2.0.
 Marées : SHOM (Service hydrographique et océanographique de la Marine), vignettes officielles affichées sans modification, avec leur source et leur date de mise à jour.
 </li></ul>
 <p>« GR® » et « GR de Pays® » sont des marques déposées de la Fédération française de la randonnée pédestre. HIKE n'est ni éditée ni approuvée par cette fédération.</p>
-<h2>Responsabilité, données, fin du contrat</h2>
+<h2 id="responsabilite-donnees-fin-du-contrat">Responsabilité, données, fin du contrat</h2>
 <p><strong>Article 14 — Responsabilité de l'Éditeur</strong></p>
 <p>L'Éditeur est tenu d'une obligation de moyens : il prend des mesures raisonnables pour fournir des informations fiables et un service de qualité, sans garantir l'absence d'erreur.</p>
 <p>Dans les limites autorisées par la loi, l'Éditeur n'est pas responsable :</p>
@@ -288,6 +301,8 @@ l'Utilisateur peut accéder à ses données, les corriger, les exporter depuis P
 <p>L'Utilisateur consommateur peut aussi recourir gratuitement au médiateur de la consommation : <span class="a-completer">[À COMPLÉTER : nom et coordonnées du médiateur]</span>.</p>
 <p>À défaut d'accord, le litige est porté devant les tribunaux compétents, dans les conditions prévues par la loi pour les consommateurs.</p>
 <p><em>Version du 14 décembre 2026.</em></p>
+</article></div>
+<div class="wrap"><nav class="voisins" aria-label="Documents légaux"><a class="suiv" href="/confidentialite/"><small>Suivant →</small>Confidentialité</a></nav></div>
 </main>
 <footer class="pied">
   <div class="wrap-large">
@@ -317,6 +332,31 @@ l'Utilisateur peut accéder à ses données, les corriger, les exporter depuis P
   </div>
 </footer>
 <script src="/assets/menu.js"></script>
+<script>
+// Apparition douce au défilement (désactivée si l'on préfère moins d'animations, voir hike.css).
+(function () {
+  var vus = document.querySelectorAll('.revele');
+  if (!('IntersectionObserver' in window)) { vus.forEach(function (el) { el.classList.add('vu'); }); return; }
+  var obs = new IntersectionObserver(function (e) {
+    e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); obs.unobserve(x.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  vus.forEach(function (el) { obs.observe(el); });
+})();
+</script>
+<script>
+// Le haut de page reste en place et recule doucement pendant que le contenu monte par-dessus.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var scene = document.querySelector('.haut-in');
+  if (!scene) return;
+  function reculer() {
+    var p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+    scene.style.transform = 'scale(' + (1 - p * 0.08) + ')';
+    scene.style.opacity = String(1 - p * 0.7);
+  }
+  window.addEventListener('scroll', function () { requestAnimationFrame(reculer); }, { passive: true });
+})();
+</script>
 
 </body>
 </html>
