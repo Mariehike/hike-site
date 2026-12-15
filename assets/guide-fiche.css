@@ -56,3 +56,22 @@
 
 /* Appel sans téléphone (Courir sur le sentier : pas encore de capture du mode trail) : toute la largeur */
 .appel-sombre.sans-tel { grid-template-columns: minmax(0, 1fr); }
+
+/* Aide et Pro au style de l'accueil (14/12/2026, docs/superpowers/specs/2026-12-14-aide-pro-nouveau-style-design.md) */
+.page-aide .haut { min-height: 0; }
+.page-aide .haut-in { padding-bottom: 90px; }
+.page-aide .aide-compte { margin: -8px 0 0; min-height: 1.4em; font-size: 15px; font-weight: 700; color: #F3EEEC; }
+.page-aide .haut-actions { display: block; justify-self: stretch; max-width: 34rem; }
+.page-aide .haut .recherche { width: 100%; font: inherit; font-size: 17px; padding: 14px 20px; border-radius: 999px; border: 2px solid transparent;
+  background: #fff; color: #232327; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .6); }
+.page-aide .haut .recherche::placeholder { color: #6b6670; }
+.page-aide .haut .recherche:focus { outline: none; border-color: var(--red); }
+.page-aide .aide-theme, .page-pro #formulaire { scroll-margin-top: 100px; }
+.page-aide .aide-theme .titre-section { font-size: clamp(26px, 3vw, 34px); }
+.page-aide .aide-rien { margin-top: 60px; font-size: 18px; color: var(--muted); }
+.page-aide .appel-sombre .appel-texte { margin: 16px 0 0; font-size: 18px; color: rgba(255, 255, 255, .82); }
+.page-aide .appel-sombre .note a { color: #fff; }
+.page-pro .formulaire { margin-top: 24px; }
+.page-pro .fonction.sans-visuel:has(.formulaire) { grid-template-columns: minmax(0, 1fr); }
+.page-pro .formulaire .duo { justify-self: stretch; }
+.page-pro .fonction-texte .formulaire p { font-size: 14px; margin: 0; }
