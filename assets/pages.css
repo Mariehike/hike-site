@@ -265,6 +265,52 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .fonction .duo .tel { width: auto; }
 @media (min-width: 900px) { .fonction:has(.duo) { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); } }
 .tarifs-offres { margin-top: 28px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Tableau Gratuit / Premium (15/12/2026) : colonne Premium dorée, reste un tableau au téléphone. */
+#comparer { scroll-margin-top: 90px; padding: 36px 22px 30px; border-radius: 32px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -40px rgba(46, 46, 51, .35); }
+.comparer-titre { margin: 0 0 22px; font-size: clamp(24px, 4vw, 32px); letter-spacing: -.02em; }
+.comparer-defile { overflow-x: auto; margin-inline: -6px; padding-inline: 6px; }
+.comparer { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 1.35; }
+.comparer th, .comparer td { padding: 13px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.comparer tbody tr:last-child > * { border-bottom: 0; }
+.comparer tbody th { font-weight: 700; }
+.comparer thead th { font-size: 18px; font-weight: 900; vertical-align: bottom; border-bottom: 2px solid var(--line); }
+.comparer .prix-col { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.comparer .col-gratuit, .comparer .col-premium { width: 30%; }
+.comparer .col-premium { background: rgba(233, 196, 106, .14); box-shadow: inset 2px 0 0 #C9A13B, inset -2px 0 0 #C9A13B; }
+.comparer thead .col-premium { background: #2E2E33; color: #E9C46A; border-radius: 18px 18px 0 0; border-bottom-color: #C9A13B; }
+.comparer thead .col-premium .prix-col { color: rgba(250, 248, 246, .8); }
+.comparer tbody tr:last-child .col-premium { border-radius: 0 0 18px 18px; box-shadow: inset 2px 0 0 #C9A13B, inset -2px 0 0 #C9A13B, inset 0 -2px 0 #C9A13B; }
+.comparer .coche { font-size: 18px; font-weight: 900; color: var(--vert); }
+.comparer .col-premium .coche { color: #8A6A12; }
+.comparer .non { color: var(--muted); }
+.comparer .note { color: var(--muted); font-size: 14px; }
+.comparer-prix, .comparer-plus { margin: 18px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.comparer-plus { margin-top: 8px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .comparer .col-premium .coche { color: #E9C46A; } }
+:root[data-theme="dark"] .comparer .col-premium .coche { color: #E9C46A; }
+@media (max-width: 559px) {
+  #comparer { padding: 28px 10px 24px; }
+  .comparer-titre { padding-inline: 6px; }
+  .comparer { font-size: 14px; }
+  .comparer th, .comparer td { padding: 11px 6px; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
+  .comparer thead th { font-size: 16px; }
+  .comparer tbody th { width: 34%; }
+}
+@media (min-width: 900px) { #comparer { padding: 52px 56px 44px; } }
+/* Sites officiels de la page Secours (15/12/2026). */
+.sites-officiels { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .sites-officiels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .sites-officiels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sites-officiels a { display: grid; gap: 6px; align-content: start; height: 100%; padding: 18px 20px; border-radius: 18px; text-decoration: none;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.sites-officiels a:hover { border-color: rgba(227, 6, 19, .5); box-shadow: 0 14px 30px -18px rgba(46, 46, 51, .35); transform: translateY(-2px); }
+.sites-officiels a:focus-visible { outline: 3px solid var(--red-ink); outline-offset: 2px; }
+.sites-officiels strong { font-size: 17px; }
+.sites-officiels span { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.sites-officiels .domaine { overflow-wrap: anywhere; margin-top: 4px; color: var(--red-ink); font-size: 14px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .sites-officiels a { transition: none; } .sites-officiels a:hover { transform: none; } }
 .page-rubrique .faq-d details p a { color: var(--red-ink); font-weight: 600; }
 
 /* ---------- moins d'animations ---------- */

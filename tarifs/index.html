@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/hike.css">
 <link rel="stylesheet" href="/assets/menu.css">
 <link rel="stylesheet" href="/assets/rubriques.css">
-<link rel="stylesheet" href="/assets/pages.css?v=e201d127f2">
+<link rel="stylesheet" href="/assets/pages.css?v=936c469625">
 </head>
 <body class="photo-pleine page-rubrique">
 <header class="entete sur-photo">
@@ -86,37 +86,60 @@
   <main>
   
   <div class="wrap">
-    <section class="tarifs-offres revele">
-      <div class="offres">
-        <div class="offre">
-          <h2>Gratuit</h2>
-          <p class="prix">0 €, sans limite de temps</p>
-          <ul>
-            <li><span>Itinéraires découpés en étapes, autant que tu veux</span></li>
-            <li><span>Carte IGN et GPS pendant ta sortie</span></li>
-            <li><span>Une étape hors-ligne à la fois</span></li>
-            <li><span>Checklist du sac, objets perso compris</span></li>
-            <li><span>Bouton SOS, signalements et points utiles</span></li>
-            <li><span>Liste des hébergements près de chaque arrivée</span></li>
-            <li><span>Plan B en cas de blessure ou pour te ravitailler</span></li>
-            <li><span>Communauté, points, badges et statistiques</span></li>
-          </ul>
-        </div>
-        <div class="offre premium">
-          <h2>Premium</h2>
-          <p class="prix">29,95 € / an, 7 jours d'essai<br>ou un pass payé une fois : Pass 7 jours à 9,95 €, Pass 30 jours à 14,95 €</p>
-          <ul>
-            <li><span><b>Cartes hors-ligne de tout l'itinéraire</b></span></li>
-            <li><span><b>Hébergements par étape</b> : fiches complètes, avis des randonneurs, ton choix pour chaque soir</span></li>
-            <li><span><b>Carnet de route hors-ligne</b> : jour par jour, où manger, dormir, trouver de l'eau, quoi voir</span></li>
-            <li><span><b>Variantes selon les marées</b> pour contourner par l'intérieur les passages que la mer recouvre</span></li>
-            <li><span><b>Plan B complet</b> : météo, fatigue, plus d'hébergement, passage bloqué ou envie de rentrer</span></li>
-            <li><span><b>Étapes sur mesure</b> : change le village d'arrivée d'une étape</span></li>
-            <li><span><b>Points gagnés doublés</b></span></li>
-          </ul>
-          <p class="plus">L'abonnement annuel se résilie à tout moment depuis ton compte Apple ou Google. Le pass s'arrête seul. Un pass acheté pendant un autre commence à la fin du premier.</p>
-        </div>
+    <section class="tarifs-offres revele" id="comparer" aria-labelledby="comparer-titre">
+      <h2 class="comparer-titre" id="comparer-titre">Gratuit ou Premium, ligne par ligne</h2>
+      <div class="comparer-defile">
+        <table class="comparer">
+          <caption class="sr">Ce que contient HIKE gratuite et ce que Premium ajoute</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr">Fonction</span></th>
+              <th scope="col" class="col-gratuit">Gratuit <span class="prix-col">0 €</span></th>
+              <th scope="col" class="col-premium">Premium <span class="prix-col">29,95 € / an ou pass</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Itinéraires découpés en étapes</th><td class="col-gratuit"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span> <span class="note">autant que tu veux</span></td><td class="col-premium"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Carte IGN et GPS pendant ta sortie</th><td class="col-gratuit"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span></td><td class="col-premium"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Bouton SOS, signalements et points utiles</th><td class="col-gratuit"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span></td><td class="col-premium"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Checklist du sac, objets perso compris</th><td class="col-gratuit"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span></td><td class="col-premium"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Communauté, badges et statistiques</th><td class="col-gratuit"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span></td><td class="col-premium"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Cartes hors-ligne</th><td class="col-gratuit">Une étape à la fois</td><td class="col-premium">Tout l'itinéraire</td>
+            </tr>
+            <tr>
+              <th scope="row">Hébergements</th><td class="col-gratuit">Liste près de chaque arrivée</td><td class="col-premium">Fiches, avis des randonneurs, ton choix chaque soir</td>
+            </tr>
+            <tr>
+              <th scope="row">Plan B</th><td class="col-gratuit">Blessure et ravitaillement</td><td class="col-premium">Complet : météo, fatigue, plus d'hébergement, passage bloqué, envie de rentrer</td>
+            </tr>
+            <tr>
+              <th scope="row">Points gagnés</th><td class="col-gratuit">×1</td><td class="col-premium">×2</td>
+            </tr>
+            <tr>
+              <th scope="row">Carnet de route jour par jour, hors-ligne</th><td class="col-gratuit non"><span aria-hidden="true">—</span><span class="sr">non inclus</span></td><td class="col-premium"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span> <span class="note">où manger, dormir, trouver de l'eau, quoi voir</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Variantes selon les marées</th><td class="col-gratuit non"><span aria-hidden="true">—</span><span class="sr">non inclus</span></td><td class="col-premium"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span> <span class="note">pour contourner par l'intérieur les passages que la mer recouvre</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Étapes sur mesure</th><td class="col-gratuit non"><span aria-hidden="true">—</span><span class="sr">non inclus</span></td><td class="col-premium"><span class="coche" aria-hidden="true">✓</span><span class="sr">inclus</span> <span class="note">change le village d'arrivée d'une étape</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+      <p class="comparer-prix"><b>Gratuit</b> : 0 €, sans limite de temps. <b>Premium</b> : 29,95 € par an avec 7 jours d'essai, ou un pass payé une fois : Pass 7 jours à 9,95 €, Pass 30 jours à 14,95 €.</p>
+      <p class="comparer-plus">L'abonnement annuel se résilie à tout moment depuis ton compte Apple ou Google. Le pass s'arrête seul. Un pass acheté pendant un autre commence à la fin du premier.</p>
     </section>
     <section class="fonction revele sans-visuel">
       <div class="fonction-texte">
