@@ -324,23 +324,26 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .fonction .story-figure .tel { width: 100%; }
 .tel.story-defile { position: relative; aspect-ratio: 9 / 16; }
 .tel.story-defile .story-images, .tel.story-defile .story-images img { position: absolute; inset: 0; }
-.tel.story-defile .story-images img { width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: story-fondu 12s infinite; }
+.tel.story-defile .story-images img { width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: story-fondu 15s infinite; }
 .tel.story-defile .story-images img:nth-child(2) { animation-delay: 3s; }
 .tel.story-defile .story-images img:nth-child(3) { animation-delay: 6s; }
 .tel.story-defile .story-images img:nth-child(4) { animation-delay: 9s; }
-@keyframes story-fondu { 0% { opacity: 0; } 3%, 25% { opacity: 1; } 28%, 100% { opacity: 0; } }
+.tel.story-defile .story-images img:nth-child(5) { animation-delay: 12s; }
+@keyframes story-fondu { 0% { opacity: 0; } 2.4%, 20% { opacity: 1; } 22.4%, 100% { opacity: 0; } }
 .story-barres { position: absolute; z-index: 1; top: 0; left: 0; right: 0; display: flex; gap: 4px; padding: 9px 10px 26px;
   background: linear-gradient(rgba(0, 0, 0, .4), transparent); }
 .story-barres span { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, .42); }
-.story-barres i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; animation: 12s linear infinite; }
-@keyframes story-barre-1 { 0%, 0% { transform: scaleX(0); } 25%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.story-barres i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; animation: 15s linear infinite; }
+@keyframes story-barre-1 { 0%, 0% { transform: scaleX(0); } 20%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
 .story-barres span:nth-child(1) i { animation-name: story-barre-1; }
-@keyframes story-barre-2 { 0%, 25% { transform: scaleX(0); } 50%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes story-barre-2 { 0%, 20% { transform: scaleX(0); } 40%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
 .story-barres span:nth-child(2) i { animation-name: story-barre-2; }
-@keyframes story-barre-3 { 0%, 50% { transform: scaleX(0); } 75%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes story-barre-3 { 0%, 40% { transform: scaleX(0); } 60%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
 .story-barres span:nth-child(3) i { animation-name: story-barre-3; }
-@keyframes story-barre-4 { 0%, 75% { transform: scaleX(0); } 100%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes story-barre-4 { 0%, 60% { transform: scaleX(0); } 80%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
 .story-barres span:nth-child(4) i { animation-name: story-barre-4; }
+@keyframes story-barre-5 { 0%, 80% { transform: scaleX(0); } 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.story-barres span:nth-child(5) i { animation-name: story-barre-5; }
 .story-figure figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
 .story-etapes { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: etape; display: grid; gap: 14px; }
 .story-etapes li { counter-increment: etape; position: relative; min-height: 34px; padding: 5px 0 0 48px; font-size: 17px; line-height: 1.45; }
