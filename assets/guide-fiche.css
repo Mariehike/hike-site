@@ -66,12 +66,28 @@
   background: #fff; color: #232327; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .6); }
 .page-aide .haut .recherche::placeholder { color: #6b6670; }
 .page-aide .haut .recherche:focus { outline: none; border-color: var(--red); }
-.page-aide .aide-theme, .page-pro #formulaire { scroll-margin-top: 100px; }
+.page-aide .aide-theme, .page-pro #formulaire, .page-libre .fonction[id] { scroll-margin-top: 100px; }
 .page-aide .aide-theme .titre-section { font-size: clamp(26px, 3vw, 34px); }
 .page-aide .aide-rien { margin-top: 60px; font-size: 18px; color: var(--muted); }
 .page-aide .appel-sombre .appel-texte { margin: 16px 0 0; font-size: 18px; color: rgba(255, 255, 255, .82); }
 .page-aide .appel-sombre .note a { color: #fff; }
-.page-pro .formulaire { margin-top: 24px; }
-.page-pro .fonction.sans-visuel:has(.formulaire) { grid-template-columns: minmax(0, 1fr); }
-.page-pro .formulaire .duo { justify-self: stretch; }
-.page-pro .fonction-texte .formulaire p { font-size: 14px; margin: 0; }
+.page-pro .formulaire, .page-contact .formulaire { margin-top: 24px; }
+.page-pro .fonction.sans-visuel:has(.formulaire), .page-contact .fonction.sans-visuel:has(.formulaire) { grid-template-columns: minmax(0, 1fr); }
+.page-pro .formulaire .duo, .page-contact .formulaire .duo { justify-self: stretch; }
+.page-pro .fonction-texte .formulaire p, .page-contact .fonction-texte .formulaire p { font-size: 14px; margin: 0; }
+
+/* Contact, Bêta et confirmations (15/12/2026) */
+.page-libre .fonction.sans-visuel { grid-template-columns: minmax(0, 1fr); }
+.page-merci .haut { min-height: 0; }
+.page-merci .haut-in { padding-bottom: 56px; }
+.page-merci .haut-actions:empty { display: none; }
+.page-beta .fonction-texte .inscription { margin-top: 22px; }
+.page-contact .raisons { margin-top: 0; border-radius: 28px 28px 0 0; }
+.page-beta .fonction .inscription input[type=email], .page-beta .fonction .inscription input[type=text] { background: var(--paper); }
+.previens-sombre .appel-texte { margin: 16px 0 0; font-size: 18px; color: rgba(255, 255, 255, .82); }
+.previens-sombre .actions:has(.note:empty) { display: none; }
+.previens-sombre .inscription { margin-top: 22px; }
+.previens-sombre .inscription label { color: #fff; }
+.previens-sombre .inscription input[type=email] { background: #fff; color: #232327; border-color: transparent; }
+.previens-sombre .inscription-message { color: #fff; }
+.previens-sombre .inscription-message.erreur { color: #FFB4AB; }
