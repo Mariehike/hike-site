@@ -318,6 +318,60 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .sites-officiels .domaine { overflow-wrap: anywhere; margin-top: 4px; color: var(--red-ink); font-size: 14px; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .sites-officiels a { transition: none; } .sites-officiels a:hover { transform: none; } }
 .page-rubrique .faq-d details p a { color: var(--red-ink); font-weight: 600; }
+/* Stories qui défilent (page Partager, 15/12/2026) : 4 stories de 3 s chacune, barres de progression en haut comme une
+   story ; CSS seul. Moins d'animations demandé : la première story reste fixe, sans barres. */
+.story-figure { margin: 0; justify-self: center; width: min(270px, 74%); text-align: center; }
+.fonction .story-figure .tel { width: 100%; }
+.tel.story-defile { position: relative; aspect-ratio: 9 / 16; }
+.tel.story-defile .story-images, .tel.story-defile .story-images img { position: absolute; inset: 0; }
+.tel.story-defile .story-images img { width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: story-fondu 12s infinite; }
+.tel.story-defile .story-images img:nth-child(2) { animation-delay: 3s; }
+.tel.story-defile .story-images img:nth-child(3) { animation-delay: 6s; }
+.tel.story-defile .story-images img:nth-child(4) { animation-delay: 9s; }
+@keyframes story-fondu { 0% { opacity: 0; } 3%, 25% { opacity: 1; } 28%, 100% { opacity: 0; } }
+.story-barres { position: absolute; z-index: 1; top: 0; left: 0; right: 0; display: flex; gap: 4px; padding: 9px 10px 26px;
+  background: linear-gradient(rgba(0, 0, 0, .4), transparent); }
+.story-barres span { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, .42); }
+.story-barres i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; animation: 12s linear infinite; }
+@keyframes story-barre-1 { 0%, 0% { transform: scaleX(0); } 25%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.story-barres span:nth-child(1) i { animation-name: story-barre-1; }
+@keyframes story-barre-2 { 0%, 25% { transform: scaleX(0); } 50%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.story-barres span:nth-child(2) i { animation-name: story-barre-2; }
+@keyframes story-barre-3 { 0%, 50% { transform: scaleX(0); } 75%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.story-barres span:nth-child(3) i { animation-name: story-barre-3; }
+@keyframes story-barre-4 { 0%, 75% { transform: scaleX(0); } 100%, 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.story-barres span:nth-child(4) i { animation-name: story-barre-4; }
+.story-figure figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.story-etapes { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: etape; display: grid; gap: 14px; }
+.story-etapes li { counter-increment: etape; position: relative; min-height: 34px; padding: 5px 0 0 48px; font-size: 17px; line-height: 1.45; }
+.story-etapes li::before { content: counter(etape); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--red); color: #fff; font-weight: 900; }
+.stories-paliers { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .stories-paliers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stories-paliers li { margin: 0; text-align: center; }
+.stories-paliers img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 18px 36px -22px rgba(46, 46, 51, .5); }
+.stories-paliers span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.stories-paliers b { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .tel.story-defile .story-images img { animation: none; }
+  .tel.story-defile .story-images img:first-child { opacity: 1; }
+  .story-barres { display: none; }
+}
+/* Où s'arrêter (15/12/2026) : familles avec pictogramme, l'étape 11 en chiffres, photos de vrais arrêts. */
+.familles.avec-ico li { display: flex; gap: 14px; align-items: flex-start; }
+.exemple-titre { margin: 26px 0 0; font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--red-ink); }
+.exemple-chiffres { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .exemple-chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.exemple-chiffres li { margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
+.exemple-chiffres b { display: block; font-size: 28px; font-weight: 900; line-height: 1; color: var(--red-ink); }
+.exemple-chiffres span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+.lien-suite { color: var(--red-ink); font-weight: 700; text-underline-offset: 3px; }
+.lien-suite::after { content: ' →'; }
+.arrets-photos { display: grid; gap: 16px; margin-top: 24px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .arrets-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.arrets-photos figure { margin: 0; }
+.arrets-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+.arrets-photos figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 
 /* ---------- moins d'animations ---------- */
 @media (prefers-reduced-motion: reduce) {
