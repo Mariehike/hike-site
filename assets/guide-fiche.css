@@ -156,3 +156,43 @@
 }
 .g-images a { display: block; border-radius: 18px; }
 .g-images a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* Randonner au féminin façon blog (15/12/2026, docs/superpowers/specs/2026-12-15-rando-feminin-blog-design.md) :
+   une colonne de lecture, des photos dans le texte et une touche de rose ; le rouge HIKE reste pour les boutons. */
+.page-feminin { --rose: #FBE4EA; --rose-ink: #A8294F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page-feminin { --rose: #3B2129; --rose-ink: #F4A9BE; } }
+:root[data-theme="dark"] .page-feminin { --rose: #3B2129; --rose-ink: #F4A9BE; }
+.page-feminin .haut .badge { background: #FBE4EA; color: #A8294F; }
+.article-wrap { padding-top: 56px; }
+.article { max-width: 680px; margin-inline: auto; }
+.article .signature { margin: 0; font-size: 15px; color: var(--muted); }
+.article .signature strong { color: var(--ink); font-weight: 800; }
+.article-sommaire { margin: 22px 0 0; padding: 22px 26px; border-radius: 20px; background: var(--rose); }
+.article .article-sommaire > p { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--rose-ink); }
+.article-sommaire ol { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; color: var(--rose-ink); font-weight: 800; }
+.article-sommaire a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.article-sommaire a:hover { color: var(--rose-ink); }
+.article h2 { display: flex; align-items: center; gap: 14px; margin: 60px 0 0; font-size: clamp(24px, 3vw, 30px); line-height: 1.2;
+  letter-spacing: -.01em; scroll-margin-top: 100px; }
+.article h2 .num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--rose);
+  color: var(--rose-ink); font-size: 18px; font-weight: 800; letter-spacing: 0; }
+.article p { margin: 18px 0 0; font-size: 18px; line-height: 1.7; }
+.article strong { font-weight: 800; }
+.article-liste { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.article-liste li { position: relative; padding-left: 26px; font-size: 18px; line-height: 1.65; }
+.article-liste li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 9px; height: 9px; border-radius: 50%; background: var(--rose-ink); }
+.article-photos { margin: 30px auto 0; display: grid; gap: 14px; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  max-width: calc(var(--n) * 340px + (var(--n) - 1) * 14px); }
+.article-photos img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.mon-conseil { margin: 30px 0 0; padding: 24px 28px; border-radius: 20px; background: var(--rose); border-left: 5px solid var(--rose-ink); }
+.mon-conseil figcaption { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--rose-ink); }
+.mon-conseil blockquote { margin: 8px 0 0; }
+.article .mon-conseil p { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; }
+.article .mon-conseil + p { margin-top: 24px; }
+@media (max-width: 620px) {
+  .article-wrap { padding-top: 40px; }
+  .article p, .article-liste li { font-size: 17px; }
+  .article h2 { margin-top: 46px; }
+  .mon-conseil { padding: 20px 20px 20px 18px; }
+  .article .mon-conseil p { font-size: 18px; }
+}
