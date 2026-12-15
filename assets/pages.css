@@ -299,6 +299,12 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
   .comparer tbody th { width: 34%; }
 }
 @media (min-width: 900px) { #comparer { padding: 52px 56px 44px; } }
+/* Page Premium (15/12/2026) : sections atteintes sous l'en-tête collant, liens vers le détail. */
+.fonction[id] { scroll-margin-top: 90px; }
+.vers-premium { color: var(--red-ink); font-weight: 700; text-underline-offset: 3px; }
+.vers-premium::after { content: ' →'; }
+.comparer tbody th a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.comparer tbody th a:hover { color: var(--red-ink); }
 /* Sites officiels de la page Secours (15/12/2026). */
 .sites-officiels { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 560px) { .sites-officiels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
