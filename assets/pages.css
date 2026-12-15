@@ -13,6 +13,7 @@
 .menu a.btn-bulle { padding: 10px 20px; border-radius: 999px; background: #fff; color: #232327; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
 .menu a.btn-bulle::after { display: none; }
 body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rgba(0, 0, 0, .12); }
+.menu a.btn-bulle:hover, body.defile .menu a.btn-bulle:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, .25); }
 
 /* ---------- 1. haut de page : la photo seule, le texte en blanc sur un voile sombre ---------- */
 .haut { position: sticky; top: 0; z-index: 0; isolation: isolate; color: #fff; background: #1d1a1a; overflow: hidden;
@@ -54,6 +55,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .chiffres-liste li { margin: 0; padding: 20px 18px; display: grid; gap: 6px; align-content: start; }
 .chiffres-liste li:nth-child(even) { border-left: 1px solid var(--line); }
 .chiffres-liste li:nth-child(n+3) { border-top: 1px solid var(--line); }
+.chiffres-liste li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .chiffres-liste b { font-size: clamp(24px, 3vw, 30px); font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--red); }
 .chiffres-liste span { font-size: 14px; color: var(--muted); }
 @media (min-width: 760px) {
@@ -61,6 +63,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
   .chiffres-liste li { padding: 24px 26px; }
   .chiffres-liste li + li { border-left: 1px solid var(--line); }
   .chiffres-liste li:nth-child(n+3) { border-top: 0; }
+  .chiffres-liste li:last-child:nth-child(odd) { grid-column: auto; }
   .chiffres-liste.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -178,6 +181,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 @media (max-width: 759px) { .chiffres-liste.cinq li:last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); } }
 
 .page-etape .bloc.bref { padding-top: 70px; }
+.page-etape .bloc.questions { padding-top: 48px; }
 .intro-grande { font-size: clamp(19px, 2vw, 23px); line-height: 1.55; margin: 18px 0 0; max-width: 40em; text-wrap: pretty; }
 .bandeau.etape-longue { max-width: 46rem; margin: 28px 0 0; padding: 18px 22px; border-radius: 20px; font-size: 16px; }
 

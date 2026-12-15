@@ -90,7 +90,7 @@ details.toutes[open] > summary { background: var(--ink); color: var(--paper); }
 /* îles */
 .iles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .ile { padding: 18px 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
-.ile b { font-size: 18px; } .ile .km { float: right; font-weight: 800; color: var(--red); }
+.ile b { font-size: 18px; } .ile .km { float: right; font-weight: 800; color: var(--red-ink, var(--red)); }
 .ile p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 .ile .maree { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 10px; background: #FBF1D3; color: #6B4E00; }
 /* lieux du département */
@@ -104,7 +104,7 @@ details.toutes[open] > summary { background: var(--ink); color: var(--paper); }
 .lieu.sans-photo div.t { border-top: 4px solid var(--red); }
 .lieu p { margin: 0; font-size: 15px; color: var(--muted); }
 /* fiche du guide */
-.trois-etapes { counter-reset: n; } .trois-etapes .raison h3::before { counter-increment: n; content: "0" counter(n); display: block; font-size: 13px; color: var(--red-ink); margin-bottom: 8px; }
+.trois-etapes { counter-reset: n; } .trois-etapes .raison :is(h2, h3)::before { counter-increment: n; content: "0" counter(n); display: block; font-size: 13px; color: var(--red-ink); margin-bottom: 8px; }
 .conseil { position: relative; margin-top: 90px; padding: 44px 48px; border-radius: 28px; background: var(--sand, #F3EBDD); max-width: 54rem; }
 .conseil::before { content: "\201C"; position: absolute; top: -10px; left: 30px; font-size: 120px; line-height: 1; color: var(--red); font-weight: 900; }
 .conseil p.q { font-size: clamp(19px, 2vw, 23px); font-weight: 700; line-height: 1.45; margin: 0; }
@@ -358,3 +358,6 @@ html:not(.js) .relief .b { transform: none; transition: none; }
 html:not(.js) .relief .note { opacity: 1; translate: -50% 0; transition: none; }
 html:not(.js) .dep-carte-seule .c-trace { animation: none; stroke-dashoffset: 0; }
 html:not(.js) .dep-carte-seule .c-repere, html:not(.js) .dep-carte-seule .c-lien { animation: none; opacity: 1; }
+
+/* Finistère au téléphone (35 étapes) : des barres plus larges (15/12/2026) */
+@media (max-width: 559px) { .relief { gap: 1px; } .relief-carte { padding: 24px 8px 18px; } }

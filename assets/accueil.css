@@ -19,6 +19,7 @@
 .menu a.btn-bulle { padding: 10px 20px; border-radius: 999px; background: #fff; color: #232327; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
 .menu a.btn-bulle::after { display: none; }
 body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rgba(0, 0, 0, .12); }
+.menu a.btn-bulle:hover, body.defile .menu a.btn-bulle:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, .25); }
 
 /* ---------- 1. haut de page : la photo seule, le texte en blanc sur un voile sombre ---------- */
 .haut { position: sticky; top: 0; z-index: 0; isolation: isolate; color: #fff; background: #1d1a1a; overflow: hidden;
@@ -60,6 +61,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .chiffres-liste li { margin: 0; padding: 20px 18px; display: grid; gap: 6px; align-content: start; }
 .chiffres-liste li:nth-child(even) { border-left: 1px solid var(--line); }
 .chiffres-liste li:nth-child(n+3) { border-top: 1px solid var(--line); }
+.chiffres-liste li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .chiffres-liste b { font-size: clamp(24px, 3vw, 30px); font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--red); }
 .chiffres-liste span { font-size: 14px; color: var(--muted); }
 @media (min-width: 760px) {
@@ -67,6 +69,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
   .chiffres-liste li { padding: 24px 26px; }
   .chiffres-liste li + li { border-left: 1px solid var(--line); }
   .chiffres-liste li:nth-child(n+3) { border-top: 0; }
+  .chiffres-liste li:last-child:nth-child(odd) { grid-column: auto; }
   .chiffres-liste.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -107,9 +110,11 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .parcours-entree .titre-section { margin: 12px auto 0; max-width: 18em; }
 .parcours-boite { border-radius: 40px; padding: 16px; background: linear-gradient(160deg, var(--pale), var(--sand)); transition: background .6s; }
 .parcours-boite[data-t="1"] { background: linear-gradient(160deg, var(--sea), var(--sand)); }
-.parcours-boite[data-t="2"] { background: linear-gradient(160deg, color-mix(in srgb, #E9C46A 35%, var(--sand)), var(--sand)); }
-.parcours-onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; max-width: 620px; margin: 0 auto;
+.parcours-boite[data-t="2"] { background: linear-gradient(160deg, color-mix(in srgb, #E9C46A 20%, var(--sand)), var(--sand)); }
+/* Sans JavaScript, les trois temps sont l'un sous l'autre : les boutons d'onglets ne serviraient à rien. */
+.parcours-onglets { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; max-width: 620px; margin: 0 auto;
   border-radius: 999px; background: color-mix(in srgb, var(--card) 70%, transparent); }
+.js .parcours-onglets { display: grid; }
 .parcours-onglets button { position: relative; overflow: hidden; height: 50px; border: 0; border-radius: 999px; background: transparent;
   font: 800 15px var(--font); color: var(--muted); cursor: pointer; transition: background .3s, color .3s; }
 .parcours-onglets button[aria-selected="true"] { background: var(--night); color: #fff; }

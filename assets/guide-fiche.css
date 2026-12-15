@@ -2,6 +2,8 @@
    Conception : docs/superpowers/specs/2026-12-14-guide-nouveau-style-design.md */
 
 .page-guide main { padding-bottom: 90px; }
+/* Le dernier .wrap a déjà 90 px (pages.css) : un seul espace avant le pied (15/12/2026). */
+.page-guide main > .wrap:last-child { padding-bottom: 0; }
 
 /* Texte de l'appli dans les blocs blancs */
 .page-guide .fonction-texte > h2:first-child { margin-top: 0; }
@@ -43,7 +45,7 @@
 @media (prefers-reduced-motion: reduce) { .g-carte { transition: none; } .g-carte:hover, .g-carte:focus-visible { transform: none; } }
 
 /* Le conseil de Marie au milieu d'une partie (Rando au féminin) : dans le bloc blanc */
-.page-guide .fonction-texte .conseil { margin: 30px 0 0; padding: 42px 30px 26px; max-width: none; }
+.page-guide .fonction-texte .conseil { margin: 30px 0 0; padding: 42px 30px 26px; max-width: none; box-shadow: inset 0 0 0 1px var(--line); }
 .page-guide .fonction-texte .conseil::before { font-size: 90px; top: -14px; left: 22px; }
 .page-guide .fonction-texte .conseil p.q { font-size: clamp(17px, 1.8vw, 20px); margin: 0; }
 .page-guide .fonction-texte .conseil p.qui { font-size: 14px; margin-top: 12px; }
@@ -72,7 +74,7 @@
 .page-aide .appel-sombre .appel-texte { margin: 16px 0 0; font-size: 18px; color: rgba(255, 255, 255, .82); }
 .page-aide .appel-sombre .note a { color: #fff; }
 .page-pro .formulaire, .page-contact .formulaire { margin-top: 24px; }
-.page-pro .fonction.sans-visuel:has(.formulaire), .page-contact .fonction.sans-visuel:has(.formulaire) { grid-template-columns: minmax(0, 1fr); }
+.page-pro .fonction.sans-visuel:has(.formulaire) { grid-template-columns: minmax(0, 1fr); }
 .page-pro .formulaire .duo, .page-contact .formulaire .duo { justify-self: stretch; }
 .page-pro .fonction-texte .formulaire p, .page-contact .fonction-texte .formulaire p { font-size: 14px; margin: 0; }
 
@@ -121,6 +123,16 @@
 .page-404 .code-404 { margin: 0; font: italic 900 clamp(96px, 22vw, 200px)/.86 var(--font); letter-spacing: -.05em; color: var(--red); }
 .page-404 main { padding-bottom: 0; }
 @media (max-width: 759px) {
-  .legal-sommaire { gap: 6px; margin-top: 18px; }
-  .legal-sommaire a { font-size: 13px; padding: 6px 12px; min-height: 0; }
+  .legal-sommaire { gap: 6px; margin-top: 18px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    max-width: 100vw; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-block: 4px; }
+  .legal-sommaire::-webkit-scrollbar { display: none; }
+  .legal-sommaire a { font-size: 13px; padding: 6px 12px; min-height: 0; flex: none; white-space: nowrap; }
 }
+
+/* Petits restes du 15/12/2026 */
+/* Cartes qui ouvrent une fiche (vêtements) : titres en h2, même allure que les h3 des autres cartes */
+.page-guide .raison h2 { font-size: 20px; margin: 0 0 10px; letter-spacing: -.02em; }
+/* Message vide sous le bouton de l'inscription : hors de la grille (pas d'écart en plus), mais toujours affiché
+   pour que les lecteurs d'écran annoncent le texte quand il arrive (display: none l'empêcherait) */
+.page-libre .fonction-texte .inscription-message { margin: 0; }
+.page-libre .fonction-texte .inscription-message:empty { position: absolute; }
