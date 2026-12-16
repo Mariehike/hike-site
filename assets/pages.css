@@ -318,7 +318,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .sites-officiels .domaine { overflow-wrap: anywhere; margin-top: 4px; color: var(--red-ink); font-size: 14px; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .sites-officiels a { transition: none; } .sites-officiels a:hover { transform: none; } }
 .page-rubrique .faq-d details p a { color: var(--red-ink); font-weight: 600; }
-/* Stories qui défilent (page Partager, 15/12/2026) : 4 stories de 3 s chacune, barres de progression en haut comme une
+/* Stories qui défilent (page Partager, 15/12/2026) : 5 stories de 3 s chacune, barres de progression en haut comme une
    story ; CSS seul. Moins d'animations demandé : la première story reste fixe, sans barres. */
 .story-figure { margin: 0; justify-self: center; width: min(270px, 74%); text-align: center; }
 .fonction .story-figure .tel { width: 100%; }
