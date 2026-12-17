@@ -44,6 +44,7 @@
 .inscription .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .inscription-message { margin: 0; font-weight: 700; }
 .inscription-message.erreur { color: var(--red-ink); }
+.inscription-note { margin: 0; font-size: .9em; color: var(--muted); }
 .previens { background: var(--sand); border-radius: var(--radius); padding: 24px; margin: 32px 0; }
 .previens h2 { margin-top: 0; }
 </style>
@@ -140,6 +141,7 @@
         <div class="piege" aria-hidden="true"><label>Ne remplis pas ce champ<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
         <button class="cta" type="submit">Je m'inscris à la bêta</button>
         <p class="inscription-message" role="status" aria-live="polite"></p>
+        <p class="inscription-note">Ce que deviennent tes données : <a href="/confidentialite/">politique de confidentialité</a>.</p>
       </form>
   </div></section></div>
 <div class="wrap"><div class="appel-sombre sans-tel previens-sombre" id="previens-moi">
@@ -152,6 +154,7 @@
         <div class="piege" aria-hidden="true"><label>Ne remplis pas ce champ<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
         <button class="cta" type="submit">Préviens-moi</button>
         <p class="inscription-message" role="status" aria-live="polite"></p>
+        <p class="inscription-note">Ce que deviennent tes données : <a href="/confidentialite/">politique de confidentialité</a>.</p>
       </form>
       <div class="actions"><p class="note"></p></div>
     </div>
@@ -261,6 +264,9 @@
             form.reset();
           } else if (r.status === 400 && r.json.erreur === 'email') {
             dire('Cette adresse e-mail ne semble pas valide : vérifie-la et réessaie.', true);
+            bouton.disabled = false;
+          } else if (r.status === 400 && r.json.erreur === 'refus') {
+            dire("Cette adresse n'a pas pu être enregistrée : vérifie-la, ou essaie avec une autre adresse.", true);
             bouton.disabled = false;
           } else if (r.status === 400) {
             dire('Il manque une information : vérifie le formulaire et réessaie.', true);
