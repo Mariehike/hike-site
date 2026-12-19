@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-*Version du 14 décembre 2026.*
+*Version du 18 décembre 2026.*
 
 ## 1. Qui est responsable de tes données
 
@@ -36,6 +36,8 @@ Pour toute question ou demande sur tes données : contact@hikeapp.fr. HIKE n'a 
 - **Date de dernière activité** : appliquer la suppression automatique des comptes inactifs depuis 3 ans, après un e-mail d'avertissement un mois avant. Intérêt légitime. Même durée que le compte.
 - **Contact d'urgence** (nom et numéro) : t'aider à prévenir un proche. Enregistré uniquement sur ton téléphone.
 - **Lieux (POI), mises à jour d'infos et actualités de lieux, signalements, photos et commentaires publiés** : partager des informations avec la communauté. Exécution des CGU. Un lieu et ce qui s'y rattache sont gardés tant que le lieu existe : jusqu'à ce que tu le supprimes ou que la modération le retire. Un signalement s'affiche quelques jours à quelques semaines selon son type, puis n'est plus affiché ; il est gardé jusqu'à ce que tu le supprimes ou que la modération le retire. Si tu supprimes ton compte, tes photos sont effacées et le reste est détaché de ton pseudo (détail dans la partie 6).
+- **Confirmations des informations** (bouton « C'est juste » sur une information publiée par un autre randonneur) : compter les confirmations qui font passer une information de « Non vérifié » à « Vérifié ». Exécution des CGU. Jusqu'à la suppression du compte. Les autres ne voient que le nombre de confirmations, jamais qui a confirmé.
+- **Comptes des offices de tourisme** (personnes travaillant pour un office partenaire, invitées par HIKE) : e-mail professionnel, office de rattachement, et les infos, règles et réponses publiées au nom de l'office, qui portent le nom de l'office et jamais celui de la personne. Le compte n'apparaît pas dans la recherche de randonneurs. Finalités : tenir à jour les informations du secteur de l'office et le prévenir des corrections des randonneurs. Base légale : intérêt légitime de HIKE et de l'office (informations exactes pour les randonneurs). Compte gardé tant que la personne travaille pour l'office : HIKE le retire à la demande de l'office ou de la personne. Les informations publiées restent, avec le badge de l'office.
 - **Réponses sur les passages à marée** (passage submersible ou non, quand il est praticable, variante balisée) : améliorer l'information de sécurité pour tous les randonneurs et calculer tes points. Exécution des CGU. Jusqu'à la suppression du compte. Les autres ne voient que le nombre total de réponses, jamais qui a répondu.
 - **Avis sur l'appli et messages au support** : traiter ta demande, améliorer l'appli. Intérêt légitime. 3 ans.
 - **Problèmes signalés pendant la bêta** (bouton « Signaler un problème ») : ton message, le nom de l'écran affiché, la version de l'appli et le système du téléphone (iOS ou Android), que tu vois avant d'envoyer. Jamais de capture d'écran ni ta position. Corriger les bugs. Intérêt légitime. 3 ans.
