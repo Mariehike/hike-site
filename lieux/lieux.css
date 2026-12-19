@@ -1,0 +1,31 @@
+/* Fiches et listes des lieux (19/12/2026) : copiée vers /lieux/lieux.css par outils/generer_lieux.py. */
+.page-lieu main { padding-bottom: 3rem; }
+.lieu-bloc { padding-top: 2.5rem; }
+.lieu-infos { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.5rem; margin: 1rem 0; }
+.lieu-infos dt { font-weight: 800; }
+.lieu-infos dd { margin: 0; overflow-wrap: anywhere; }
+.lieu-vide { color: #555; }
+.lieu-origine { font-size: .9rem; color: #555; margin-top: 1rem; }
+.lieu-verifie { display: inline-block; margin-left: .5rem; padding: .1rem .55rem; border-radius: 999px;
+  background: #e6f4ea; color: #1e6b34; font-weight: 800; font-size: .8rem; }
+.lieu-photo { margin-top: 2rem; }
+.lieu-photo img { width: 100%; max-width: 760px; height: auto; border-radius: 14px; display: block; }
+.lieu-photo figcaption { font-size: .85rem; color: #555; margin-top: .4rem; }
+.lieu-avis { margin: 1rem 0; padding: 1rem 1.25rem; border-left: 4px solid #E30613; background: #faf7f2;
+  border-radius: 0 12px 12px 0; font-style: italic; }
+.lieu-toujours { font-weight: 800; color: #1e6b34; }
+#actualites p { margin: .4rem 0; }
+#actualites small { color: #555; }
+.lieu-proches { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .5rem; }
+.lieu-proches span { color: #555; font-size: .9rem; }
+.lieu-liens { display: flex; flex-wrap: wrap; gap: .75rem; padding-top: 2rem; }
+.lieu-liens a { padding: .6rem 1rem; border-radius: 999px; border: 1px solid #ddd; text-decoration: none; }
+.lieu-pro { margin-top: 2rem; padding: 1.25rem; background: #f4f1ec; border-radius: 14px; }
+.lieu-retrait { font-size: .85rem; margin-top: .5rem; }
+.lieu-source { font-size: .8rem; color: #666; margin-top: 2rem; }
+.lieux-groupe { padding-top: 2rem; }
+.lieux-liste { list-style: none; padding: 0; display: grid; gap: .6rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.lieux-liste a { display: block; padding: .8rem 1rem; border: 1px solid #e5e0d8; border-radius: 12px;
+  text-decoration: none; }
+.lieux-liste small { display: block; color: #555; }

@@ -98,6 +98,10 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
   .js .raison.revele.vu:hover { transform: none; }
 }
 
+/* ---------- liens vers les lieux d'une commune (pages d'étape, 19/12/2026) ---------- */
+.lieu-liens { display: flex; flex-wrap: wrap; gap: .75rem; }
+.lieu-liens a { padding: .6rem 1rem; border-radius: 999px; border: 1px solid #ddd; text-decoration: none; }
+
 /* =====================================================================
    Pages d'étape et rubriques au style de l'accueil (maquettes validées par Marie le 14/12/2026).
    Fabriquée par outils/gabarit_photo.py : ne pas modifier ici, la feuille est réécrite à chaque génération.

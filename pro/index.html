@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/menu.css">
 <link rel="stylesheet" href="/assets/rubriques.css">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/pages.css?v=a7f1130dd6">
+<link rel="stylesheet" href="/assets/pages.css?v=2b800c9f07">
 <link rel="stylesheet" href="/assets/departement.css?v=84b3c312b6">
 <link rel="stylesheet" href="/assets/guide-fiche.css?v=a642b1021c">
 </head>
@@ -81,7 +81,7 @@
     <span class="badge"><b>Gratuit</b>Pour les professionnels</span>
     <h1 id="haut-titre">Tu accueilles des randonneurs ?</h1>
     <p class="haut-lead">Gîte, camping, hôtel, chambre d'hôte, restaurant, café, commerce, office de tourisme ou lieu à visiter le long du GR34 et sur les îles bretonnes : ta fiche est peut-être déjà dans HIKE. Aide-nous à la garder juste, c'est gratuit.</p>
-    <div class="haut-actions"><a class="cta" href="#formulaire">Mettre ma fiche à jour</a><a class="bouton-verre" href="/contact/">Nous écrire</a></div>
+    <div class="haut-actions"><a class="cta" href="#formulaire">Mettre ma fiche à jour</a><a class="cta" href="#demande-office">Office de tourisme ? Demander mon espace</a><a class="bouton-verre" href="/contact/">Nous écrire</a></div>
   </div>
 </section>
 <main>
@@ -130,7 +130,24 @@
             <li><div><strong>Les règles à respecter</strong> <span>(chiens, bivouac, accès), affichées sur les itinéraires et les étapes.</span></div></li>
             <li><div><strong>Les corrections des randonneurs,</strong> <span>que vous confirmez ou remplacez : vous gardez le dernier mot.</span></div></li>
           </ul>
-    <p>Les comptes sont créés par HIKE, sur invitation. Pour ouvrir le vôtre, <a href="/contact/">écrivez-nous</a>. C'est gratuit.</p>
+    <p>Les comptes sont créés par HIKE, sur invitation. C'est gratuit. Remplissez ce formulaire, ou <a href="/contact/">écrivez-nous</a> : Marie vous répond pour ouvrir votre espace.</p>
+    <form class="formulaire" id="demande-office" data-contact="pro" data-merci="Merci, votre demande est bien partie. Marie vous répond par e-mail pour ouvrir votre espace." method="post" action="#" novalidate>
+      <input type="hidden" name="activite" value="tourisme">
+      <div class="duo">
+        <label>Nom de l'office de tourisme<input type="text" name="etablissement" autocomplete="organization" maxlength="120" required></label>
+        <label>Communes de votre secteur<input type="text" name="commune" maxlength="80" required placeholder="Ex. Douarnenez, Audierne"></label>
+      </div>
+      <div class="duo">
+        <label>Votre nom<input type="text" name="nom" autocomplete="name" maxlength="80" required></label>
+        <label>Votre e-mail professionnel<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      </div>
+      <label>Téléphone <span class="facultatif">(facultatif)</span><input type="tel" name="telephone" autocomplete="tel" maxlength="20"></label>
+      <label>Votre fonction et ce que vous souhaitez<textarea name="message" maxlength="3000" required placeholder="Ex. chargée de communication ; nous voulons tenir à jour les horaires des lieux et les règles pour les chiens."></textarea></label>
+      <div class="piege" aria-hidden="true"><label>Ne remplis pas ce champ<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+      <p class="mention">Votre demande arrive par e-mail à Marie, qui ouvre les espaces office elle-même. Elle n'est pas gardée sur le site. Plus de détails dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+      <button type="submit">Demander mon espace office</button>
+      <p class="formulaire-message" role="status" aria-live="polite"></p>
+    </form>
   </div></section></div>
 <div class="wrap"><div class="appel-sombre sans-tel" id="bientot">
     <div>
@@ -168,7 +185,7 @@
         <p>La rando qui s'adapte à toi · <a href="mailto:contact@hikeapp.fr">contact@hikeapp.fr</a></p>
       </div>
       <nav aria-label="Informations">
-        <a href="/gr34/">Le GR34</a><a href="/aide/">Aide</a><a href="/pro/">Pour les professionnels</a><a href="/contact/">Contact</a><a href="/cgu/">Conditions d'utilisation</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="/suppression-compte/">Supprimer mon compte</a>
+        <a href="/gr34/">Le GR34</a><a href="/lieux/">Lieux</a><a href="/aide/">Aide</a><a href="/pro/">Pour les professionnels</a><a href="/contact/">Contact</a><a href="/cgu/">Conditions d'utilisation</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a><a href="/suppression-compte/">Supprimer mon compte</a>
       </nav>
     </div>
   </div>
