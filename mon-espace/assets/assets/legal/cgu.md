@@ -99,7 +99,7 @@ L'Éditeur peut faire évoluer, ajouter ou retirer des fonctions à tout moment,
 
 *8.1 Responsabilité.* L'Utilisateur est seul responsable des Contenus qu'il publie. Il garantit qu'il en a le droit (photos prises par lui, accord des personnes reconnaissables) et que ces Contenus sont exacts au moment de leur publication.
 
-*8.2 Licence accordée à l'Éditeur.* En publiant un Contenu, l'Utilisateur autorise l'Éditeur, gratuitement et pour le monde entier, à l'héberger, l'afficher, le reproduire et l'adapter (format, taille) dans l'Application, pour la durée de protection des droits. Pour les POI et signalements, cette autorisation continue après la suppression du Compte, sans mention du pseudo. Toute utilisation d'une photo hors de l'Application (réseaux sociaux de HIKE, publicité) nécessite l'accord préalable de l'Utilisateur.
+*8.2 Licence accordée à l'Éditeur.* En publiant un Contenu, l'Utilisateur autorise l'Éditeur, gratuitement et pour le monde entier, à l'héberger, l'afficher, le reproduire et l'adapter (format, taille) dans l'Application et sur le site hikeapp.fr (fiches des lieux), pour la durée de protection des droits. Sur le site, les lieux, avis, actualités et signalements sont publiés sans le pseudo de leur auteur. Pour les POI et signalements, cette autorisation continue après la suppression du Compte, sans mention du pseudo. Toute utilisation d'une photo hors de l'Application (réseaux sociaux de HIKE, publicité) nécessite l'accord préalable de l'Utilisateur.
 
 **Article 9 — Règles de conduite et modération**
 
@@ -247,4 +247,4 @@ L'Utilisateur consommateur peut aussi recourir gratuitement au médiateur de la 
 
 À défaut d'accord, le litige est porté devant les tribunaux compétents, dans les conditions prévues par la loi pour les consommateurs.
 
-*Version du 18 décembre 2026.*
+*Version du 19 décembre 2026.*
