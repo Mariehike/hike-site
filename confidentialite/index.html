@@ -85,7 +85,7 @@
 <main>
 <div class="wrap section"><article class="legal-texte">
 <p class="bandeau"><strong>Version provisoire.</strong> L'appli HIKE sortira au printemps 2027 : ce document peut encore évoluer d'ici là. Le numéro SIREN et le médiateur de la consommation seront ajoutés avant la sortie.</p>
-<p><em>Version du 18 décembre 2026.</em></p>
+<p><em>Version du 20 décembre 2026.</em></p>
 <h2 id="1-qui-est-responsable-de-tes-donnees">1. Qui est responsable de tes données</h2>
 <p>HIKE collecte le moins de données possible : seulement ce qui fait fonctionner l'appli. La base de données de HIKE est hébergée en France (Supabase, région de Paris) ; certains prestataires sont ailleurs, notamment Sentry en Allemagne, RevenueCat, GitHub et unpkg aux États-Unis (liste complète dans la partie 5, « Qui a accès à tes données »). Tes données ne sont jamais vendues.</p>
 <p>Cette politique vaut pour l'appli et pour « Mon espace », sa version sur ordinateur (hikeapp.fr/mon-espace/) : même compte, mêmes données. Sur Mon espace, ta session est gardée dans ton navigateur (stockage local), seulement pour que tu restes connecté·e ; elle s'efface quand tu te déconnectes. Pas de cookie, pas de mesure d'audience. La connexion avec Google passe par la page de Google.</p>
@@ -141,6 +141,8 @@ date de naissance, sexe, hébergement préféré, rythme habituel et « comment
 </li><li>
 <strong>Comptes des offices de tourisme</strong> (personnes travaillant pour un office partenaire, invitées par HIKE) : e-mail professionnel, office de rattachement, et les infos, règles et réponses publiées au nom de l'office, qui portent le nom de l'office et jamais celui de la personne. Le compte n'apparaît pas dans la recherche de randonneurs. Finalités : tenir à jour les informations du secteur de l'office et le prévenir des corrections des randonneurs. Base légale : intérêt légitime de HIKE et de l'office (informations exactes pour les randonneurs). Compte gardé tant que la personne travaille pour l'office : HIKE le retire à la demande de l'office ou de la personne. Les informations publiées restent, avec le badge de l'office.
 </li><li>
+<strong>Espace commerçant</strong> (personne qui réclame la fiche d'un établissement dans Mon espace) : nom et prénom, rôle (gérant·e, salarié·e, autre), téléphone, SIRET de l'établissement et réponse de l'annuaire public des entreprises (raison sociale, enseigne, adresse, activité, établissement ouvert ou fermé), date et décision. Finalité : vérifier le lien entre la personne et l'établissement avant de lui confier la fiche. Base légale : intérêt légitime de HIKE et des randonneurs (des fiches tenues par le vrai commerce). Ces données ne sont jamais publiées : seule HIKE les voit. Ce que le commerçant publie ensuite (présentation, photos, réponse à l'avis, actualités) porte le nom de l'établissement, jamais celui de la personne. Une demande acceptée est gardée tant que la personne gère la fiche, puis effacée 1 an après le retrait de son accès ; une demande refusée ou annulée est effacée au bout de 1 an. Tout est effacé avec le compte.
+</li><li>
 <strong>Réponses sur les passages à marée</strong> (passage submersible ou non, quand il est praticable, variante balisée) : améliorer l'information de sécurité pour tous les randonneurs et calculer tes points. Exécution des CGU. Jusqu'à la suppression du compte. Les autres ne voient que le nombre total de réponses, jamais qui a répondu.
 </li><li>
 <strong>Avis sur l'appli et messages au support</strong> : traiter ta demande, améliorer l'appli. Intérêt légitime. 3 ans.
@@ -195,7 +197,9 @@ date de naissance, sexe, hébergement préféré, rythme habituel et « comment
 </li><li>
 <strong>SHOM</strong> : horaires de marées. Reçoit le nom du port affiché et, comme tout site web, l'adresse IP du téléphone. France.
 </li><li>
-<strong>API Géo</strong> (État, geo.api.gouv.fr) : nom de la commune et du département pour le bouton SOS. Reçoit ta position, sans ton identité. France.
+<strong>API Géo</strong> (État, geo.api.gouv.fr) : nom de la commune et du département pour le bouton SOS. Reçoit ta position, sans ton identité. France. Pour une demande de l'espace commerçant, elle reçoit aussi la position du lieu réclamé.
+</li><li>
+<strong>API Recherche d'entreprises</strong> (État, recherche-entreprises.api.gouv.fr) : contrôle du SIRET d'une demande de l'espace commerçant. Reçoit le SIRET seul, sans ton identité. France.
 </li><li>
 <strong>unpkg</strong> : la page de suivi en direct y charge sa carte (bibliothèque Leaflet). Reçoit l'adresse IP de la personne qui suit. États-Unis.
 </li><li>

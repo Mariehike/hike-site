@@ -29,3 +29,13 @@
 .lieux-liste a { display: block; padding: .8rem 1rem; border: 1px solid #e5e0d8; border-radius: 12px;
   text-decoration: none; }
 .lieux-liste small { display: block; color: #555; }
+
+/* Espace commerçant (20/12/2026) : présentation, galerie, réponse à l'avis */
+.lieu-gere { display: inline-block; margin-left: .4em; padding: .1em .55em; border-radius: 999px;
+  background: #1f5f7a; color: #fff; font-size: .8em; font-weight: 700; }
+.lieu-presentation { white-space: pre-line; }
+.lieu-galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .5rem; }
+.lieu-galerie img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.lieu-galerie figcaption { grid-column: 1 / -1; font-size: .85em; opacity: .75; }
+.lieu-reponse { margin: .5rem 0 0 1.25rem; padding: .5rem .9rem; border-left: 3px solid #1f5f7a; }
+.lieu-reponse-qui { font-weight: 700; font-size: .9em; margin: 0 0 .25rem; }
