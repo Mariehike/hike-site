@@ -74,6 +74,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .cta { background: var(--red); color: var(--on-red); font-style: italic; font-weight: 900; letter-spacing: .01em; box-shadow: 0 10px 24px -10px rgba(227, 6, 19, .7); }
 .cta:hover { filter: brightness(.94); }
 .bouton-secondaire { border: 2px solid currentColor; font-weight: 700; color: var(--ink); background: transparent; }
+/* Téléphone : un long bouton passe à la ligne au lieu de sortir de l'écran (20/12/2026). */
+@media (max-width: 480px) {
+  .cta, .bouton-secondaire { white-space: normal; max-width: 100%; text-align: center; line-height: 1.25; padding: 12px 22px; }
+}
 .bouton-secondaire:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 .lien-fleche { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--red-ink); text-decoration: none; }
 .lien-fleche::after { content: "→"; transition: transform .2s; }
