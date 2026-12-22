@@ -125,7 +125,7 @@ L'Éditeur peut faire évoluer, ajouter ou retirer des fonctions à tout moment,
 
 Il est également interdit de perturber le fonctionnement de l'Application, d'en extraire les données de façon automatisée ou de créer plusieurs comptes pour fausser les paliers ou les avantages.
 
-*8.3 Fiabilité des informations et offices de tourisme.* Chaque information sur un lieu ou un passage porte un badge qui dit d'où elle vient : « Non vérifié » quand un Utilisateur l'a publiée, « Vérifié par N randonneurs » quand trois autres Utilisateurs l'ont confirmée, ou le nom d'un office de tourisme. Un office de tourisme partenaire dispose, sur invitation de l'Éditeur, d'un compte limité à son secteur du sentier : il peut y corriger les informations pratiques, ajouter des lieux, publier des règles à respecter et fermer un signalement. Dans son secteur, l'information de l'office prévaut ; l'office est prévenu quand un Utilisateur la corrige. L'office ne supprime aucun Contenu : il le signale à l'Éditeur, qui modère selon l'article 9. Les badges aident à juger une information, ils ne la garantissent pas (article 7).
+*8.3 Fiabilité des informations et offices de tourisme.* Chaque information sur un lieu ou un passage porte un badge qui dit d'où elle vient : « Non vérifié » quand un Utilisateur l'a publiée, « Vérifié par N randonneurs » quand trois autres Utilisateurs l'ont confirmée, ou le nom d'un office de tourisme. Un office de tourisme partenaire dispose, sur invitation de l'Éditeur, d'un compte limité à son secteur du sentier : il peut y corriger les informations pratiques, ajouter des lieux, écrire la présentation d'un lieu, publier des actualités à durée limitée et des règles à respecter, et fermer un signalement. La présentation et les actualités sont publiées au nom de l'office, jamais de la personne qui les écrit ; tout compte de cet office peut modifier la présentation et retirer les actualités. Sur la fiche gérée par un commerçant, l'article 8 bis s'applique. Dans son secteur, l'information de l'office prévaut ; l'office est prévenu quand un Utilisateur la corrige. L'office ne supprime aucun Contenu : il le signale à l'Éditeur, qui modère selon l'article 9. Les badges aident à juger une information, ils ne la garantissent pas (article 7).
 
 *9.2 Signalement.* Tout Utilisateur peut signaler un Contenu depuis l'Application. L'Éditeur examine les signalements dans les meilleurs délais.
 
@@ -259,4 +259,4 @@ L'Utilisateur consommateur peut aussi recourir gratuitement au médiateur de la 
 
 À défaut d'accord, le litige est porté devant les tribunaux compétents, dans les conditions prévues par la loi pour les consommateurs.
 
-*Version du 20 décembre 2026.*
+*Version du 22 décembre 2026.*
