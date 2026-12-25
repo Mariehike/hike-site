@@ -167,7 +167,7 @@ La réservation est conclue directement entre l'Utilisateur et la plateforme ou 
 - aux hébergements de chaque étape, avec leurs informations, l'avis des randonneurs et le choix de l'hébergement du soir ;
 - au carnet de route complet, consultable hors connexion (eau, ravitaillement, repas, lieux à voir, passages à marée et hébergement, jour par jour) ;
 - au plan B pour les situations de fatigue, de météo qui tourne, d'hébergement perdu, de passage bloqué et de retour ;
-- à la modification des étapes proposées par le générateur d'itinéraire ;
+- au choix libre du lieu d'arrivée de chaque étape proposée par le générateur d'itinéraire (choisir le lieu voisin, moins loin ou plus loin, reste gratuit) ;
 - au doublement des points gagnés pendant la période Premium (article 10.1).
 
 Le détail des fonctions est présenté dans l'Application avant la souscription. Les fonctions de sécurité (SOS, alertes, signalements, plan B en cas de blessure ou pour trouver de l'eau et de quoi manger, adaptation de l'itinéraire en cours de randonnée) restent gratuites.
@@ -259,4 +259,4 @@ L'Utilisateur consommateur peut aussi recourir gratuitement au médiateur de la 
 
 À défaut d'accord, le litige est porté devant les tribunaux compétents, dans les conditions prévues par la loi pour les consommateurs.
 
-*Version du 22 décembre 2026.*
+*Version du 25 décembre 2026.*
