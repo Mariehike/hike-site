@@ -85,7 +85,7 @@
 <main>
 <div class="wrap section"><article class="legal-texte">
 <p class="bandeau"><strong>Version provisoire.</strong> L'appli HIKE sortira au printemps 2027 : ce document peut encore évoluer d'ici là. Le numéro SIREN et le médiateur de la consommation seront ajoutés avant la sortie.</p>
-<p><em>Version du 22 décembre 2026.</em></p>
+<p><em>Version du 25 décembre 2026.</em></p>
 <h2 id="1-qui-est-responsable-de-tes-donnees">1. Qui est responsable de tes données</h2>
 <p>HIKE collecte le moins de données possible : seulement ce qui fait fonctionner l'appli. La base de données de HIKE est hébergée en France (Supabase, région de Paris) ; certains prestataires sont ailleurs, notamment Sentry en Allemagne, RevenueCat, GitHub et unpkg aux États-Unis (liste complète dans la partie 5, « Qui a accès à tes données »). Tes données ne sont jamais vendues.</p>
 <p>Cette politique vaut pour l'appli et pour « Mon espace », sa version sur ordinateur (hikeapp.fr/mon-espace/) : même compte, mêmes données. Sur Mon espace, ta session est gardée dans ton navigateur (stockage local), seulement pour que tu restes connecté·e ; elle s'efface quand tu te déconnectes. Pas de cookie, pas de mesure d'audience. La connexion avec Google passe par la page de Google.</p>
@@ -169,7 +169,7 @@ date de naissance, sexe, hébergement préféré, rythme habituel et « comment
 </li><li>
 <strong>Lieux partagés près de toi</strong> : quand tu cherches les lieux « près de moi », ta position est envoyée pour trouver les lieux proches, sans être enregistrée.
 </li><li>
-<strong>D'où tu pars (page « M'y rendre »)</strong> : si tu touches « Me géolocaliser » ou que tu cherches une ville ou une adresse, ta position ou ce que tu tapes est envoyé à l'IGN pour trouver le lieu, sans être enregistré ni par HIKE ni sur ton téléphone.
+<strong>D'où tu pars (page « M'y rendre »)</strong> : si tu touches « Me géolocaliser » ou que tu cherches une ville ou une adresse, ta position ou ce que tu tapes est envoyé à l'IGN pour trouver le lieu, puis ce lieu et le départ de ta sortie lui sont envoyés pour calculer la durée en voiture, sans être enregistrés ni par HIKE ni sur ton téléphone.
 </li><li>
 <strong>Partage de position en direct</strong> : seulement si tu l'actives toi-même. Ta dernière position est alors envoyée à nos serveurs environ une fois par minute (toutes les 3 minutes en mode économie de batterie). Elle est visible, sur une page web hébergée par GitHub, par les personnes à qui tu as envoyé le lien de suivi et par les amis que tu choisis dans l'appli, avec ton pseudo, le titre de la rando et les kilomètres parcourus. Le partage s'arrête quand tu le coupes, à la fin de la rando ou au plus tard après 24 heures, et la position est alors effacée.
 </li><li>
@@ -203,7 +203,7 @@ date de naissance, sexe, hébergement préféré, rythme habituel et « comment
 </li><li>
 <strong>unpkg</strong> : la page de suivi en direct y charge sa carte (bibliothèque Leaflet). Reçoit l'adresse IP de la personne qui suit. États-Unis.
 </li><li>
-<strong>IGN (Géoplateforme)</strong> : fonds de carte (reçoit les zones de carte affichées) et recherche du point de départ de « M'y rendre » (reçoit le texte cherché ou la position, sans ton identité). France.
+<strong>IGN (Géoplateforme)</strong> : fonds de carte (reçoit les zones de carte affichées) et recherche du point de départ de « M'y rendre » (reçoit le texte cherché ou la position, sans ton identité), et durée en voiture jusqu'au départ de ta sortie (reçoit les deux lieux, sans ton identité). France.
 </li><li>
 <strong>Sentry</strong> (Functional Software) : rapports de plantage de l'appli (erreur, modèle de téléphone, version), sans nom, e-mail, position ni adresse IP conservée. Hébergé dans l'Union européenne (Allemagne).
 </li><li>

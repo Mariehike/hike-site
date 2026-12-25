@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-*Version du 22 décembre 2026.*
+*Version du 25 décembre 2026.*
 
 ## 1. Qui est responsable de tes données
 
@@ -57,7 +57,7 @@ HIKE ne conserve jamais le tracé détaillé de tes randonnées. Ta position ne 
 - **Ce qui est envoyé à nos serveurs** : à la fin de chaque randonnée, un résumé (distance, durée, dénivelé, points kilométriques de début et de fin, départements traversés). Quand tu publies un signalement ou un lieu, le point GPS de ce signalement ou de ce lieu. Jamais la suite de tes positions.
 - **Plan B et passages à marée** : les solutions du plan B sont calculées sur ton téléphone, sans envoyer ta position. Quand tu réponds sur un passage à marée, seule ta réponse est envoyée, pas ta position.
 - **Lieux partagés près de toi** : quand tu cherches les lieux « près de moi », ta position est envoyée pour trouver les lieux proches, sans être enregistrée.
-- **D'où tu pars (page « M'y rendre »)** : si tu touches « Me géolocaliser » ou que tu cherches une ville ou une adresse, ta position ou ce que tu tapes est envoyé à l'IGN pour trouver le lieu, sans être enregistré ni par HIKE ni sur ton téléphone.
+- **D'où tu pars (page « M'y rendre »)** : si tu touches « Me géolocaliser » ou que tu cherches une ville ou une adresse, ta position ou ce que tu tapes est envoyé à l'IGN pour trouver le lieu, puis ce lieu et le départ de ta sortie lui sont envoyés pour calculer la durée en voiture, sans être enregistrés ni par HIKE ni sur ton téléphone.
 - **Partage de position en direct** : seulement si tu l'actives toi-même. Ta dernière position est alors envoyée à nos serveurs environ une fois par minute (toutes les 3 minutes en mode économie de batterie). Elle est visible, sur une page web hébergée par GitHub, par les personnes à qui tu as envoyé le lien de suivi et par les amis que tu choisis dans l'appli, avec ton pseudo, le titre de la rando et les kilomètres parcourus. Le partage s'arrête quand tu le coupes, à la fin de la rando ou au plus tard après 24 heures, et la position est alors effacée.
 - **Bouton SOS** : pour afficher la commune et le département à donner aux secours, ta position est envoyée à l'API Géo de l'État (geo.api.gouv.fr), sans ton identité et sans être enregistrée par HIKE. Sans réseau, l'appli cherche le village le plus proche sur ton téléphone.
 - **Message de secours** : quand tu utilises le bouton SOS, ta position est ajoutée au SMS que tu envoies toi-même ; elle ne passe pas par nos serveurs.
@@ -85,7 +85,7 @@ Seule HIKE a accès à tes données, avec l'aide de prestataires techniques qui 
 - **API Géo** (État, geo.api.gouv.fr) : nom de la commune et du département pour le bouton SOS. Reçoit ta position, sans ton identité. France. Pour une demande de l'espace commerçant, elle reçoit aussi la position du lieu réclamé.
 - **API Recherche d'entreprises** (État, recherche-entreprises.api.gouv.fr) : contrôle du SIRET d'une demande de l'espace commerçant. Reçoit le SIRET seul, sans ton identité. France.
 - **unpkg** : la page de suivi en direct y charge sa carte (bibliothèque Leaflet). Reçoit l'adresse IP de la personne qui suit. États-Unis.
-- **IGN (Géoplateforme)** : fonds de carte (reçoit les zones de carte affichées) et recherche du point de départ de « M'y rendre » (reçoit le texte cherché ou la position, sans ton identité). France.
+- **IGN (Géoplateforme)** : fonds de carte (reçoit les zones de carte affichées) et recherche du point de départ de « M'y rendre » (reçoit le texte cherché ou la position, sans ton identité), et durée en voiture jusqu'au départ de ta sortie (reçoit les deux lieux, sans ton identité). France.
 - **Sentry** (Functional Software) : rapports de plantage de l'appli (erreur, modèle de téléphone, version), sans nom, e-mail, position ni adresse IP conservée. Hébergé dans l'Union européenne (Allemagne).
 - **RevenueCat** : suivi des abonnements Premium achetés sur l'App Store ou Google Play. Reçoit un identifiant technique de ton compte (pas ton e-mail) et l'historique de tes achats transmis par Apple ou Google, jamais tes coordonnées bancaires ni ta position. États-Unis.
 - **GitHub** (GitHub, Inc.) : hébergement du site hikeapp.fr, de Mon espace et de la page de suivi en direct. Reçoit, comme tout hébergeur de site, l'adresse IP des visiteurs, y compris celle des proches qui ouvrent un lien de suivi ; les positions, elles, ne passent pas par GitHub. États-Unis.
