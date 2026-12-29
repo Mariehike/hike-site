@@ -39,7 +39,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
   text-shadow: 0 4px 30px rgba(0, 0, 0, .3); }
 .haut-lead { margin: 0; max-width: 28em; color: #F3EEEC; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; text-wrap: pretty; }
 .haut-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-.haut-legende { position: absolute; right: 16px; bottom: 100px; margin: 0; font-size: 12px; font-weight: 600; color: #fff; opacity: .85; }
+.haut-legende { position: absolute; left: 16px; right: 16px; bottom: 100px; margin: 0; text-align: right; font-size: 12px; font-weight: 600; color: #fff; opacity: .85; }
 @media (min-width: 760px) {
   .haut-photo { object-position: 50% 60%; }
   .haut::before { background: linear-gradient(90deg, rgba(18, 14, 14, .72) 0%, rgba(18, 14, 14, .42) 42%, rgba(18, 14, 14, .08) 70%),
