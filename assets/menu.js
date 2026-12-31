@@ -5,12 +5,19 @@
   if (!bouton || !tiroir) return;
   var voile = document.querySelector('.tiroir-voile');
   var fermer = tiroir.querySelector('.tiroir-fermer');
+  // Menu ouvert : la page derrière sort du parcours du clavier et du lecteur d'écran (31/12/2026).
+  tiroir.setAttribute('role', 'dialog');
+  tiroir.setAttribute('aria-modal', 'true');
+  var derriere = Array.prototype.filter.call(document.body.children, function (el) {
+    return el !== tiroir && el !== voile && el.tagName !== 'SCRIPT';
+  });
   function ouvrir(oui) {
     tiroir.classList.toggle('ouvert', oui);
     tiroir.setAttribute('aria-hidden', oui ? 'false' : 'true');
     bouton.setAttribute('aria-expanded', oui ? 'true' : 'false');
     if (voile) voile.hidden = !oui;
     document.body.classList.toggle('tiroir-ouvert', oui);
+    derriere.forEach(function (el) { el.inert = oui; });
     if (oui) fermer.focus(); else bouton.focus({ preventScroll: true });
   }
   bouton.addEventListener('click', function () { ouvrir(true); });

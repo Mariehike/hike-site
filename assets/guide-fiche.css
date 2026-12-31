@@ -93,6 +93,7 @@
 .previens-sombre .inscription input[type=email] { background: #fff; color: #232327; border-color: transparent; }
 .previens-sombre .inscription-message { color: #fff; }
 .previens-sombre .inscription-message.erreur { color: #FFB4AB; }
+.previens-sombre .erreur-champ { color: #FFB4AB; }
 
 /* Pages légales et 404 (15/12/2026) */
 .page-legale .haut { min-height: 0; }

@@ -27,9 +27,9 @@
 <link rel="stylesheet" href="/assets/menu.css">
 <link rel="stylesheet" href="/assets/rubriques.css">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/pages.css?v=952d88249d">
-<link rel="stylesheet" href="/assets/departement.css?v=84b3c312b6">
-<link rel="stylesheet" href="/assets/guide-fiche.css?v=a642b1021c">
+<link rel="stylesheet" href="/assets/pages.css?v=1149888096">
+<link rel="stylesheet" href="/assets/departement.css?v=fe7d2f5f64">
+<link rel="stylesheet" href="/assets/guide-fiche.css?v=7a3b307c00">
 </head>
 <body class="photo-pleine page-rubrique page-guide page-pro">
 <header class="entete sur-photo">
@@ -115,16 +115,16 @@
     <p>Remplis ce formulaire : on met ta fiche à jour à la main, en général sous une semaine, et on te répond par e-mail. Tu peux aussi écrire à <a href="mailto:contact@hikeapp.fr">contact@hikeapp.fr</a>.</p>
     <form class="formulaire" id="formulaire" data-contact="pro" data-merci="Merci, ta demande est bien partie. On met ta fiche à jour à la main, en général sous une semaine, et on te répond par e-mail." method="post" action="#" novalidate>
       <div class="duo">
-        <label>Nom de l'établissement<input type="text" name="etablissement" autocomplete="organization" maxlength="120" required></label>
-        <label>Commune<input type="text" name="commune" autocomplete="address-level2" maxlength="80" required></label>
+        <label>Nom de l'établissement<input type="text" name="etablissement" autocomplete="organization" maxlength="120" required data-manque="Indique le nom de l'établissement."></label>
+        <label>Commune<input type="text" name="commune" autocomplete="address-level2" maxlength="80" required data-manque="Indique la commune."></label>
       </div>
-      <label>Activité<select name="activite" required><option value="">Choisis…</option><option value="hebergement">Hébergement (gîte, camping, hôtel, chambre d&#x27;hôte)</option><option value="restauration">Restaurant, café, bar</option><option value="commerce">Commerce</option><option value="tourisme">Office de tourisme</option><option value="lieu">Lieu à visiter</option><option value="autre">Autre</option></select></label>
+      <label>Activité<select name="activite" required data-manque="Choisis une activité."><option value="">Choisis…</option><option value="hebergement">Hébergement (gîte, camping, hôtel, chambre d&#x27;hôte)</option><option value="restauration">Restaurant, café, bar</option><option value="commerce">Commerce</option><option value="tourisme">Office de tourisme</option><option value="lieu">Lieu à visiter</option><option value="autre">Autre</option></select></label>
       <div class="duo">
-        <label>Ton nom<input type="text" name="nom" autocomplete="name" maxlength="80" required></label>
-        <label>Ton e-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Ton nom<input type="text" name="nom" autocomplete="name" maxlength="80" required data-manque="Indique ton nom."></label>
+        <label>Ton e-mail<input type="email" name="email" autocomplete="email" maxlength="254" required data-manque="Indique ton e-mail."></label>
       </div>
       <label>Téléphone <span class="facultatif">(facultatif)</span><input type="tel" name="telephone" autocomplete="tel" maxlength="20"></label>
-      <label>Ce qu'il faut ajouter ou corriger<textarea name="message" maxlength="3000" required placeholder="Horaires, période d'ouverture, téléphone, site, accueil des randonneurs (une seule nuit, petit-déjeuner tôt, panier-repas, recharge du téléphone, chiens)…"></textarea></label>
+      <label>Ce qu'il faut ajouter ou corriger<textarea name="message" maxlength="3000" required data-manque="Écris ce qu'il faut ajouter ou corriger." placeholder="Horaires, période d'ouverture, téléphone, site, accueil des randonneurs (une seule nuit, petit-déjeuner tôt, panier-repas, recharge du téléphone, chiens)…"></textarea></label>
       <div class="piege" aria-hidden="true"><label>Ne remplis pas ce champ<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
       <p class="mention">Ton message arrive par e-mail à Marie, qui te répond depuis contact@hikeapp.fr. Il n'est pas gardé sur le site. Plus de détails dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
       <button type="submit">Envoyer ma demande</button>
@@ -144,15 +144,15 @@
     <form class="formulaire" id="demande-office" data-contact="pro" data-merci="Merci, votre demande est bien partie. Marie vous répond par e-mail pour ouvrir votre espace." method="post" action="#" novalidate>
       <input type="hidden" name="activite" value="tourisme">
       <div class="duo">
-        <label>Nom de l'office de tourisme<input type="text" name="etablissement" autocomplete="organization" maxlength="120" required></label>
-        <label>Communes de votre secteur<input type="text" name="commune" maxlength="80" required placeholder="Ex. Douarnenez, Audierne"></label>
+        <label>Nom de l'office de tourisme<input type="text" name="etablissement" autocomplete="organization" maxlength="120" required data-manque="Indiquez le nom de l'office de tourisme."></label>
+        <label>Communes de votre secteur<input type="text" name="commune" maxlength="80" required data-manque="Indiquez les communes de votre secteur." placeholder="Ex. Douarnenez, Audierne"></label>
       </div>
       <div class="duo">
-        <label>Votre nom<input type="text" name="nom" autocomplete="name" maxlength="80" required></label>
-        <label>Votre e-mail professionnel<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Votre nom<input type="text" name="nom" autocomplete="name" maxlength="80" required data-manque="Indiquez votre nom."></label>
+        <label>Votre e-mail professionnel<input type="email" name="email" autocomplete="email" maxlength="254" required data-manque="Indiquez votre e-mail."></label>
       </div>
       <label>Téléphone <span class="facultatif">(facultatif)</span><input type="tel" name="telephone" autocomplete="tel" maxlength="20"></label>
-      <label>Votre fonction et ce que vous souhaitez<textarea name="message" maxlength="3000" required placeholder="Ex. chargée de communication ; nous voulons tenir à jour les horaires des lieux et les règles pour les chiens."></textarea></label>
+      <label>Votre fonction et ce que vous souhaitez<textarea name="message" maxlength="3000" required data-manque="Écrivez ce que vous souhaitez." placeholder="Ex. chargée de communication ; nous voulons tenir à jour les horaires des lieux et les règles pour les chiens."></textarea></label>
       <div class="piege" aria-hidden="true"><label>Ne remplis pas ce champ<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
       <p class="mention">Votre demande arrive par e-mail à Marie, qui ouvre les espaces office elle-même. Elle n'est pas gardée sur le site. Plus de détails dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
       <button type="submit">Demander mon espace office</button>
@@ -234,7 +234,7 @@
 .formulaire label { display: grid; gap: 6px; font-weight: 700; }
 .formulaire .facultatif { font-weight: 400; color: var(--muted); }
 .formulaire input, .formulaire select, .formulaire textarea { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit;
-  font-weight: 400; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; }
+  font-weight: 400; color: var(--ink); background: var(--paper); border: 1.5px solid var(--bord-champ); border-radius: 14px; }
 .formulaire textarea { min-height: 9em; resize: vertical; }
 .formulaire input:focus-visible, .formulaire select:focus-visible, .formulaire textarea:focus-visible { outline: 3px solid var(--red); outline-offset: 1px; }
 .formulaire button { min-height: 48px; padding: 12px 28px; border: 0; border-radius: 999px; font: inherit; font-weight: 800;
@@ -244,6 +244,7 @@
 .formulaire .mention { margin: 0; font-size: 14px; color: var(--muted); }
 .formulaire-message { margin: 0; font-weight: 700; }
 .formulaire-message.erreur { color: var(--red-ink); }
+.erreur-champ { color: var(--red-ink); font-size: 15px; font-weight: 700; }
 .coordonnees { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); margin: 8px 0 32px; }
 .coordonnees .carte { padding: 20px 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .coordonnees .carte p { margin: 4px 0 0; }
@@ -252,7 +253,7 @@
 <script>
 (function () {
   var URL_CONTACT = "https://cnoywnzhuztapmzgzaep.supabase.co/functions/v1/contact";
-  var debut = Date.now();
+  var debut = Date.now(), numero = 0;
   Array.prototype.forEach.call(document.querySelectorAll('form[data-contact]'), function (form) {
     var message = form.querySelector('.formulaire-message');
     var bouton = form.querySelector('button[type=submit]');
@@ -260,10 +261,33 @@
       message.textContent = texte;
       message.className = 'formulaire-message' + (erreur ? ' erreur' : '');
     }
+    function effacer(champ) {
+      if (!champ.erreur) return;
+      champ.erreur.remove();
+      champ.erreur = null;
+      champ.removeAttribute('aria-invalid');
+      champ.removeAttribute('aria-describedby');
+    }
+    function signaler(champ, texte) {
+      effacer(champ);
+      var groupe = champ.type === 'radio' ? champ.closest('fieldset') : null;
+      var apres = groupe ? groupe.lastElementChild : champ.type === 'checkbox' ? champ.closest('label') : champ;
+      var erreur = document.createElement('span');
+      erreur.className = 'erreur-champ';
+      erreur.id = 'erreur-' + (++numero);
+      erreur.textContent = texte;
+      apres.insertAdjacentElement('afterend', erreur);
+      champ.erreur = erreur;
+      if (!groupe) champ.setAttribute('aria-invalid', 'true');
+      // Dans l'étiquette, l'erreur est déjà lue avec le nom du champ.
+      if (!erreur.closest('label')) champ.setAttribute('aria-describedby', erreur.id);
+      (groupe || champ).addEventListener('input', function () { effacer(champ); }, { once: true });
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (bouton.disabled) return;
       var manque = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (c) { return !c.value.trim(); });
+      manque.forEach(function (c) { signaler(c, c.getAttribute('data-manque')); });
       if (manque.length) {
         dire('Il manque une information : remplis les champs obligatoires.', true);
         manque[0].focus();
@@ -285,6 +309,8 @@
           } else if (r.status === 400 && r.json.erreur === 'email') {
             dire('Cette adresse e-mail ne semble pas valide : vérifie-la et réessaie.', true);
             bouton.disabled = false;
+            signaler(form.elements.email, 'Adresse e-mail à vérifier.');
+            form.elements.email.focus();
           } else if (r.status === 400) {
             dire('Il manque une information ou elle est mal écrite : vérifie le formulaire et réessaie.', true);
             bouton.disabled = false;

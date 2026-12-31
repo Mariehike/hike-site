@@ -12,6 +12,7 @@
   --red: #E30613;
   --red-ink: #C8141D;
   --line: #EDE6E4;
+  --bord-champ: #85807E; /* bord des champs à remplir : 3:1 au moins sur le fond (31/12/2026) */
   --pale: #FBE9E8;
   --sea: #D9E5EA;
   --sand: #F3EEE8;
@@ -28,13 +29,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #151315; --card: #211D20; --ink: #F3EEEC; --muted: #B3AAAD; --red-ink: #FF6B6B;
-    --line: #342D30; --pale: #3A1E21; --sea: #1D282D; --sand: #1E1A1C; --night: #0E0D0E; --night-2: #262226; --bandeau: #3E2529; --bandeau-2: #54353A;
+    --line: #342D30; --bord-champ: #7C7578; --pale: #3A1E21; --sea: #1D282D; --sand: #1E1A1C; --night: #0E0D0E; --night-2: #262226; --bandeau: #3E2529; --bandeau-2: #54353A;
     --shadow: rgba(0, 0, 0, .55); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #151315; --card: #211D20; --ink: #F3EEEC; --muted: #B3AAAD; --red-ink: #FF6B6B;
-  --line: #342D30; --pale: #3A1E21; --sea: #1D282D; --sand: #1E1A1C; --night: #0E0D0E; --night-2: #262226; --bandeau: #3E2529; --bandeau-2: #54353A;
+  --line: #342D30; --bord-champ: #7C7578; --pale: #3A1E21; --sea: #1D282D; --sand: #1E1A1C; --night: #0E0D0E; --night-2: #262226; --bandeau: #3E2529; --bandeau-2: #54353A;
   --shadow: rgba(0, 0, 0, .55); color-scheme: dark;
 }
 
@@ -54,6 +55,10 @@ p { margin: 0; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible {
   outline: 3px solid var(--red); outline-offset: 3px; border-radius: 8px;
+}
+/* Sur une photo ou un fond sombre, le rouge seul se perd : blanc de chaque côté, visible partout (31/12/2026). */
+.entete.sur-photo a:focus-visible, .entete.sur-photo button:focus-visible, .haut a:focus-visible, .simu select:focus-visible, .simu input:focus-visible {
+  outline-offset: 2px; box-shadow: 0 0 0 7px #fff;
 }
 [id] { scroll-margin-top: 88px; }
 .wrap, .wrap-large { width: 100%; max-width: 1180px; margin: 0 auto; padding-left: var(--gutter); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -110,6 +115,10 @@ body.defile .entete { box-shadow: 0 1px 0 var(--line); }
 
 /* En-tête posé sur la grande photo de l'accueil : transparent, en blanc, puis clair au défilement. */
 .entete.sur-photo { position: fixed; left: 0; right: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
+/* Voile derrière le menu : sans lui, blanc sur nuages à 2,55 de contraste (31/12/2026). */
+.entete.sur-photo::before { content: ""; position: absolute; inset: 0 0 -56px; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(18, 14, 14, .6) 0%, rgba(18, 14, 14, .5) 45%, rgba(18, 14, 14, 0) 100%); transition: opacity .2s; }
+body.defile .entete.sur-photo::before { opacity: 0; }
 .entete.sur-photo .tiroir-bouton, .entete.sur-photo .marque-mot { color: #fff; }
 .entete.sur-photo .tiroir-bouton:hover { background: rgba(255, 255, 255, .14); }
 body.defile .entete.sur-photo { background: color-mix(in srgb, var(--paper) 94%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); color: var(--ink); }
