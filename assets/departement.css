@@ -333,6 +333,7 @@ details.toutes[open] > summary { background: var(--ink); color: var(--paper); }
 .morceau:hover .fond { scale: 1.05; }
 .morceau .ic-fond { position: absolute; top: 22px; right: 22px; width: 64px; height: 64px; color: rgba(255,255,255,.3); }
 .morceau b { margin-top: auto; } .morceau span { margin-top: 8px; } .morceau .go { margin-top: 16px; display: inline-flex; align-items: center; gap: 6px; }
+.morceau .go + .credit { font-size: 12px; opacity: .8; margin-top: 10px; }
 .morceau .go svg { width: 16px; height: 16px; transition: translate var(--t-survol) var(--ease); } .morceau:hover .go svg { translate: 4px 0; }
 .lien-etapes a { display: inline-flex; align-items: center; gap: 6px; } .lien-etapes svg { width: 16px; height: 16px; }
 

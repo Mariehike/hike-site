@@ -1,0 +1,50 @@
+/* Pages de tronçons (31/12/2026), au style des fiches de département : le rouge reste au bouton et au surtitre,
+   le reste en bleu mer, noir, gris et sable. Écrit dans hike-site/assets/troncon.css par page_troncon.feuille_troncon(). */
+.page-troncon { --mer-fort: #0E5A73; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page-troncon { --mer-fort: #8FD3E8; } }
+:root[data-theme="dark"] .page-troncon { --mer-fort: #8FD3E8; }
+.page-troncon .haut-photo { object-position: 50% 45%; }
+.page-troncon main p a, .page-troncon .nuits a { color: var(--mer-fort); font-weight: 700; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.page-troncon .appel-sombre p a { color: inherit; }
+
+.texte-long { max-width: 46rem; display: grid; gap: 16px; font-size: 18px; line-height: 1.6; }
+.durees { display: grid; gap: 16px; margin-top: 34px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .durees { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+.section .bloc-tete + .durees { margin-top: 0; }
+.duree { padding: 24px 26px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
+.duree h3 { font-size: 20px; margin: 0 0 10px; } .duree p { color: var(--muted); font-size: 16px; }
+.duree.conseil-duree { border: 2px solid var(--mer-fort); padding: 23px 25px; }
+
+.jours { display: grid; gap: 26px; }
+.jour { padding: 26px 20px; border-radius: 28px; background: var(--card); box-shadow: 0 26px 50px -38px rgba(46, 46, 51, .5); }
+.jour header { display: flex; gap: 16px; align-items: center; }
+.jour-n { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--ocean); color: #fff; font-weight: 900; font-size: 24px; }
+.jour-sur { font-size: 13px; font-weight: 700; color: var(--muted); } .jour h3 { font-size: clamp(22px, 2.6vw, 30px); margin-top: 2px; }
+.jour-chiffres { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.jour-chiffres li { margin: 0; padding: 8px 14px; border-radius: 999px; background: var(--sand); font-size: 15px; } .jour-chiffres b { font-weight: 800; }
+.jour-photo { margin: 22px 0 0; } .jour-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; }
+.jour-photo figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.jour-texte { margin-top: 20px; max-width: 46rem; display: grid; gap: 14px; }
+.jour-soir { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; margin-top: 24px; padding: 20px; border-radius: 20px; background: var(--brume); }
+.jour-soir .ic, .pratique-bloc .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: #D5E8EF; color: var(--ocean); }
+.jour-soir .ic svg, .pratique-bloc .ic svg { width: 24px; height: 24px; }
+.jour-soir h4 { font-size: 17px; margin: 0 0 6px; }
+.nuits { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; } .nuits li { margin: 0; } .nuits span { color: var(--muted); font-size: 15px; }
+.jour-etapes { margin-top: 16px; font-size: 15px; color: var(--muted); }
+@media (min-width: 820px) { .jour { padding: 36px 40px; } }
+@media (max-width: 479px) { .jour-soir { grid-template-columns: minmax(0, 1fr); } }
+
+.pratique { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .pratique { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pratique-bloc { padding: 28px 24px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 14px; align-content: start; }
+.pratique-bloc h2 { font-size: clamp(22px, 2.4vw, 28px); }
+@media (min-width: 900px) { .pratique-bloc { padding: 36px; } }
+
+.regles { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .regles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.regles li { margin: 0; padding: 20px 22px; border-radius: 20px; background: var(--card); display: grid; gap: 10px; align-content: space-between; }
+.regles .regle-source { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.page-troncon .questions { padding-top: 90px; }
+.page-troncon .morceau { min-height: 280px; }
+.page-troncon .source + .source { margin-top: 10px; padding-top: 0; }
+.page-troncon .source a { font-weight: 600; }
