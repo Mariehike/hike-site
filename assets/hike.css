@@ -222,7 +222,7 @@ html .faq-d details.se-ferme summary::after { transform: none; }
   html .pile.seule:hover figure:nth-child(1) { rotate: -3deg; translate: -50% 0; }
   html .souleve:not(:has(:focus-visible)):hover, html .souleve:not(:has(:focus-visible)):focus-within { box-shadow: none; }
   html .faq-d details:hover { border-color: var(--line); box-shadow: none; }
-  html .tiroir-nav a:not([aria-current]):not(.appuye):hover { background: transparent; }
+  html .tiroir-nav a:not([aria-current]):not(.appuye):hover, html .entete .tiroir-bouton:not(.appuye):hover { background: transparent; }
   html .menu a:hover::after { transform: scaleX(0); }
   html .menu a[aria-current="page"]::after { transform: scaleX(1); }
 }
