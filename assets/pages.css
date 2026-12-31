@@ -188,6 +188,8 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .page-etape .bloc.questions { padding-top: 48px; }
 .intro-grande { font-size: clamp(19px, 2vw, 23px); line-height: 1.55; margin: 18px 0 0; max-width: 40em; text-wrap: pretty; }
 .bandeau.etape-longue { max-width: 46rem; margin: 28px 0 0; padding: 18px 22px; border-radius: 20px; font-size: 16px; }
+.recit-texte { margin: 20px 0 0; max-width: 46rem; font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+.recit-sources { margin: 24px 0 0; max-width: 46rem; font-size: 14px; }
 
 .page-etape .raisons { margin-top: 90px; }
 .lieux-puces { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 40px; padding: 0; list-style: none; max-width: 52rem; }
