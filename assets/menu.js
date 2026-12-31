@@ -50,11 +50,44 @@
   var derriere = Array.prototype.filter.call(document.body.children, function (el) {
     return el !== tiroir && el !== voile && el.tagName !== 'SCRIPT';
   });
+  // Le menu se pousse du doigt (31/12/2026). La position est posée ici, image par image ; les styles .ouvert de
+  // menu.css ne servent plus qu'à l'ancien script, gardé 10 minutes chez le visiteur.
+  var x = null, vitesse = 0, cible = 0, image = 0, course = 0, prise = null, finGlisse = -1e4;
+  tiroir.style.transition = 'none';
+  function estOuvert() { return tiroir.classList.contains('ouvert'); }
+  function poser() {
+    var part = Math.min(1, Math.max(0, 1 + x / course));
+    tiroir.style.transform = 'translateX(' + x + 'px)';
+    tiroir.style.visibility = 'visible';
+    if (voile) { voile.hidden = part === 0; voile.style.opacity = part; voile.style.pointerEvents = estOuvert() ? '' : 'none'; }
+  }
+  function arreter(ou) {
+    cancelAnimationFrame(image); image = 0; vitesse = 0; x = ou; poser();
+    if (x === -course && !estOuvert()) { x = null; tiroir.style.transform = tiroir.style.visibility = ''; } // rangé : la feuille reprend la main
+  }
+  // Ressort sans rebond, 0,3 s : repart toujours de la position et de la vitesse du moment.
+  function ressort(vers) {
+    cible = vers; cancelAnimationFrame(image);
+    if (calme.matches) { arreter(vers); return; }
+    var w = 2 * Math.PI / .3, avant = performance.now();
+    function pas(t) {
+      var reste = Math.min(.064, Math.max(0, (t - avant) / 1000)); avant = t;
+      while (reste > 0) {
+        var dt = Math.min(.004, reste);
+        vitesse += (-w * w * (x - cible) - 2 * w * vitesse) * dt; x += vitesse * dt; reste -= dt;
+      }
+      if (Math.abs(x - cible) < .4 && Math.abs(vitesse) < 8) { arreter(cible); return; }
+      poser(); image = requestAnimationFrame(pas);
+    }
+    poser(); image = requestAnimationFrame(pas);
+  }
   function ouvrir(oui) {
     tiroir.classList.toggle('ouvert', oui);
     tiroir.setAttribute('aria-hidden', oui ? 'false' : 'true');
     bouton.setAttribute('aria-expanded', oui ? 'true' : 'false');
-    if (voile) voile.hidden = !oui;
+    course = tiroir.offsetWidth * 1.04;
+    if (x === null) x = -course;
+    ressort(oui ? 0 : -course);
     document.body.classList.toggle('tiroir-ouvert', oui);
     derriere.forEach(function (el) { el.inert = oui; });
     if (oui) fermer.focus(); else bouton.focus({ preventScroll: true });
@@ -64,6 +97,47 @@
   if (voile) voile.addEventListener('click', function () { ouvrir(false); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && tiroir.classList.contains('ouvert')) ouvrir(false);
+  });
+  // Le geste, au doigt ou au stylet : la souris garde la croix, le voile et Échap.
+  tiroir.addEventListener('pointerdown', function (e) {
+    finGlisse = -1e4;
+    if (x === null || !e.isPrimary || e.pointerType === 'mouse') return;
+    cancelAnimationFrame(image); // attrapé en route : il s'arrête sous le doigt
+    prise = { px: e.clientX, py: e.clientY, x: x, pris: false, trace: [[e.timeStamp, e.clientX]] };
+  });
+  tiroir.addEventListener('pointermove', function (e) {
+    if (!prise || !e.isPrimary) return;
+    var dx = e.clientX - prise.px, dy = e.clientY - prise.py;
+    if (!prise.pris) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { prise = null; ressort(cible); return; } // il défile, il ne pousse pas
+      if (Math.abs(dx) < 8) return;
+      prise.pris = true; prise.px = e.clientX; relever();
+      try { tiroir.setPointerCapture(e.pointerId); } catch (err) { /* doigt déjà levé */ }
+    }
+    x = prise.x + e.clientX - prise.px;
+    if (x > 0) x = x * 30 / (30 + x * .55) * .55; // au-delà du bord, il résiste
+    poser();
+    prise.trace.push([e.timeStamp, e.clientX]);
+    prise.trace = prise.trace.filter(function (p) { return e.timeStamp - p[0] < 90; });
+  });
+  function lacher(e) {
+    if (!prise || !e.isPrimary) return;
+    var p = prise; prise = null;
+    if (!p.pris || e.type === 'pointercancel') { ressort(cible); return; }
+    finGlisse = e.timeStamp;
+    var a = p.trace[0], b = p.trace[p.trace.length - 1], dt = b[0] - a[0];
+    vitesse = dt > 0 && e.timeStamp - b[0] < 80 ? (b[1] - a[1]) / dt * 1000 : 0;
+    var rester = x + vitesse / 1000 * .998 / .002 > -course / 2; // là où irait le geste sur sa lancée, comme un défilement d'iPhone
+    if (rester !== estOuvert()) ouvrir(rester); else ressort(rester ? 0 : -course);
+  }
+  tiroir.addEventListener('pointerup', lacher);
+  tiroir.addEventListener('pointercancel', lacher);
+  // Un geste parti d'un lien pousse le menu, il n'ouvre pas le lien.
+  tiroir.addEventListener('click', function (e) {
+    if (e.timeStamp - finGlisse < 400) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && estOuvert()) { ouvrir(false); arreter(-course); }
   });
   function defile() { document.body.classList.toggle('defile', window.scrollY > 8); }
   window.addEventListener('scroll', defile, { passive: true });
