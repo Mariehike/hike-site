@@ -30,7 +30,7 @@
   }
   document.addEventListener('pointerdown', function (e) {
     relever();
-    if (e.button || !e.target.closest) return;
+    if (e.button || e.pointerType === 'mouse' || !e.target.closest) return; // à la souris, le bouton qui rétrécit perdrait les clics du bord
     appuye = e.target.closest('a, button, summary');
     if (!appuye) return;
     appuye.classList.add('appuye');
@@ -145,8 +145,15 @@
     if (x > 0) x = x * 30 / (30 + x * .55) * .55; // au-delà du bord, il résiste
     poser();
     prise.trace.push([e.timeStamp, e.clientX]);
-    prise.trace = prise.trace.filter(function (p) { return e.timeStamp - p[0] < 90; });
+    while (prise.trace.length > 2 && e.timeStamp - prise.trace[0][0] >= 90) prise.trace.shift(); // toujours deux points, même si tout arrive d'un coup
   });
+  // Un pouce pousse toujours un peu en biais, et Safari prend alors le geste pour défiler : on le lui refuse, s'il part
+  // plutôt de côté. Pas avant 5 px : trop tôt, un pouce qui voulait défiler ne défilerait plus. Safari se décide à 10.
+  tiroir.addEventListener('touchmove', function (e) {
+    if (!prise || !e.cancelable || e.touches.length !== 1) return;
+    var dx = Math.abs(e.touches[0].clientX - prise.px), dy = Math.abs(e.touches[0].clientY - prise.py);
+    if (prise.pris || dx >= 5 && dx > dy) e.preventDefault();
+  }, { passive: false });
   function lacher(e) {
     if (!prise || !e.isPrimary) return;
     var p = prise; prise = null;

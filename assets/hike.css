@@ -212,6 +212,16 @@ html .faq-d details.se-ferme summary::after { transform: none; }
   html .voisins a:hover, html .rubriques-pastilles a:hover, html .sites-officiels a:hover, html a.tuile:hover, html .dep:hover,
   html .etapes-cartes a:hover, html .morceau:hover, html .g-carte:hover, html .raison:hover,
   html.js .raison.revele.vu:hover, html .lien-fleche:hover::after { transform: none; }
+  html .souleve:hover, html .souleve:focus-within, html .pile:hover figure:nth-child(1), html .pile:hover figure:nth-child(2),
+  html .incont article:hover .et svg, html .morceau:hover .go svg { translate: none; }
+  html .souleve:hover .zoom img, html .zoom:hover img, html .incont article:hover .tuile svg, html .mosaique figure:hover img, html .morceau:hover .fond { scale: none; }
+  html .incont article:hover .tuile svg { rotate: none; }
+  html .pile:hover figure:nth-child(1) { rotate: -6deg; }
+  html .pile:hover figure:nth-child(2) { rotate: 5deg; }
+  html .pile.seule:hover figure:nth-child(1) { rotate: -3deg; translate: -50% 0; }
+  html .souleve:not(:has(:focus-visible)):hover, html .souleve:not(:has(:focus-visible)):focus-within { box-shadow: none; }
+  html .faq-d details:hover { border-color: var(--line); box-shadow: none; }
+  html .tiroir-nav a:not([aria-current]):not(.appuye):hover { background: transparent; }
   html .menu a:hover::after { transform: scaleX(0); }
   html .menu a[aria-current="page"]::after { transform: scaleX(1); }
 }
