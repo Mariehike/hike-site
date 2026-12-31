@@ -200,10 +200,11 @@ a.tuile:hover { transform: translateY(-3px); background: color-mix(in srgb, var(
    « Réduire les animations ». Écrit avec « html » devant pour passer après les feuilles chargées ensuite. */
 a, button, summary { touch-action: manipulation; }
 .cta, .bouton-secondaire, .bouton-verre, .btn-bulle, .bouton-sombre, .tiroir-cta, .voisins a, .rubriques-pastilles a, .sites-officiels a,
-a.tuile, .dep, .etapes-cartes a, .morceau, .g-carte, .r-suite a, .tiroir-nav a { -webkit-tap-highlight-color: transparent; }
+a.tuile, .dep, .etapes-cartes a, .morceau, .g-carte, .r-suite a, .tiroir-nav a, .tiroir-bouton, .tiroir-fermer { -webkit-tap-highlight-color: transparent; }
 html :is(.cta, .bouton-secondaire, .bouton-verre, .btn-bulle, .bouton-sombre, .tiroir-cta).appuye { filter: brightness(.88); }
 html :is(.voisins a, .rubriques-pastilles a, .sites-officiels a, a.tuile, .dep, .etapes-cartes a, .morceau, .g-carte, .r-suite a).appuye { filter: brightness(.94); }
 html .tiroir-nav a.appuye { background: var(--card); }
+html .tiroir-bouton.appuye, html .tiroir-fermer.appuye { background: color-mix(in srgb, currentColor 14%, transparent); } /* sur la photo comme sur le papier */
 html .faq-d details:has(> summary.appuye) { background: var(--sand); }
 html .faq-d details.se-ferme summary::after { transform: none; }
 /* La montée au survol est faite pour la souris : au doigt, elle restait collée après l'appui. */

@@ -15,6 +15,7 @@
   // `scale` est à part de `transform` : la montée au survol et les apparitions ne sont pas touchées.
   var BOUTONS = '.cta, .bouton-secondaire, .bouton-verre, .btn-bulle, .bouton-sombre, .tiroir-cta';
   var CARTES = '.voisins a, .rubriques-pastilles a, .sites-officiels a, a.tuile, .dep, .etapes-cartes a, .morceau, .g-carte, .r-suite a';
+  var RONDS = '.tiroir-bouton, .tiroir-fermer'; // petits : à .96, on ne verrait rien
   var appuye = null;
   function echelle(el, vers, duree) {
     if (calme.matches || !el.animate) return;
@@ -36,6 +37,7 @@
     appuye.classList.add('appuye');
     if (appuye.matches(BOUTONS)) echelle(appuye, .96, 80);
     else if (appuye.matches(CARTES)) echelle(appuye, .985, 80);
+    else if (appuye.matches(RONDS)) echelle(appuye, .9, 80);
   }, { passive: true });
   ['pointerup', 'pointercancel', 'dragstart'].forEach(function (t) { document.addEventListener(t, relever, { passive: true }); });
   window.addEventListener('pageshow', relever); // retour en arrière : l'iPhone rend la page telle qu'on l'a quittée
@@ -54,15 +56,22 @@
     d.classList.toggle('se-ferme', !ouvre);
     d.style.overflow = 'hidden';
     d.mouvement = d.animate({ height: [de + 'px', vers + 'px'] }, { duration: 280, easing: 'cubic-bezier(.32, .72, 0, 1)' });
-    d.mouvement.onfinish = function () { d.open = ouvre; immobile(d); };
+    d.finit = ouvre;
+    d.mouvement.onfinish = function () { finir(d); };
   }
+  function finir(d) { d.open = d.finit; immobile(d); }
   document.addEventListener('click', function (e) {
     var resume = e.target.closest && e.target.closest('.faq-d details > summary');
     if (!resume || e.defaultPrevented || calme.matches || !resume.animate) return;
     e.preventDefault();
     basculer(resume.parentNode, resume);
   });
-  // Refermée par un autre script (la recherche de l'aide) : on n'anime rien par-dessus.
+  // La recherche de l'aide ouvre et referme elle-même : le mouvement en cours se finit d'abord, sinon il refermait
+  // la réponse trouvée. « true » : avant l'écouteur du champ.
+  document.addEventListener('input', function () {
+    document.querySelectorAll('.faq-d details').forEach(function (d) { if (d.mouvement) finir(d); });
+  }, true);
+  // Refermée par un autre script : on n'anime rien par-dessus.
   document.addEventListener('toggle', function (e) {
     if (e.target.mouvement && !e.target.open) immobile(e.target);
   }, true);

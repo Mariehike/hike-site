@@ -196,7 +196,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
   .js .parcours-panneau:nth-child(2) .temps-vue { background: linear-gradient(160deg, var(--sea), var(--sand)); }
   .js .parcours-panneau:nth-child(3) .temps-vue { background: linear-gradient(160deg, color-mix(in srgb, #E9C46A 20%, var(--sand)), var(--sand)); }
   .js .temps-vue .tel { width: 230px; margin: 0 auto; }
-  .js .temps-vue img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .js .temps-vue img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; background: #F9F8F6; } /* le fond des captures : réseau lent, un écran clair au lieu d'un écran noir */
   .js .parcours .chiffre-cle { background: var(--sand); box-shadow: none; }
 }
 @media (max-width: 379px) { .js .onglets-glisse { font-size: 13px; } }
