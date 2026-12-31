@@ -1,8 +1,8 @@
 /* Fiches de département (maquettes validées par Marie le 14/12/2026) : carte, relief, incontournables, îles, morceaux.
    Écrit dans hike-site/assets/departement.css par page_departement.feuille_departement(). */
-.g34 { --mer: #E3ECEF; --mer-ink: #5D7B86; --terre: #F4EEE4; --terre-ligne: #D8CCBA; --terre-ink: #9A8B76; --voisin: #ECEAE6; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .g34 { --mer: #1A2427; --mer-ink: #8FA9B2; --terre: #2C2A27; --terre-ligne: #423E39; --terre-ink: #8C8378; --voisin: #222322; } }
-:root[data-theme="dark"] .g34 { --mer: #1A2427; --mer-ink: #8FA9B2; --terre: #2C2A27; --terre-ligne: #423E39; --terre-ink: #8C8378; --voisin: #222322; }
+.g34 { --mer: #E3ECEF; --mer-ink: #4B6873; --terre: #F4EEE4; --terre-ligne: #D8CCBA; --terre-ink: #6F6452; --voisin: #ECEAE6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .g34 { --mer: #1A2427; --mer-ink: #8FA9B2; --terre: #2C2A27; --terre-ligne: #423E39; --terre-ink: #A0978B; --voisin: #222322; } }
+:root[data-theme="dark"] .g34 { --mer: #1A2427; --mer-ink: #8FA9B2; --terre: #2C2A27; --terre-ligne: #423E39; --terre-ink: #A0978B; --voisin: #222322; }
 
 .g34-carte { display: block; width: 100%; height: auto; background: var(--mer); border-radius: 28px; }
 /* la terre (01/12/2026) : contours des départements sous le tracé, voisins plus pâles */
@@ -13,17 +13,24 @@
 .c-trace { fill: none; stroke: var(--red); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .c-ile { fill: var(--terre); stroke: var(--terre-ligne); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .c-nom-ile { font: italic 600 36px var(--font); fill: var(--mer-ink); }
-.c-mer { font: italic 600 52px var(--font); fill: var(--mer-ink); letter-spacing: .02em; opacity: .7; }
+.c-mer { font: italic 600 52px var(--font); fill: var(--mer-ink); letter-spacing: .02em; }
 .c-bout circle { fill: var(--ink); }
 .c-bout text { font: 800 46px var(--font); fill: var(--ink); }
 .c-repere circle { fill: var(--red); stroke: var(--paper); stroke-width: 7; }
 .c-repere text { font: 800 36px var(--font); fill: #fff; text-anchor: middle; }
-.g34-carte a:hover circle, .g34-carte a:focus circle { fill: var(--ink); }
+.g34-carte a:hover circle { fill: var(--ink); } .g34-carte a:hover text { fill: var(--paper); }
 .g34-carte a:focus { outline: none; }
+.g34-carte a:focus-visible circle { stroke: var(--ink); stroke-width: 18; }
 @media (max-width: 599px) {
   .c-repere circle { r: 46px; } .c-repere text { font-size: 50px; transform: translateY(4px); }
   .c-nom-ile { font-size: 52px; } .c-mer { font-size: 70px; } .c-bout text { font-size: 66px; } .c-dep { display: none; }
   .g34-carte { border-radius: 18px; }
+  /* carte du GR34 entier : repères de 24 px, un peu écartés (voir _reperes_tel), et seulement les noms qui ont la place */
+  .carte-lieux .c-repere circle { r: 104px; stroke-width: 16; } .carte-lieux .c-repere text { font-size: 112px; transform: translateY(26px); }
+  .carte-lieux .c-repere .r { transform: translate(var(--dx), var(--dy)); }
+  .carte-lieux .c-nom-ile, .carte-lieux .c-bout text { font-size: 76px; } .carte-lieux .c-mer { font-size: 96px; }
+  .carte-lieux .c-nom-ile:not([data-tel]) { display: none; } .carte-lieux .c-nom-ile, .carte-lieux .c-mer { transform: translate(var(--dx), var(--dy)); }
+  .carte-lieux .c-bout text[text-anchor] { transform: translateY(110px); }
 }
 /* le seul moment animé : le sentier se trace à l'ouverture, puis les numéros apparaissent */
 @media (prefers-reduced-motion: no-preference) {

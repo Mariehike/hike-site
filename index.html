@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/polices.css">
 <link rel="stylesheet" href="/assets/hike.css">
 <link rel="stylesheet" href="/assets/menu.css">
-<link rel="stylesheet" href="/assets/accueil.css?v=93e30685ee">
+<link rel="stylesheet" href="/assets/accueil.css?v=8514b63110">
 <!-- données structurées -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hikeapp.fr/#site","name":"HIKE","url":"https://hikeapp.fr/","inLanguage":"fr-FR","publisher":{"@id":"https://hikeapp.fr/#organisation"}},{"@type":"Organization","@id":"https://hikeapp.fr/#organisation","name":"HIKE","url":"https://hikeapp.fr/","logo":"https://hikeapp.fr/apple-touch-icon.png","email":"contact@hikeapp.fr"},{"@type":"MobileApplication","@id":"https://hikeapp.fr/#appli","name":"HIKE","url":"https://hikeapp.fr/","operatingSystem":"iOS, Android","applicationCategory":"TravelApplication","inLanguage":"fr-FR","image":"https://hikeapp.fr/og-image.jpg","description":"Appli de randonnée itinérante : des étapes qui finissent là où tu peux dormir, une carte hors-ligne et les secours en un geste.","publisher":{"@id":"https://hikeapp.fr/#organisation"},"offers":[{"@type":"Offer","name":"HIKE gratuite","price":"0","priceCurrency":"EUR"}]}]}</script>
 <!-- /données structurées -->
@@ -123,7 +123,8 @@
       <div class="parcours-entree"><p class="surtitre">Ta rando en trois temps</p>
         <h2 class="titre-section" id="parcours-titre">Avant, pendant, après : HIKE t'accompagne.</h2></div>
       <div class="parcours-boite revele" data-t="0">
-        <div class="parcours-onglets" role="tablist" aria-label="Avant, pendant, après"><button type="button" role="tab" id="onglet-avant" aria-controls="temps-avant" aria-selected="true">Avant<i aria-hidden="true"></i></button><button type="button" role="tab" id="onglet-pendant" aria-controls="temps-pendant" aria-selected="false" tabindex="-1">Pendant<i aria-hidden="true"></i></button><button type="button" role="tab" id="onglet-apres" aria-controls="temps-apres" aria-selected="false" tabindex="-1">Après<i aria-hidden="true"></i></button></div>
+        <div class="parcours-barre"><div class="parcours-onglets" role="tablist" aria-label="Avant, pendant, après"><button type="button" role="tab" id="onglet-avant" aria-controls="temps-avant" aria-selected="true">Avant<i aria-hidden="true"></i></button><button type="button" role="tab" id="onglet-pendant" aria-controls="temps-pendant" aria-selected="false" tabindex="-1">Pendant<i aria-hidden="true"></i></button><button type="button" role="tab" id="onglet-apres" aria-controls="temps-apres" aria-selected="false" tabindex="-1">Après<i aria-hidden="true"></i></button></div>
+          <button type="button" class="parcours-pause" aria-label="Arrêter le défilement" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="p-lecture" d="M8 5l11 7-11 7z"/></svg></button></div>
         <div class="parcours-corps">
           <div class="tel ecrans" aria-hidden="true"><img class="actif" src="/img/itineraire-etapes.jpg" alt="Écran de HIKE : l&#x27;itinéraire Dinard → Saint-Cast-le-Guildo découpé en trois étapes, avec la nuit de chaque soir." width="620" height="1342" loading="lazy" decoding="async"><img src="/img/etape-dinard.jpg" alt="Écran de HIKE : l&#x27;étape Dinard → Saint-Briac-sur-Mer sur la carte, avec les points d&#x27;eau et les commerces du chemin." width="620" height="1342" loading="lazy" decoding="async"><img src="/img/activite.jpg" alt="Écran de HIKE : « Mon activité », la distance totale, le dénivelé et les nuits en itinérance." width="620" height="1342" loading="lazy" decoding="async"></div>
           <div class="parcours-textes">
@@ -223,7 +224,7 @@
 </script>
 <script>
 // Onglets « Avant, pendant, après » : clic et flèches du clavier ; défilement automatique toutes les 7 s quand la
-// section est à l'écran, arrêté au survol, au focus et pour de bon après un clic, jamais avec « moins d'animations ».
+// section est à l'écran, arrêté au survol, au focus, par le bouton pause et après un clic, jamais avec « moins d'animations ».
 (function () {
   var boite = document.querySelector('.parcours-boite');
   if (!boite) return;
@@ -232,6 +233,8 @@
   var ecrans = [].slice.call(boite.querySelectorAll('.ecrans img'));
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var actif = 0, minuteur = null, visible = false, pause = false, arrete = calme;
+  var bouton = boite.querySelector('.parcours-pause');
+  bouton.hidden = calme;
   function montrer(n, focus) {
     actif = n; boite.dataset.t = n;
     onglets.forEach(function (o, i) {
@@ -248,6 +251,8 @@
     clearTimeout(minuteur);
     var tourne = !arrete && visible && !pause;
     boite.classList.toggle('auto', tourne);
+    bouton.classList.toggle('arrete', arrete);
+    bouton.setAttribute('aria-label', arrete ? 'Reprendre le défilement' : 'Arrêter le défilement');
     if (tourne) minuteur = setTimeout(function () { montrer((actif + 1) % onglets.length); }, 7000);
   }
   onglets.forEach(function (o, i) {
@@ -258,6 +263,8 @@
       ev.preventDefault(); arrete = true; montrer((actif + d + onglets.length) % onglets.length, true);
     });
   });
+  // « Reprendre » repart tout de suite, même si la souris ou le clavier est encore sur la boîte.
+  bouton.addEventListener('click', function () { arrete = !arrete; pause = false; relancer(); });
   boite.addEventListener('mouseenter', function () { pause = true; relancer(); });
   boite.addEventListener('mouseleave', function () { pause = false; relancer(); });
   boite.addEventListener('focusin', function () { pause = true; relancer(); });

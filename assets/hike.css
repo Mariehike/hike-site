@@ -115,6 +115,11 @@ body.defile .entete { box-shadow: 0 1px 0 var(--line); }
 
 /* En-tête posé sur la grande photo de l'accueil : transparent, en blanc, puis clair au défilement. */
 .entete.sur-photo { position: fixed; left: 0; right: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
+/* « Aller au contenu » : premier arrêt du clavier, invisible sinon. Posé par menu.js (31/12/2026). */
+.aller-contenu { left: 16px; z-index: 200; padding: 14px 22px; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-weight: 800; text-decoration: none; }
+.aller-contenu:focus { top: 10px !important; outline: 3px solid var(--red); outline-offset: 2px; box-shadow: 0 0 0 7px #fff; }
+.haut:focus, main:focus { outline: none; }
 /* Voile derrière le menu : sans lui, blanc sur nuages à 2,55 de contraste (31/12/2026). */
 .entete.sur-photo::before { content: ""; position: absolute; inset: 0 0 -56px; z-index: -1; pointer-events: none;
   background: linear-gradient(180deg, rgba(18, 14, 14, .6) 0%, rgba(18, 14, 14, .5) 45%, rgba(18, 14, 14, 0) 100%); transition: opacity .2s; }

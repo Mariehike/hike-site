@@ -117,8 +117,19 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .parcours-onglets { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; max-width: 620px; margin: 0 auto;
   border-radius: 999px; background: color-mix(in srgb, var(--card) 70%, transparent); }
 .js .parcours-onglets { display: grid; }
+/* Bouton pause (31/12/2026) : ce qui défile seul doit pouvoir s'arrêter. À côté des onglets, qui restent centrés sur ordinateur. */
+.parcours-barre { position: relative; display: flex; gap: 8px; align-items: center; max-width: 620px; margin: 0 auto; }
+.parcours-barre .parcours-onglets { flex: 1; min-width: 0; }
+.parcours-pause { flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--card) 70%, transparent); color: var(--ink); cursor: pointer; }
+.parcours-pause[hidden] { display: none; }
+.parcours-pause:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.parcours-pause svg { width: 22px; height: 22px; fill: currentColor; }
+.parcours-pause .p-lecture, .parcours-pause.arrete .p-pause { display: none; }
+.parcours-pause.arrete .p-lecture { display: inline; }
 .parcours-onglets button { position: relative; overflow: hidden; height: 50px; border: 0; border-radius: 999px; background: transparent;
-  font: 800 15px var(--font); color: var(--muted); cursor: pointer; transition: background .3s, color .3s; }
+  padding: 0; font: 800 15px var(--font); color: var(--muted); cursor: pointer; transition: background .3s, color .3s; }
+@media (max-width: 379px) { .parcours-onglets button { font-size: 13px; } }
 .parcours-onglets button[aria-selected="true"] { background: var(--night); color: #fff; }
 /* La barre s'étire (transform) au lieu de s'élargir : animer width recalculait la page à chaque image (31/12/2026). */
 .parcours-onglets button i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--red);
@@ -156,6 +167,7 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
 .chiffre-cle span { font-size: 13px; color: var(--muted); }
 @media (min-width: 860px) {
   .parcours-boite { padding: 20px; }
+  .parcours-pause { position: absolute; left: calc(100% + 10px); top: calc(50% - 24px); }
   .parcours-corps { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 50px; padding: 50px 50px 30px; }
   .parcours .tel { width: 280px; }
 }

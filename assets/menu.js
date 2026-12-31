@@ -1,5 +1,15 @@
 // Barre latérale de hikeapp.fr (08/11/2026) : bouton Menu en haut à gauche, sur toutes les pages.
 (function () {
+  // Au clavier : passer le menu d'un coup (31/12/2026). Le haut de page photo est avant <main> et porte le titre.
+  var contenu = document.querySelector('.haut, main');
+  if (contenu) {
+    if (!contenu.id) contenu.id = 'contenu';
+    contenu.tabIndex = -1;
+    var saut = document.createElement('a');
+    saut.style.cssText = 'position:fixed;top:-90px'; // caché même si hike.css, gardé en mémoire, est encore l'ancien
+    saut.className = 'aller-contenu'; saut.href = '#' + contenu.id; saut.textContent = 'Aller au contenu';
+    document.body.insertBefore(saut, document.body.firstChild);
+  }
   var bouton = document.querySelector('.tiroir-bouton');
   var tiroir = document.getElementById('tiroir');
   if (!bouton || !tiroir) return;
