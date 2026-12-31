@@ -195,3 +195,21 @@ a.tuile:hover { transform: translateY(-3px); background: color-mix(in srgb, var(
   .js .revele { opacity: 1; transform: none; transition: none; }
   .tuile, .lien-fleche::after, .menu a::after { transition: none; }
 }
+
+/* Confort au doigt (31/12/2026). L'enfoncement lui-même est dans menu.js ; ici, la couleur, qui répond aussi avec
+   « Réduire les animations ». Écrit avec « html » devant pour passer après les feuilles chargées ensuite. */
+a, button, summary { touch-action: manipulation; }
+.cta, .bouton-secondaire, .bouton-verre, .btn-bulle, .bouton-sombre, .tiroir-cta, .voisins a, .rubriques-pastilles a, .sites-officiels a,
+a.tuile, .dep, .etapes-cartes a, .morceau, .g-carte, .r-suite a, .tiroir-nav a { -webkit-tap-highlight-color: transparent; }
+html :is(.cta, .bouton-secondaire, .bouton-verre, .btn-bulle, .bouton-sombre, .tiroir-cta).appuye { filter: brightness(.88); }
+html :is(.voisins a, .rubriques-pastilles a, .sites-officiels a, a.tuile, .dep, .etapes-cartes a, .morceau, .g-carte, .r-suite a).appuye { filter: brightness(.94); }
+html .tiroir-nav a.appuye { background: var(--card); }
+/* La montée au survol est faite pour la souris : au doigt, elle restait collée après l'appui. */
+@media (hover: none) {
+  html .cta:hover, html .bouton-secondaire:hover, html .bouton-verre:hover, html .btn-bulle:hover, html .bouton-sombre:hover,
+  html .voisins a:hover, html .rubriques-pastilles a:hover, html .sites-officiels a:hover, html a.tuile:hover, html .dep:hover,
+  html .etapes-cartes a:hover, html .morceau:hover, html .g-carte:hover, html .raison:hover,
+  html.js .raison.revele.vu:hover, html .lien-fleche:hover::after { transform: none; }
+  html .menu a:hover::after { transform: scaleX(0); }
+  html .menu a[aria-current="page"]::after { transform: scaleX(1); }
+}
