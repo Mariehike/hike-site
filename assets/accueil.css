@@ -171,6 +171,39 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
   .parcours-corps { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 50px; padding: 50px 50px 30px; }
   .parcours .tel { width: 280px; }
 }
+/* Téléphone (maquette 105 du 31/12/2026) : trois cartes que le doigt pousse, la suivante dépasse, rien ne bouge seul.
+   Le défilement est celui du téléphone ; le script ne fait que placer la pastille (--p, de 0 à 2). */
+.temps-vue, .onglets-glisse { display: none; }
+@media (max-width: 859px) {
+  .js .parcours-pause, .js .ecrans { display: none; }
+  .js .parcours-corps { display: block; padding: 0; }
+  .js .parcours-onglets { position: relative; background: var(--card); }
+  .js .parcours-onglets button { transition: none; }
+  .js .parcours-onglets button[aria-selected="true"] { background: transparent; color: var(--muted); }
+  .js .onglets-glisse { --p: 0; position: absolute; z-index: 1; inset: 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    background: var(--pastille); color: #fff; font: 800 15px var(--font); pointer-events: none;
+    clip-path: inset(0 calc((2 - var(--p)) * (100% + 6px) / 3) 0 calc(var(--p) * (100% + 6px) / 3) round 999px); }
+  .js .onglets-glisse span { display: grid; place-items: center; }
+  .js .parcours-textes { display: flex; gap: 12px; margin: 14px -16px 0; padding: 0 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .js .parcours-textes::-webkit-scrollbar { display: none; }
+  .js .parcours-panneau { flex: 0 0 calc(100% - 26px); scroll-snap-align: start; scroll-snap-stop: always; padding: 0 20px 22px;
+    border-radius: 24px; background: var(--card); overflow: hidden; }
+  .js .parcours-panneau:not(.actif) { visibility: visible; }
+  .js .parcours-panneau.actif { animation: none; }
+  .js .parcours-panneau:focus-visible { outline-offset: -3px; border-radius: 24px; }
+  .js .temps-vue { display: block; height: 230px; margin: 0 -20px 20px; padding-top: 20px; overflow: hidden; background: linear-gradient(160deg, var(--pale), var(--sand)); }
+  .js .parcours-panneau:nth-child(2) .temps-vue { background: linear-gradient(160deg, var(--sea), var(--sand)); }
+  .js .parcours-panneau:nth-child(3) .temps-vue { background: linear-gradient(160deg, color-mix(in srgb, #E9C46A 20%, var(--sand)), var(--sand)); }
+  .js .temps-vue .tel { width: 230px; margin: 0 auto; }
+  .js .temps-vue img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .js .parcours .chiffre-cle { background: var(--sand); box-shadow: none; }
+}
+@media (max-width: 379px) { .js .onglets-glisse { font-size: 13px; } }
+/* En sombre, la pastille noire se perdait sur la carte presque noire. */
+:root { --pastille: var(--night); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pastille: #564C52; } }
+:root[data-theme="dark"] { --pastille: #564C52; }
 
 /* ---------- 5. Mon espace : le grand écran et le téléphone posé à côté ---------- */
 .planif { padding: 70px 0 110px; }
