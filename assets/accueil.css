@@ -104,6 +104,8 @@ body.defile .menu a.btn-bulle { box-shadow: 0 0 0 1px var(--line), 0 8px 20px rg
   .js .raison.revele.vu:hover { transform: none; }
 }
 
+/* La phrase du haut cite aussi les marées (31/12/2026) : un peu plus large, elle reste sur deux lignes sur ordinateur. */
+.haut .haut-lead { max-width: 31em; }
 /* ---------- 4. avant, pendant, après : trois onglets (idée 2 du 14/12/2026) ---------- */
 .parcours { padding: 110px 0 40px; }
 .parcours-entree { text-align: center; margin-bottom: 40px; }
