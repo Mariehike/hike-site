@@ -204,6 +204,8 @@ a.tuile, .dep, .etapes-cartes a, .morceau, .g-carte, .r-suite a, .tiroir-nav a {
 html :is(.cta, .bouton-secondaire, .bouton-verre, .btn-bulle, .bouton-sombre, .tiroir-cta).appuye { filter: brightness(.88); }
 html :is(.voisins a, .rubriques-pastilles a, .sites-officiels a, a.tuile, .dep, .etapes-cartes a, .morceau, .g-carte, .r-suite a).appuye { filter: brightness(.94); }
 html .tiroir-nav a.appuye { background: var(--card); }
+html .faq-d details:has(> summary.appuye) { background: var(--sand); }
+html .faq-d details.se-ferme summary::after { transform: none; }
 /* La montée au survol est faite pour la souris : au doigt, elle restait collée après l'appui. */
 @media (hover: none) {
   html .cta:hover, html .bouton-secondaire:hover, html .bouton-verre:hover, html .btn-bulle:hover, html .bouton-sombre:hover,

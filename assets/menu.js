@@ -39,6 +39,33 @@
   }, { passive: true });
   ['pointerup', 'pointercancel', 'dragstart'].forEach(function (t) { document.addEventListener(t, relever, { passive: true }); });
   window.addEventListener('pageshow', relever); // retour en arrière : l'iPhone rend la page telle qu'on l'a quittée
+  // Les questions s'ouvrent en douceur (31/12/2026) : 0,28 s, et l'ouverture s'inverse en route.
+  // `open` ne tombe qu'à la fin de la fermeture ; `se-ferme` retourne le « + » dès le toucher.
+  function immobile(d) {
+    if (d.mouvement) { d.mouvement.onfinish = null; d.mouvement.cancel(); d.mouvement = null; }
+    d.classList.remove('se-ferme'); d.style.overflow = '';
+  }
+  function basculer(d, resume) {
+    var ouvre = !d.open || d.classList.contains('se-ferme'), de = d.getBoundingClientRect().height;
+    immobile(d);
+    d.open = true;
+    var boite = d.getBoundingClientRect(), bas = getComputedStyle(d);
+    var vers = ouvre ? boite.height : resume.getBoundingClientRect().bottom - boite.top + parseFloat(bas.paddingBottom) + parseFloat(bas.borderBottomWidth);
+    d.classList.toggle('se-ferme', !ouvre);
+    d.style.overflow = 'hidden';
+    d.mouvement = d.animate({ height: [de + 'px', vers + 'px'] }, { duration: 280, easing: 'cubic-bezier(.32, .72, 0, 1)' });
+    d.mouvement.onfinish = function () { d.open = ouvre; immobile(d); };
+  }
+  document.addEventListener('click', function (e) {
+    var resume = e.target.closest && e.target.closest('.faq-d details > summary');
+    if (!resume || e.defaultPrevented || calme.matches || !resume.animate) return;
+    e.preventDefault();
+    basculer(resume.parentNode, resume);
+  });
+  // Refermée par un autre script (la recherche de l'aide) : on n'anime rien par-dessus.
+  document.addEventListener('toggle', function (e) {
+    if (e.target.mouvement && !e.target.open) immobile(e.target);
+  }, true);
   var bouton = document.querySelector('.tiroir-bouton');
   var tiroir = document.getElementById('tiroir');
   if (!bouton || !tiroir) return;
