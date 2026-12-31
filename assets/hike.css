@@ -215,3 +215,18 @@ html .faq-d details.se-ferme summary::after { transform: none; }
   html .menu a:hover::after { transform: scaleX(0); }
   html .menu a[aria-current="page"]::after { transform: scaleX(1); }
 }
+
+/* D'une page à l'autre (31/12/2026) : fondu de 0,2 s fait par le navigateur (Safari 18.2, Chrome 126). Sinon, comme avant. */
+@view-transition { navigation: auto; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Réglages du téléphone (31/12/2026) : en-tête plein avec « Augmenter le contraste » ou « Réduire la transparence »
+   (le second n'est pas transmis par Safari). Un trait net en plus avec le contraste. */
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .entete, .entete.sur-photo, body.defile .entete.sur-photo { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink); }
+  .entete.sur-photo::before { display: none; }
+  .entete.sur-photo .tiroir-bouton { color: var(--ink); }
+  .entete.sur-photo .marque-mot { color: var(--red-ink); }
+}
+@media (prefers-contrast: more) { .entete { border-bottom: 2px solid var(--ink); } }
