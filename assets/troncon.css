@@ -48,3 +48,11 @@
 .page-troncon .morceau { min-height: 280px; }
 .page-troncon .source + .source { margin-top: 10px; padding-top: 0; }
 .page-troncon .source a { font-weight: 600; }
+
+/* Transport de bagages (02/01/2027) : un transporteur par ligne, le numéro à droite, assez grand pour le doigt. */
+.porteurs { gap: 0; margin-top: 16px; }
+.porteurs li { display: grid; grid-template-columns: minmax(0, 1fr); padding: 12px 0; border-top: 1px solid var(--line); }
+.porteurs a { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; }
+@media (min-width: 820px) { .porteurs li { grid-template-columns: 190px minmax(0, 1fr) auto; gap: 20px; align-items: center; } }
+.page-troncon .chiffres-carte + .deroule { padding-top: 76px; }
+.lien-bagages { margin-top: 28px; } .lien-bagages a { color: var(--mer-fort, inherit); }
