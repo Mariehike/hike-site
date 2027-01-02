@@ -28,9 +28,51 @@
   <style>
     /* Fond pendant le chargement : pas d'éclair blanc en mode sombre. */
     html, body { margin: 0; background: #FAF8F6; }
-    @media (prefers-color-scheme: dark) {
-      html, body { background: #141416; }
+
+    /* Blocs gris en attendant l'outil (02/01/2027) : mêmes couleurs et même rythme que HikeSquelette, aux places
+       des vraies pages (connexion ; barre et trois lignes ; carte et panneau). Retirés à la première image. */
+    #attente { --bloc: #EDE6E4; --encre: #2E2E33; position: fixed; inset: 0; z-index: 1; overflow: hidden; background: #FAF8F6;
+      color: var(--encre); font: 400 16px/1.45 Archivo, system-ui, sans-serif; transition: opacity .2s; }
+    #attente.a-fini { opacity: 0; pointer-events: none; }
+    #attente .a-forme { display: none; height: 100%; }
+    #attente[data-forme="connexion"] .a-connexion, #attente[data-forme="liste"] .a-liste, #attente[data-forme="carte"] .a-carte { display: flex; }
+    #attente i { display: block; flex: none; border-radius: 12px; background: var(--bloc); animation: attente .9s ease-in-out infinite alternate; }
+    @keyframes attente { to { opacity: .5; } }
+    #attente .a-forme, #attente .a-panneau { flex-direction: column; box-sizing: border-box; }
+    #attente .a-connexion { width: 100%; max-width: 440px; margin: 0 auto; padding: 24px 24px 0; justify-content: center; }
+    #attente .a-rond { height: 48px; border-radius: 999px; }
+    #attente .a-legal { height: 28px; margin-top: 16px; }
+    #attente .a-barre { display: flex; flex: none; align-items: center; gap: 24px; height: 60px; padding: 0 32px; border-bottom: 1px solid var(--bloc); }
+    #attente .a-barre i { height: 14px; border-radius: 7px; }
+    #attente .a-lignes { display: grid; gap: 12px; padding: 24px; }
+    #attente .a-lignes i { height: 56px; }
+    #attente .a-cote { display: flex; flex: 1; min-height: 0; }
+    #attente .a-cote > i { flex: 1; border-radius: 0; }
+    #attente .a-panneau { display: flex; gap: 12px; width: 420px; padding: 24px; border-left: 1px solid var(--bloc); }
+    @media (max-width: 1023px) { #attente .a-panneau { width: 360px; } }
+    @media (max-width: 719px) {
+      #attente .a-barre { gap: 16px; padding: 0 16px; }
+      #attente .a-cote { flex-direction: column; }
+      #attente .a-legal { height: 45px; }
+      #attente .a-cote::before { content: ""; flex: none; height: 119px; } /* « Télécharge l'appli » */
+      #attente .a-cote > i { flex: none; height: calc(45% + 27px); max-height: 420px; }
+      #attente .a-panneau { width: auto; padding: 24px 16px; border: 0; }
     }
+    #attente .a-mot { position: absolute; left: 16px; right: 16px; bottom: 32px; margin: 0 auto; max-width: 420px; text-align: center; }
+    #attente .a-mot.a-cache { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #attente .a-mot p { margin: 0 0 12px; }
+    #attente .a-mot p, #attente noscript p { padding: 12px 16px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0, 0, 0, .16); }
+    #attente button { min-height: 48px; padding: 0 24px; border: 2px solid currentColor; border-radius: 999px; background: #FAF8F6; color: inherit;
+      font: inherit; font-weight: 700; cursor: pointer; }
+    @media (prefers-color-scheme: dark) {
+      html, body, #attente, #attente button { background: #141416; }
+      #attente { --bloc: #303036; --encre: #F4F1EE; }
+      #attente .a-mot p, #attente noscript p { background: #1F1F23; }
+    }
+    #attente noscript p { box-sizing: border-box; width: calc(100% - 32px); max-width: 420px; margin: 24px auto; text-align: center; }
+    #attente.a-panne .a-forme { display: none; }
+    #attente.a-panne .a-mot { top: 30%; bottom: auto; }
+    @media (prefers-reduced-motion: reduce) { #attente i { animation: none; } #attente { transition: none; } }
   </style>
 <!-- en-tête du site -->
 <link rel="preload" href="/assets/fonts/archivo-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,8 +82,10 @@
 <link rel="stylesheet" href="/assets/menu.css">
   <style>
     html, body { height: 100%; overflow: hidden; }
-    body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-    #outil { flex: 1; min-height: 0; position: relative; z-index: 0; overflow: hidden; }
+    body { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); height: 100vh; height: 100dvh; }
+    .entete { grid-area: 1 / 1; }
+    #outil, #attente { grid-area: 2 / 1; min-height: 0; position: relative; z-index: 0; overflow: hidden; }
+    #attente { z-index: 1; inset: auto; }
   </style>
   <!-- /en-tête du site -->
 </head>
@@ -91,6 +135,67 @@
 <script src="/assets/menu.js"></script>
 <!-- /en-tête du site -->
 
+  <div id="attente" data-forme="connexion">
+    <div class="a-forme a-connexion" aria-hidden="true">
+      <i style="height:48px"></i><i style="height:48px;margin-top:12px"></i><i style="height:14px;width:160px;margin:9px 0 0 auto"></i>
+      <i class="a-rond" style="margin-top:33px"></i><i style="height:2px;margin-top:35px"></i><i class="a-rond" style="margin-top:25px"></i>
+      <i class="a-legal"></i><i style="height:14px;width:240px;margin:30px auto 0"></i>
+    </div>
+    <div class="a-forme a-liste" aria-hidden="true">
+      <div class="a-barre"><i style="width:52px"></i><i style="width:60px"></i><i style="width:96px"></i><i style="width:54px"></i></div>
+      <div class="a-lignes"><i></i><i></i><i></i></div>
+    </div>
+    <div class="a-forme a-carte" aria-hidden="true">
+      <div class="a-barre"><i style="width:52px"></i><i style="width:60px"></i><i style="width:96px"></i><i style="width:54px"></i></div>
+      <div class="a-cote"><i></i><div class="a-panneau"><i style="height:28px;width:160px"></i><i style="height:48px;margin:4px 0"></i><i style="height:56px"></i><i style="height:56px"></i><i style="height:56px"></i></div></div>
+    </div>
+    <div class="a-mot a-cache" role="status"><p>Mon espace se charge…</p></div>
+    <noscript><style>#attente .a-forme, #attente .a-mot { display: none !important; }</style><p>Mon espace a besoin de JavaScript pour s’afficher.</p></noscript>
+  </div>
+  <script>
+    (function () {
+      var attente = document.getElementById('attente'), mot = attente.querySelector('.a-mot');
+
+      // Un compte est-il connecté sur ce navigateur ? (session gardée par Supabase, jamais envoyée d'ici)
+      function connecte() {
+        if (/[?&#](code|access_token)=/.test(location.href)) return true; // retour de Google
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            if (!/^sb-.+-auth-token$/.test(localStorage.key(i))) continue;
+            var compte = JSON.parse(localStorage.getItem(localStorage.key(i))).user;
+            if (compte && !compte.is_anonymous) return true;
+          }
+        } catch (e) { /* navigation privée : la forme de la connexion */ }
+        return false;
+      }
+      var page = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+      attente.dataset.forme = !connecte() ? 'connexion' : /^(preparer|itineraires|commerce)$/.test(page) ? 'carte' : 'liste';
+
+      function dire(texte, panne) {
+        if (panne) attente.classList.add('a-panne');
+        mot.className = 'a-mot';
+        mot.innerHTML = '<p></p><button type="button">Recharger</button>';
+        mot.firstChild.textContent = texte;
+        mot.lastChild.onclick = function () { location.reload(); };
+      }
+      var delai = setTimeout(function () {
+        dire('C\u2019est plus long que d\u2019habitude. Si rien ne vient, vérifie ta connexion et recharge la page.');
+      }, 15000);
+      function rate(e) {
+        if (e.target && e.target.tagName === 'SCRIPT' && /flutter_bootstrap|main\.dart/.test(e.target.src)) {
+          clearTimeout(delai);
+          dire('Mon espace n\u2019a pas pu se charger. Vérifie ta connexion, puis recharge la page.', true);
+        }
+      }
+      window.addEventListener('error', rate, true);
+      window.addEventListener('flutter-first-frame', function () {
+        clearTimeout(delai);
+        window.removeEventListener('error', rate, true);
+        attente.classList.add('a-fini');
+        setTimeout(function () { attente.remove(); }, 250);
+      }, { once: true });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

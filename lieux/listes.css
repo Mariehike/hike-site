@@ -1,0 +1,28 @@
+/* Pages de liste des lieux, /lieux/ et /lieux/<commune>/ (02/01/2027, audit « plus Apple », S3) :
+   haut de page court et recherche de commune. Copiée vers /lieux/listes.css par outils/generer_lieux.py. */
+
+/* ---------- haut court : le premier lieu se voit dès l'arrivée ---------- */
+.page-lieu .haut.haut-court { position: relative; min-height: 0; }
+.page-lieu .haut-court .haut-in { padding-top: 88px; padding-bottom: 36px; gap: 12px; transform: none !important; opacity: 1 !important; }
+.page-lieu .haut-court h1 { max-width: 20em; font-size: clamp(32px, 4.4vw, 52px); }
+.page-lieu .haut-court .haut-lead { max-width: 44em; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.45; }
+.page-lieu .haut-court .haut-actions { margin-top: 2px; justify-self: stretch; }
+@media (min-width: 760px) { .page-lieu .haut-court .haut-in { padding-top: 112px; padding-bottom: 52px; gap: 14px; } }
+.page-lieu .haut-court + main > .lieux-groupe:first-child { padding-top: 28px; }
+
+/* ---------- « Quelle commune ? » : caché sans JavaScript, la liste entière suffit ---------- */
+.recherche-commune { display: none; margin: 0; }
+.js .recherche-commune { display: block; width: 100%; max-width: 34rem; }
+.recherche-commune label { display: block; margin-bottom: 8px; color: #fff; font-weight: 800; }
+.recherche-commune input { width: 100%; min-height: 52px; padding: 12px 22px; border: 0; border-radius: 999px; background: #fff; color: #232327;
+  font: inherit; font-size: 17px; -webkit-appearance: none; appearance: none; color-scheme: light; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .6); }
+.recherche-commune input::placeholder { color: #6b6670; opacity: 1; }
+.recherche-commune input:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 999px; box-shadow: 0 0 0 7px #fff; }
+/* Sa place est gardée même vide : rien ne saute à la première lettre, et un lecteur d'écran lit le premier compte. */
+.commune-compte { min-height: 1.5em; margin: 0 0 -20px; color: #F3EEEC; font-size: 15px; font-weight: 700; line-height: 1.5; }
+
+/* Pendant la recherche, la page garde de la hauteur : le pied ne remonte pas sous les doigts. */
+.cherche-commune main { min-height: 60vh; }
+.commune-rien { padding-top: 40px; }
+.commune-rien p { margin: 0 0 1rem; }
+.lieux-suite { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 3rem; }

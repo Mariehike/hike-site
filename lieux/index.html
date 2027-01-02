@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/menu.css">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/assets/pages.css?v=5a34a8cc9c">
-<link rel="stylesheet" href="/lieux/lieux.css">
+<link rel="stylesheet" href="/lieux/lieux.css"><link rel="stylesheet" href="/lieux/listes.css?v=1e2154f46c">
 </head>
 <body class="photo-pleine page-etape page-lieu">
 <header class="entete sur-photo">
@@ -70,13 +70,14 @@
   </nav>
   <p class="tiroir-sortie">Sur iPhone et Android au printemps 2027.</p>
 </aside>
-<section class="haut sans-photo" aria-labelledby="haut-titre">
+<section class="haut sans-photo haut-court" aria-labelledby="haut-titre">
   <div class="wrap haut-in">
     <p class="fil"><a href="/">Accueil</a> › Lieux</p>
-    <span class="badge">Le long du GR34</span>
+    
     <h1 id="haut-titre">Les lieux du GR34</h1>
     <p class="haut-lead">Où manger, dormir et quoi voir près du sentier, commune par commune.</p>
-    <div class="haut-actions"><a class="cta" href="/">Ouvrir dans HIKE</a><a class="bouton-verre" href="/gr34/">Les étapes</a></div>
+    <div class="haut-actions"><form class="recherche-commune" role="search"><label for="commune">Quelle commune ?</label><input id="commune" type="search" placeholder="Cancale, Douarnenez…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-describedby="commune-compte"></form></div>
+    <p class="commune-compte" id="commune-compte" role="status"></p>
   </div>
 </section>
 <main>
@@ -86,6 +87,8 @@
 <section class="wrap section lieux-groupe" aria-labelledby="d-finistere"><h2 class="titre-section" id="d-finistere">Finistère</h2><ul class="lieux-liste"><li><a href="/lieux/argol/">Argol<small>1 voir</small></a></li><li><a href="/lieux/audierne/">Audierne<small>50 manger · 5 dormir · 10 voir</small></a></li><li><a href="/lieux/benodet/">Bénodet<small>36 manger · 12 dormir · 7 voir</small></a></li><li><a href="/lieux/beuzec-cap-sizun/">Beuzec-Cap-Sizun<small>1 dormir · 7 voir</small></a></li><li><a href="/lieux/breles/">Brélès<small>3 manger · 2 dormir · 2 voir</small></a></li><li><a href="/lieux/brest/">Brest<small>291 manger · 32 dormir · 40 voir</small></a></li><li><a href="/lieux/camaret-sur-mer/">Camaret-sur-Mer<small>42 manger · 8 dormir · 25 voir</small></a></li><li><a href="/lieux/carantec/">Carantec<small>28 manger · 15 dormir · 19 voir</small></a></li><li><a href="/lieux/cleden-cap-sizun/">Cléden-Cap-Sizun<small>5 manger · 2 dormir · 11 voir</small></a></li><li><a href="/lieux/cleder/">Cléder<small>1 manger · 2 dormir · 1 voir</small></a></li><li><a href="/lieux/clohars-carnoet/">Clohars-Carnoët<small>22 manger · 12 dormir · 14 voir</small></a></li><li><a href="/lieux/clohars-fouesnant/">Clohars-Fouesnant<small>1 manger · 2 dormir</small></a></li><li><a href="/lieux/combrit/">Combrit<small>17 manger · 4 dormir · 9 voir</small></a></li><li><a href="/lieux/concarneau/">Concarneau<small>98 manger · 16 dormir · 21 voir</small></a></li><li><a href="/lieux/crozon/">Crozon<small>38 manger · 14 dormir · 43 voir</small></a></li><li><a href="/lieux/daoulas/">Daoulas<small>12 manger · 2 voir</small></a></li><li><a href="/lieux/douarnenez/">Douarnenez<small>110 manger · 13 dormir · 15 voir</small></a></li><li><a href="/lieux/fouesnant/">Fouesnant<small>21 manger · 30 dormir · 7 voir</small></a></li><li><a href="/lieux/goulien/">Goulien<small>2 dormir · 1 voir</small></a></li><li><a href="/lieux/goulven/">Goulven<small>3 manger · 1 dormir</small></a></li><li><a href="/lieux/guilvinec/">Guilvinec<small>27 manger · 2 dormir · 18 voir</small></a></li><li><a href="/lieux/guimaec/">Guimaëc<small>4 voir</small></a></li><li><a href="/lieux/guipavas/">Guipavas<small>1 voir</small></a></li><li><a href="/lieux/guisseny/">Guissény<small>8 manger · 3 dormir · 2 voir</small></a></li><li><a href="/lieux/henvic/">Henvic<small>1 dormir</small></a></li><li><a href="/lieux/hopital-camfrout/">Hôpital-Camfrout<small>4 manger</small></a></li><li><a href="/lieux/ile-de-batz/">Île-de-Batz<small>15 manger · 6 dormir · 15 voir</small></a></li><li><a href="/lieux/ile-de-sein/">Île-de-Sein<small>12 manger · 9 voir</small></a></li><li><a href="/lieux/ile-molene/">Île-Molène<small>7 manger · 2 dormir · 16 voir</small></a></li><li><a href="/lieux/ile-tudy/">Île-Tudy<small>7 manger · 3 dormir</small></a></li><li><a href="/lieux/kerlouan/">Kerlouan<small>1 manger · 6 dormir · 11 voir</small></a></li><li><a href="/lieux/la-foret-fouesnant/">La Forêt-Fouesnant<small>16 manger · 8 dormir · 4 voir</small></a></li><li><a href="/lieux/lampaul-plouarzel/">Lampaul-Plouarzel<small>5 manger · 1 dormir · 14 voir</small></a></li><li><a href="/lieux/lampaul-ploudalmezeau/">Lampaul-Ploudalmézeau<small>1 dormir · 1 voir</small></a></li><li><a href="/lieux/landeda/">Landéda<small>23 manger · 13 dormir · 21 voir</small></a></li><li><a href="/lieux/landevennec/">Landévennec<small>5 manger · 5 dormir · 8 voir</small></a></li><li><a href="/lieux/landunvez/">Landunvez<small>3 manger · 2 dormir · 15 voir</small></a></li><li><a href="/lieux/lanildut/">Lanildut<small>3 manger · 1 dormir · 5 voir</small></a></li><li><a href="/lieux/lannilis/">Lannilis<small>3 manger</small></a></li><li><a href="/lieux/lanveoc/">Lanvéoc<small>9 manger · 6 dormir · 4 voir</small></a></li><li><a href="/lieux/le-conquet/">Le Conquet<small>19 manger · 6 dormir · 15 voir</small></a></li><li><a href="/lieux/le-faou/">Le Faou<small>23 manger · 3 dormir</small></a></li><li><a href="/lieux/le-relecq-kerhuon/">Le Relecq-Kerhuon<small>8 manger · 1 dormir · 6 voir</small></a></li><li><a href="/lieux/locmaria-plouzane/">Locmaria-Plouzané<small>5 manger · 1 dormir · 10 voir</small></a></li><li><a href="/lieux/locquenole/">Locquénolé<small>1 manger · 1 voir</small></a></li><li><a href="/lieux/locquirec/">Locquirec<small>15 manger · 4 dormir · 5 voir</small></a></li><li><a href="/lieux/loctudy/">Loctudy<small>21 manger · 4 dormir · 6 voir</small></a></li><li><a href="/lieux/logonna-daoulas/">Logonna-Daoulas<small>1 manger</small></a></li><li><a href="/lieux/loperhet/">Loperhet<small>2 voir</small></a></li><li><a href="/lieux/moelan-sur-mer/">Moëlan-sur-Mer<small>6 manger · 6 dormir · 11 voir</small></a></li><li><a href="/lieux/morlaix/">Morlaix<small>50 manger · 3 dormir · 11 voir</small></a></li><li><a href="/lieux/nevez/">Névez<small>11 manger · 13 dormir · 6 voir</small></a></li><li><a href="/lieux/ouessant/">Ouessant<small>19 manger · 9 dormir · 28 voir</small></a></li><li><a href="/lieux/penmarch/">Penmarch<small>39 manger · 9 dormir · 20 voir</small></a></li><li><a href="/lieux/plobannalec-lesconil/">Plobannalec-Lesconil<small>14 manger · 7 dormir · 5 voir</small></a></li><li><a href="/lieux/ploeven/">Ploéven<small>1 dormir</small></a></li><li><a href="/lieux/plogoff/">Plogoff<small>14 manger · 3 dormir · 15 voir</small></a></li><li><a href="/lieux/plomeur/">Plomeur<small>2 manger · 3 dormir · 6 voir</small></a></li><li><a href="/lieux/plomodiern/">Plomodiern<small>3 manger · 8 dormir · 1 voir</small></a></li><li><a href="/lieux/plonevez-porzay/">Plonévez-Porzay<small>6 manger · 7 dormir · 2 voir</small></a></li><li><a href="/lieux/plouarzel/">Plouarzel<small>2 manger · 3 dormir · 52 voir</small></a></li><li><a href="/lieux/ploudalmezeau/">Ploudalmézeau<small>9 manger · 13 voir</small></a></li><li><a href="/lieux/plouenan/">Plouénan<small>1 manger · 1 dormir · 1 voir</small></a></li><li><a href="/lieux/plouescat/">Plouescat<small>11 manger · 3 dormir · 17 voir</small></a></li><li><a href="/lieux/plouezoc-h/">Plouezoc&#x27;h<small>1 manger · 1 dormir · 7 voir</small></a></li><li><a href="/lieux/plougasnou/">Plougasnou<small>17 manger · 8 dormir · 15 voir</small></a></li><li><a href="/lieux/plougastel-daoulas/">Plougastel-Daoulas<small>24 manger · 4 dormir · 4 voir</small></a></li><li><a href="/lieux/plougonvelin/">Plougonvelin<small>12 manger · 6 dormir · 26 voir</small></a></li><li><a href="/lieux/plougoulm/">Plougoulm<small>2 manger · 1 dormir · 1 voir</small></a></li><li><a href="/lieux/plouguerneau/">Plouguerneau<small>13 manger · 7 dormir · 13 voir</small></a></li><li><a href="/lieux/plouguin/">Plouguin<small>1 voir</small></a></li><li><a href="/lieux/ploumoguer/">Ploumoguer<small>1 manger · 1 voir</small></a></li><li><a href="/lieux/plouneour-brignogan-plages/">Plounéour-Brignogan-plages<small>16 manger · 7 dormir · 6 voir</small></a></li><li><a href="/lieux/plounevez-lochrist/">Plounévez-Lochrist<small>1 manger · 1 dormir · 2 voir</small></a></li><li><a href="/lieux/plouzane/">Plouzané<small>2 manger · 1 dormir · 21 voir</small></a></li><li><a href="/lieux/plovan/">Plovan<small>2 manger · 1 dormir · 2 voir</small></a></li><li><a href="/lieux/plozevet/">Plozévet<small>3 manger · 2 dormir · 1 voir</small></a></li><li><a href="/lieux/pont-aven/">Pont-Aven<small>24 manger · 6 dormir · 8 voir</small></a></li><li><a href="/lieux/pont-l-abbe/">Pont-l&#x27;Abbé<small>36 manger · 3 dormir · 2 voir</small></a></li><li><a href="/lieux/porspoder/">Porspoder<small>9 manger · 2 dormir · 14 voir</small></a></li><li><a href="/lieux/pouldreuzic/">Pouldreuzic<small>4 manger · 2 dormir · 1 voir</small></a></li><li><a href="/lieux/poullan-sur-mer/">Poullan-sur-Mer<small>5 voir</small></a></li><li><a href="/lieux/primelin/">Primelin<small>1 manger · 1 dormir · 1 voir</small></a></li><li><a href="/lieux/riec-sur-belon/">Riec-sur-Bélon<small>5 manger · 6 dormir · 6 voir</small></a></li><li><a href="/lieux/roscanvel/">Roscanvel<small>3 manger · 1 dormir · 43 voir</small></a></li><li><a href="/lieux/roscoff/">Roscoff<small>49 manger · 18 dormir · 13 voir</small></a></li><li><a href="/lieux/rosnoen/">Rosnoën<small>1 manger · 3 dormir · 5 voir</small></a></li><li><a href="/lieux/saint-jean-du-doigt/">Saint-Jean-du-Doigt<small>1 voir</small></a></li><li><a href="/lieux/saint-jean-trolimon/">Saint-Jean-Trolimon<small>2 manger</small></a></li><li><a href="/lieux/saint-martin-des-champs/">Saint-Martin-des-Champs<small>3 manger · 2 dormir · 4 voir</small></a></li><li><a href="/lieux/saint-nic/">Saint-Nic<small>5 manger · 3 dormir</small></a></li><li><a href="/lieux/saint-pabu/">Saint-Pabu<small>4 manger · 1 dormir · 24 voir</small></a></li><li><a href="/lieux/saint-pol-de-leon/">Saint-Pol-de-Léon<small>6 manger · 6 dormir · 11 voir</small></a></li><li><a href="/lieux/santec/">Santec<small>6 manger · 2 dormir · 3 voir</small></a></li><li><a href="/lieux/sibiril/">Sibiril<small>4 manger · 2 dormir · 5 voir</small></a></li><li><a href="/lieux/taule/">Taulé<small>6 voir</small></a></li><li><a href="/lieux/telgruc-sur-mer/">Telgruc-sur-Mer<small>4 manger · 8 dormir · 5 voir</small></a></li><li><a href="/lieux/treffiagat/">Treffiagat<small>6 manger · 3 dormir · 10 voir</small></a></li><li><a href="/lieux/treflez/">Tréflez<small>1 dormir · 1 voir</small></a></li><li><a href="/lieux/treglonou/">Tréglonou<small>4 manger · 4 dormir · 3 voir</small></a></li><li><a href="/lieux/treguennec/">Tréguennec<small>2 dormir · 8 voir</small></a></li><li><a href="/lieux/tregunc/">Trégunc<small>8 manger · 5 dormir · 4 voir</small></a></li></ul></section>
 <section class="wrap section lieux-groupe" aria-labelledby="d-morbihan"><h2 class="titre-section" id="d-morbihan">Morbihan</h2><ul class="lieux-liste"><li><a href="/lieux/ambon/">Ambon<small>10 manger · 16 dormir</small></a></li><li><a href="/lieux/arradon/">Arradon<small>13 manger · 6 dormir · 8 voir</small></a></li><li><a href="/lieux/arzal/">Arzal<small>7 manger · 27 dormir</small></a></li><li><a href="/lieux/arzon/">Arzon<small>51 manger · 8 dormir · 23 voir</small></a></li><li><a href="/lieux/auray/">Auray<small>64 manger · 4 dormir · 5 voir</small></a></li><li><a href="/lieux/baden/">Baden<small>10 manger · 3 dormir · 6 voir</small></a></li><li><a href="/lieux/bangor/">Bangor<small>12 manger · 6 dormir · 11 voir</small></a></li><li><a href="/lieux/belz/">Belz<small>5 manger · 4 dormir · 4 voir</small></a></li><li><a href="/lieux/billiers/">Billiers<small>7 manger · 4 dormir · 7 voir</small></a></li><li><a href="/lieux/camoel/">Camoël<small>3 manger · 6 dormir · 1 voir</small></a></li><li><a href="/lieux/carnac/">Carnac<small>73 manger · 24 dormir · 26 voir</small></a></li><li><a href="/lieux/crach/">Crach<small>11 manger · 3 dormir · 3 voir</small></a></li><li><a href="/lieux/damgan/">Damgan<small>36 manger · 12 dormir · 2 voir</small></a></li><li><a href="/lieux/erdeven/">Erdeven<small>11 manger · 8 dormir · 25 voir</small></a></li><li><a href="/lieux/etel/">Étel<small>5 manger · 3 dormir · 1 voir</small></a></li><li><a href="/lieux/ferel/">Férel<small>1 dormir</small></a></li><li><a href="/lieux/groix/">Groix<small>39 manger · 8 dormir · 41 voir</small></a></li><li><a href="/lieux/guidel/">Guidel<small>11 manger · 5 dormir · 3 voir</small></a></li><li><a href="/lieux/hdic/">Hœdic<small>8 manger · 2 dormir · 10 voir</small></a></li><li><a href="/lieux/ile-aux-moines/">Île-aux-Moines<small>21 manger · 3 dormir · 9 voir</small></a></li><li><a href="/lieux/ile-d-arz/">Île-d&#x27;Arz<small>10 manger · 2 dormir · 7 voir</small></a></li><li><a href="/lieux/ile-d-houat/">Île-d&#x27;Houat<small>10 manger · 2 dormir · 13 voir</small></a></li><li><a href="/lieux/kervignac/">Kervignac<small>6 manger · 2 voir</small></a></li><li><a href="/lieux/la-trinite-sur-mer/">La Trinité-sur-Mer<small>25 manger · 6 dormir · 8 voir</small></a></li><li><a href="/lieux/lanester/">Lanester<small>22 manger · 6 voir</small></a></li><li><a href="/lieux/larmor-baden/">Larmor-Baden<small>11 manger · 3 dormir · 6 voir</small></a></li><li><a href="/lieux/larmor-plage/">Larmor-Plage<small>18 manger · 4 dormir · 6 voir</small></a></li><li><a href="/lieux/le-bono/">Le Bono<small>10 manger · 4 dormir · 5 voir</small></a></li><li><a href="/lieux/le-hezo/">Le Hézo<small>1 manger · 4 voir</small></a></li><li><a href="/lieux/le-palais/">Le Palais<small>43 manger · 14 dormir · 15 voir</small></a></li><li><a href="/lieux/le-tour-du-parc/">Le Tour-du-Parc<small>7 manger · 4 dormir · 2 voir</small></a></li><li><a href="/lieux/locmaria/">Locmaria<small>9 manger · 4 dormir · 14 voir</small></a></li><li><a href="/lieux/locmariaquer/">Locmariaquer<small>14 manger · 7 dormir · 20 voir</small></a></li><li><a href="/lieux/locmiquelic/">Locmiquélic<small>1 voir</small></a></li><li><a href="/lieux/lorient/">Lorient<small>269 manger · 16 dormir · 11 voir</small></a></li><li><a href="/lieux/muzillac/">Muzillac<small>26 manger · 2 dormir · 1 voir</small></a></li><li><a href="/lieux/penestin/">Pénestin<small>29 manger · 11 dormir · 10 voir</small></a></li><li><a href="/lieux/ploemeur/">Ploemeur<small>28 manger · 8 dormir · 9 voir</small></a></li><li><a href="/lieux/plouharnel/">Plouharnel<small>12 manger · 14 dormir · 14 voir</small></a></li><li><a href="/lieux/plouhinec/">Plouhinec<small>17 manger · 18 dormir · 21 voir</small></a></li><li><a href="/lieux/pluneret/">Pluneret<small>3 manger · 1 voir</small></a></li><li><a href="/lieux/quiberon/">Quiberon<small>101 manger · 20 dormir · 38 voir</small></a></li><li><a href="/lieux/riantec/">Riantec<small>1 manger · 1 dormir · 1 voir</small></a></li><li><a href="/lieux/saint-armel/">Saint-Armel<small>1 manger · 1 dormir · 4 voir</small></a></li><li><a href="/lieux/saint-gildas-de-rhuys/">Saint-Gildas-de-Rhuys<small>9 manger · 6 dormir · 7 voir</small></a></li><li><a href="/lieux/saint-philibert/">Saint-Philibert<small>9 manger · 3 dormir · 12 voir</small></a></li><li><a href="/lieux/saint-pierre-quiberon/">Saint-Pierre-Quiberon<small>12 manger · 14 dormir · 18 voir</small></a></li><li><a href="/lieux/sarzeau/">Sarzeau<small>33 manger · 19 dormir · 18 voir</small></a></li><li><a href="/lieux/sauzon/">Sauzon<small>22 manger · 6 dormir · 10 voir</small></a></li><li><a href="/lieux/sene/">Séné<small>21 manger · 5 dormir · 4 voir</small></a></li><li><a href="/lieux/theix-noyalo/">Theix-Noyalo<small>8 manger · 8 dormir · 1 voir</small></a></li><li><a href="/lieux/vannes/">Vannes<small>163 manger · 14 dormir · 11 voir</small></a></li></ul></section>
 <section class="wrap section lieux-groupe" aria-labelledby="d-loire-atlantique"><h2 class="titre-section" id="d-loire-atlantique">Loire-Atlantique</h2><ul class="lieux-liste"><li><a href="/lieux/asserac/">Assérac<small>4 manger · 6 dormir</small></a></li><li><a href="/lieux/batz-sur-mer/">Batz-sur-Mer<small>27 manger · 7 dormir · 6 voir</small></a></li><li><a href="/lieux/guerande/">Guérande<small>16 manger · 5 dormir · 13 voir</small></a></li><li><a href="/lieux/la-baule-escoublac/">La Baule-Escoublac<small>79 manger · 25 dormir · 2 voir</small></a></li><li><a href="/lieux/la-turballe/">La Turballe<small>39 manger · 5 dormir · 3 voir</small></a></li><li><a href="/lieux/le-croisic/">Le Croisic<small>66 manger · 13 dormir · 8 voir</small></a></li><li><a href="/lieux/le-pouliguen/">Le Pouliguen<small>60 manger · 5 dormir · 6 voir</small></a></li><li><a href="/lieux/mesquer/">Mesquer<small>17 manger · 7 dormir · 2 voir</small></a></li><li><a href="/lieux/montoir-de-bretagne/">Montoir-de-Bretagne<small>2 manger</small></a></li><li><a href="/lieux/piriac-sur-mer/">Piriac-sur-Mer<small>30 manger · 11 dormir · 2 voir</small></a></li><li><a href="/lieux/pornichet/">Pornichet<small>98 manger · 12 dormir · 5 voir</small></a></li><li><a href="/lieux/saint-molf/">Saint-Molf<small>4 manger · 2 dormir · 1 voir</small></a></li><li><a href="/lieux/saint-nazaire/">Saint-Nazaire<small>131 manger · 9 dormir · 40 voir</small></a></li></ul></section>
+<section class="wrap section commune-rien" id="commune-rien" hidden><p>Essaie un nom plus court, ou la commune voisine.</p><button class="bouton-secondaire" type="button">Revoir toutes les communes</button></section>
+<div class="wrap lieux-suite"><a class="cta" href="/">Ouvrir dans HIKE</a><a class="bouton-secondaire" href="/gr34/">Les étapes</a></div>
 </main>
 <footer class="pied">
   <div class="wrap-large">
@@ -141,6 +144,90 @@
 })();
 </script>
 
+<script>
+// « Quelle commune ? » sur /lieux/ (02/01/2027) : la liste de la page se réduit à chaque lettre, rien n'est envoyé.
+// Sans ce script, la page reste entière.
+(function () {
+  var champ = document.getElementById('commune');
+  if (!champ || !String.prototype.normalize) return;
+  var compte = document.getElementById('commune-compte');
+  var rien = document.getElementById('commune-rien');
 
+  // « Île-de-Batz », « ile de batz » et « ILE DE BATZ » deviennent « ile de batz ».
+  function simple(t) {
+    return t.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function saint(t) { return t.replace(/\bst\b/g, 'saint').replace(/\bste\b/g, 'sainte'); }
+
+  var groupes = [].map.call(document.querySelectorAll('.lieux-groupe'), function (g) {
+    return { bloc: g, lignes: [].map.call(g.querySelectorAll('.lieux-liste li'), function (li) {
+      var nom = simple(li.querySelector('a').firstChild.textContent);
+      return { li: li, lien: li.querySelector('a'), nom: nom, mots: nom.split(' '), colle: nom.replace(/ /g, '') };
+    }) };
+  });
+  var toutes = [].concat.apply([], groupes.map(function (g) { return g.lignes; }));
+
+  // Chaque mot tapé commence un mot du nom, dans n'importe quel ordre : « malo », « batz ile ».
+  function parMots(q) {
+    var mots = q.split(' ');
+    return toutes.filter(function (l) {
+      return mots.every(function (m) { return l.mots.some(function (n) { return n.indexOf(m) === 0; }); });
+    });
+  }
+  function trouver(texte) {
+    var q = simple(texte);
+    if (!q) return toutes;
+    var r = parMots(q);
+    if (!r.length) r = parMots(saint(q));
+    // Tout attaché, ou un morceau du nom : « saintmalo », « arnenez ».
+    var colle = saint(q).replace(/ /g, '');
+    if (!r.length && colle.length > 2) r = toutes.filter(function (l) { return l.colle.indexOf(colle) >= 0; });
+    return r;
+  }
+
+  var trouvees = toutes;
+  function filtrer() {
+    var cherche = simple(champ.value) !== '';
+    trouvees = trouver(champ.value);
+    toutes.forEach(function (l) { l.li.hidden = trouvees.indexOf(l) < 0; });
+    groupes.forEach(function (g) { g.bloc.hidden = g.lignes.every(function (l) { return l.li.hidden; }); });
+    rien.hidden = trouvees.length > 0;
+    document.body.classList.toggle('cherche-commune', cherche);
+    compte.textContent = !cherche ? '' : !trouvees.length ? 'Aucune commune de ce nom dans la liste.'
+      : trouvees.length + (trouvees.length > 1 ? ' communes' : ' commune');
+  }
+
+  // Clavier du téléphone ouvert : la page monte juste assez pour montrer la première réponse, sans cacher le champ.
+  function montrer() {
+    var vue = window.visualViewport;
+    var bas = vue ? vue.offsetTop + vue.height : window.innerHeight;
+    var but = trouvees.length ? trouvees[0].lien : rien;
+    var manque = but.getBoundingClientRect().bottom + 12 - bas;
+    var place = champ.getBoundingClientRect().top - 84;
+    if (manque > 0 && place > 0) window.scrollBy(0, Math.min(manque, place));
+  }
+
+  champ.addEventListener('input', function () {
+    filtrer();
+    if (champ.value) montrer();
+  });
+  champ.form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = saint(simple(champ.value));
+    if (!q || !trouvees.length) return;
+    var exacte = trouvees.filter(function (l) { return l.nom === q; })[0];
+    if (exacte || trouvees.length === 1) window.location.href = (exacte || trouvees[0]).lien.href;
+    else trouvees[0].lien.focus();
+  });
+  rien.querySelector('button').addEventListener('click', function () {
+    champ.value = '';
+    filtrer();
+    champ.focus();
+  });
+  // Retour depuis une commune : le navigateur remet le texte dans le champ, la liste le suit.
+  window.addEventListener('pageshow', function () { if (champ.value) filtrer(); });
+})();
+</script>
 </body>
 </html>
